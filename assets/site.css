@@ -495,23 +495,49 @@ a.product-shot:hover > span { text-decoration: underline; }
 .billing-row-actions .chip { font-size: .74rem; white-space: nowrap; }
 .billing-empty, .billing-feedback { padding: .65rem 1.15rem; font-size: .85rem; }
 .billing-feedback { background: var(--accent-soft); color: var(--accent-ink); }
-.billing-invoice { border-bottom: 1px solid var(--line); }
-.billing-invoice:last-child { border-bottom: 0; }
-.billing-invoice summary { cursor: pointer; list-style: none; }
-.billing-invoice summary::-webkit-details-marker { display: none; }
-.billing-invoice summary:hover, .billing-invoice[open] summary { background: #f8fafc; }
-.billing-invoice summary .chip::before { content: none; }
-.billing-invoice summary .chip::after { content: "+"; margin-left: .2rem; font-weight: 800; }
-.billing-invoice[open] summary .chip::after { content: "−"; }
-.billing-invoice-lines { display: flex; flex-wrap: wrap; gap: .65rem 2rem; padding: .9rem 1.15rem; background: #f8fafc; font-size: .85rem; }
-.billing-invoice-lines dt { color: var(--muted); }
-.billing-invoice-lines dd { color: var(--ink); font-weight: 800; }
+.billing-invoice { color: var(--ink); text-decoration: none; }
+.billing-invoice:hover { background: #f8fafc; color: var(--accent-ink); }
+.billing-invoice .chip::before { content: none; }
+.billing-invoice .chip::after { content: "›"; font-weight: 800; }
+.billing-ticket-link { font: inherit; }
 .billing-dialog { width: min(26rem, calc(100% - 2rem)); padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); box-shadow: var(--shadow-lg); }
 .billing-dialog::backdrop { background: #0f172a70; }
 .billing-dialog form { display: grid; gap: 1rem; }
 .billing-dialog h2 { font-size: 1.3rem; }
 .billing-dialog label { display: grid; gap: .35rem; font-weight: 700; }
 .billing-dialog input { width: 100%; min-height: 2.75rem; padding: .45rem .65rem; border: 1px solid var(--line-2); border-radius: .5rem; font: inherit; }
+[data-demo-record-view] > :not([data-demo-record-page], dialog) { display: none; }
+.record-link { color: var(--ink); font-weight: 700; text-decoration: none; }
+.record-link:hover { color: var(--accent-ink); text-decoration: underline; }
+.record-activity li + li { border-top: 1px solid var(--line); }
+.demo-work-history { margin-top: 1.5rem; }
+.record-view { display: grid; gap: 1.5rem; }
+.record-view-statement { width: min(100%, 48rem); margin-inline: auto; }
+.record-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.2rem; }
+.record-heading .kicker { margin-bottom: .55rem; }
+.record-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); gap: .75rem; }
+.record-fields > div { padding: .75rem .9rem; border: 1px solid var(--line); border-radius: .75rem; background: #fff; }
+.record-fields dt, .statement-parties dt { margin-bottom: .3rem; color: var(--muted); font: 500 .7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.record-fields dd, .statement-parties dd { color: var(--ink); font-size: .95rem; font-weight: 700; }
+.record-profile { display: grid; gap: .85rem; padding: 1rem 1.15rem; }
+.record-chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.record-related { padding: 1rem 1.15rem; }
+.record-columns { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.record-timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; list-style: none; margin: 0; padding: 1.5rem; border-radius: 1.2rem; color: #fff; background: var(--midnight); box-shadow: var(--shadow-lg); }
+.record-timeline li { display: grid; gap: .25rem; padding: .75rem; border: 1px solid #475569; border-radius: .7rem; }
+.record-timeline small { color: #cbd5e1; }
+.record-timeline [aria-current="step"] { border-color: #818cf8; background: #312e81; }
+.record-statement { padding: clamp(1.1rem, 4vw, 2.5rem); border: 1px solid var(--line); border-radius: 1.1rem; background: #fff; box-shadow: var(--shadow-sm); }
+.record-statement .record-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem; align-items: start; }
+.record-statement .kicker { margin: 0; grid-column: 1 / -1; }
+.record-stamp { padding: .2rem .5rem; border: 1px solid #be123c; border-radius: .25rem; color: #be123c; font: 700 .72rem/1.25 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.record-print { min-height: 2.45rem; padding: .5rem .75rem; background: var(--midnight); border-color: var(--midnight); }
+.statement-parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 2rem; }
+.statement-lines > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; padding: .75rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.statement-lines dd { color: var(--ink); font: 600 .82rem/1.4 var(--mono); text-align: right; }
+.statement-lines .statement-total { border-top: 2px solid var(--ink); border-bottom: 0; font-weight: 800; }
+.statement-total dd { font-size: 1.05rem; }
+.record-statement > .billing-note { margin-top: 1.5rem; }
 .demo-questions { display: grid; gap: 1.25rem; }
 .demo-question-options { display: flex; flex-wrap: wrap; gap: .6rem; }
 .demo-question-options button {
@@ -565,6 +591,8 @@ a.product-shot:hover > span { text-decoration: underline; }
   .billing-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .billing-row { grid-template-columns: minmax(0, 1fr) auto; }
   .billing-row-actions { grid-column: 1 / -1; justify-content: flex-start; }
+  .record-columns { grid-template-columns: minmax(0, 1fr); }
+  .record-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem; }
 }
 
 @media (max-width: 480px) {
@@ -574,7 +602,14 @@ a.product-shot:hover > span { text-decoration: underline; }
   .demo-bar-actions { gap: .35rem; }
   .demo-bar .button { padding-inline: .6rem; font-size: .78rem; }
   .billing-row { grid-template-columns: minmax(0, 1fr); }
-  .billing-invoice summary .chip { justify-self: start; }
+  .billing-invoice .chip { justify-self: start; }
+}
+
+@media print {
+  .demo-page:has(.record-statement) > :not(main),
+  .demo-page .record-view-statement .record-toolbar { display: none !important; }
+  .demo-page:has(.record-statement) .demo-workspace { width: 100%; padding: 0; }
+  .record-statement { border: 0; box-shadow: none; }
 }
 
 /* Scroll reveal (enabled by site.js) */

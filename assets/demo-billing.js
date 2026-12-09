@@ -47,6 +47,7 @@ function renderPayouts() {
   billing.querySelectorAll("[data-payout-total]").forEach((total) => {
     total.textContent = rupees.format(totals[total.dataset.payoutTotal]);
   });
+  billing.dispatchEvent(new Event("firmflow:payoutchange"));
 }
 
 function setPayoutStatus(payout, status) {

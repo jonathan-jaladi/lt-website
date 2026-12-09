@@ -49,7 +49,10 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
     panels[index].tabIndex = 0;
     tab.addEventListener("click", () => {
       select(index);
-      if (demoWorkspace) window.scrollTo({ top: 0, behavior: "instant" });
+      if (demoWorkspace) {
+        window.location.hash = panels[index].id;
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
     });
   });
   tablist.addEventListener("keydown", (event) => {
@@ -62,14 +65,27 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
     }[event.key];
     if (!Number.isInteger(next)) return;
     event.preventDefault();
-    select(next);
+    if (demoWorkspace) tabs[next].click();
+    else select(next);
     tabs[next].focus();
   });
-  const initial = demoWorkspace ? panels.findIndex((panel) => window.location.hash === `#${panel.id}`) : 0;
-  select(Math.max(0, initial));
+  if (demoWorkspace) {
+    const selectFromLocation = () => {
+      const panelId = window.location.hash.slice(1).split("/")[0];
+      select(Math.max(0, panels.findIndex((panel) => panel.id === panelId)));
+    };
+    window.addEventListener("hashchange", selectFromLocation);
+    selectFromLocation();
+  } else {
+    select(0);
+  }
   tablist.hidden = false;
 
   if (demoWorkspace) {
+    group.querySelector(".skip-link").addEventListener("click", (event) => {
+      event.preventDefault();
+      panels.find((panel) => !panel.hidden).focus();
+    });
     const questionsButton = group.querySelector("[data-demo-tab]");
     const lookupPanel = document.getElementById(questionsButton.dataset.demoTab);
     const lookupTab = tabs[panels.indexOf(lookupPanel)];
