@@ -538,6 +538,50 @@ a.product-shot:hover > span { text-decoration: underline; }
 .statement-lines .statement-total { border-top: 2px solid var(--ink); border-bottom: 0; font-weight: 800; }
 .statement-total dd { font-size: 1.05rem; }
 .record-statement > .billing-note { margin-top: 1.5rem; }
+.workspace-heading p:last-child { max-width: 43rem; }
+.workspace-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.workspace-actions .button, .workspace-search .button, .template-preview .button { min-height: 2.65rem; padding: .55rem .85rem; }
+.workspace-table-wrap { overflow-x: auto; }
+.workspace-table { width: 100%; min-width: 44rem; border-collapse: collapse; text-align: left; color: var(--ink); font-size: .88rem; line-height: 1.4; }
+.workspace-table thead { background: #f5f7fa; color: var(--muted); font: 600 .72rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.workspace-table th, .workspace-table td { padding: .9rem 1.15rem; }
+.workspace-table tbody tr { border-top: 1px solid var(--line); }
+.workspace-table tbody tr:hover { background: #f8fafc; }
+.workspace-table tbody td:last-child { white-space: nowrap; }
+.workspace-table small { display: block; margin-top: .22rem; color: var(--muted); font-weight: 400; }
+.work-register { min-width: 45rem; }
+.work-register td:first-child { white-space: nowrap; }
+.workspace-late { color: #be123c; font-weight: 700; }
+.workspace-collection { display: grid; gap: 1.35rem; }
+.workspace-filters { display: flex; flex-wrap: wrap; gap: .45rem; }
+.workspace-filters button { padding: .5rem .85rem; min-height: 2.4rem; border: 1px solid var(--line); border-radius: 2rem; background: #fff; color: var(--ink); font: 700 .82rem/1.2 var(--body); cursor: pointer; }
+.workspace-filters button:hover { border-color: var(--ink); }
+.workspace-filters button[aria-pressed="true"] { background: var(--midnight); color: #fff; }
+.workspace-filters button span { margin-left: .2rem; padding: .12rem .4rem; border-radius: 1rem; background: #64748b22; font-size: .72rem; }
+.workspace-filters button[aria-pressed="true"] span { background: #ffffff24; }
+.billing-filters.workspace-filters button { border-color: transparent; border-radius: .45rem; }
+.workspace-search, .workspace-search label { display: grid; gap: .35rem; }
+.workspace-search label, .template-preview label { color: var(--ink); font-size: .86rem; font-weight: 700; }
+.workspace-search > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .7rem; }
+.workspace-search input, .template-preview select { min-height: 2.65rem; width: 100%; padding: .55rem .7rem; border: 1px solid var(--line-2); border-radius: .5rem; background: #fff; color: var(--ink); font: inherit; }
+.template-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+.template-card { display: grid; grid-template-rows: auto auto 1fr auto; gap: .45rem; padding: 1.1rem; border: 1px solid var(--line); border-radius: 1rem; background: #fffffff0; color: var(--ink); text-decoration: none; box-shadow: var(--shadow-sm); }
+.template-card:hover { border-color: var(--accent); color: var(--accent-ink); }
+.template-card p { font-size: .85rem; line-height: 1.5; }
+.template-card small { color: var(--muted); font: 600 .72rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.template-card > span { color: var(--muted); font-size: .78rem; }
+.template-preview { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; align-items: end; gap: .8rem; }
+.template-preview label { display: grid; gap: .3rem; }
+.record-instructions { padding: .85rem 1rem; border: 1px solid #c7d2fe; border-radius: .7rem; background: var(--accent-soft); color: var(--accent-ink); }
+.lookup-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-bottom: 1.5rem; }
+.lookup-modes button { display: grid; gap: .45rem; padding: 1.1rem; border: 1px solid var(--line-2); border-radius: 1rem; background: #fffffff0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.lookup-modes button[aria-selected="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.lookup-modes button span { color: var(--muted); font-size: .85rem; }
+.lookup-document-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 2fr); gap: 1.25rem; align-items: start; }
+.demo-workspace .lookup-document { border-color: var(--midnight); background: var(--midnight); }
+.demo-workspace .lookup-document .dashboard-top { border-color: #334155; background: var(--midnight); color: #fff; }
+.lookup-document .demo-meta { color: #cbd5e1; }
+.lookup-document .demo-answer details p { margin-top: .4rem; }
 .demo-questions { display: grid; gap: 1.25rem; }
 .demo-question-options { display: flex; flex-wrap: wrap; gap: .6rem; }
 .demo-question-options button {
@@ -578,7 +622,7 @@ a.product-shot:hover > span { text-decoration: underline; }
 }
 .demo-samples:hover { background: var(--ink-2); }
 
-@media (max-width: 850px) {
+@media (max-width: 950px) {
   .demo-bar-inner { grid-template-columns: 1fr auto; }
   .demo-nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; overflow-x: auto; padding: .15rem .15rem .35rem; }
   .demo-nav button { padding-inline: .45rem; font-size: .8rem; }
@@ -593,6 +637,8 @@ a.product-shot:hover > span { text-decoration: underline; }
   .billing-row-actions { grid-column: 1 / -1; justify-content: flex-start; }
   .record-columns { grid-template-columns: minmax(0, 1fr); }
   .record-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem; }
+  .template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lookup-document-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 480px) {
@@ -603,6 +649,7 @@ a.product-shot:hover > span { text-decoration: underline; }
   .demo-bar .button { padding-inline: .6rem; font-size: .78rem; }
   .billing-row { grid-template-columns: minmax(0, 1fr); }
   .billing-invoice .chip { justify-self: start; }
+  .template-preview, .template-grid, .lookup-modes { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media print {

@@ -31,6 +31,7 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
   const tabs = Array.from(tablist.querySelectorAll("button"));
   const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
   const demoWorkspace = group.hasAttribute("data-demo-workspace");
+  const lookupModes = group.hasAttribute("data-demo-lookup-modes");
 
   const select = (active) => {
     tabs.forEach((tab, index) => {
@@ -53,6 +54,7 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
         window.location.hash = panels[index].id;
         window.scrollTo({ top: 0, behavior: "instant" });
       }
+      if (lookupModes) window.location.hash = index === 1 ? "firmflow-lookup/documents" : "firmflow-lookup";
     });
   });
   tablist.addEventListener("keydown", (event) => {
@@ -65,7 +67,7 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
     }[event.key];
     if (!Number.isInteger(next)) return;
     event.preventDefault();
-    if (demoWorkspace) tabs[next].click();
+    if (demoWorkspace || lookupModes) tabs[next].click();
     else select(next);
     tabs[next].focus();
   });
@@ -74,6 +76,10 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
       const panelId = window.location.hash.slice(1).split("/")[0];
       select(Math.max(0, panels.findIndex((panel) => panel.id === panelId)));
     };
+    window.addEventListener("hashchange", selectFromLocation);
+    selectFromLocation();
+  } else if (lookupModes) {
+    const selectFromLocation = () => select(window.location.hash === "#firmflow-lookup/documents" ? 1 : 0);
     window.addEventListener("hashchange", selectFromLocation);
     selectFromLocation();
   } else {
