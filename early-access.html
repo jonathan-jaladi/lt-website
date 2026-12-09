@@ -40,7 +40,7 @@
       <a class="brand" href="index.html" aria-label="LambTech home"><img src="assets/brand-mark.png" width="36" height="36" alt=""><span>LambTech</span></a>
       <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" data-menu-toggle hidden>Menu</button>
       <div class="nav-links" id="primary-nav" data-nav><a href="index.html">Home</a><a href="product.html">Product</a><a href="security.html">Security</a><a href="early-access.html" aria-current="page">Early access</a><a href="about-contact.html">About</a></div>
-      <a class="button" href="#contact-form" data-track="Navigation meeting">Book a meet<span aria-hidden="true"> &#8599;</span></a>
+      <a class="button" href="demo.html" data-track="Navigation FirmFlow demo">Try FirmFlow</a>
     </nav>
   </header>
   <main id="main">
@@ -50,7 +50,7 @@
         <div>
           <p class="kicker">Early access</p><h1>Help us build it.</h1>
           <p class="lead">We&rsquo;re building LambTech with a small group of founding partner firms, starting with organising client data and making it easy to look up.</p>
-          <a class="button subpage-action" href="#contact-form" data-track="Early access meeting">Book a meet<span aria-hidden="true"> ↗</span></a>
+          <a class="button subpage-action" href="#contact-form" data-track="Early access meeting">Book a demo<span aria-hidden="true"> ↗</span></a>
         </div>
         <div class="security-stack">
           <figure class="media media-landscape reveal"><img src="assets/operations-hero.jpg" alt="Two people reviewing hand-drawn workflow notes beside laptops." loading="lazy" decoding="async"></figure>
@@ -72,7 +72,7 @@
           <div class="contact-links"><a href="mailto:ceo@lambtech.in">ceo@lambtech.in</a><a href="https://x.com/LambTechLabs">X: @LambTechLabs</a></div>
         </div>
         <form class="contact-form" aria-labelledby="inquiry-title" action="/api/early-access" method="post" data-early-access>
-          <h3 id="inquiry-title">Request a meeting</h3>
+          <h3 id="inquiry-title">Request a demo</h3>
           <div class="form-fields">
             <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
             <label>Firm<input name="firm" autocomplete="organization" maxlength="140" required></label>
@@ -83,7 +83,7 @@
           <div hidden><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <label class="consent"><input type="checkbox" name="consent" value="yes" aria-describedby="privacy-note" required><span>I agree to be contacted about this inquiry.</span></label>
           <p class="privacy-note" id="privacy-note">See how we use your details in our <a href="privacy.html">privacy policy</a>.</p>
-          <button class="button" type="submit">Send meeting request <span aria-hidden="true">↗</span></button>
+          <button class="button" type="submit">Send demo request <span aria-hidden="true">↗</span></button>
           <div class="form-status" role="status" data-form-status></div>
         </form>
       </div>
@@ -99,5 +99,6 @@
       <small>© 2026</small>
     </div>
   </footer>
+  <a class="button floating-demo" href="#contact-form" data-track="Floating demo booking">Book a demo</a>
 </body>
 </html>

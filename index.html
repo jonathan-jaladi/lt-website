@@ -40,7 +40,7 @@
       <a class="brand" href="index.html" aria-label="LambTech home"><img src="assets/brand-mark.png" width="36" height="36" alt=""><span>LambTech</span></a>
       <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" data-menu-toggle hidden>Menu</button>
       <div class="nav-links" id="primary-nav" data-nav><a href="index.html" aria-current="page">Home</a><a href="product.html">Product</a><a href="security.html">Security</a><a href="early-access.html">Early access</a><a href="about-contact.html">About</a></div>
-      <a class="button" href="#contact-form" data-track="Navigation meeting">Book a meet<span aria-hidden="true"> &#8599;</span></a>
+      <a class="button" href="demo.html" data-track="Navigation FirmFlow demo">Try FirmFlow</a>
     </nav>
   </header>
   <main id="main">
@@ -54,7 +54,7 @@
             <li>Track deadlines and projects with fewer follow-ups.</li>
             <li>No-hassle setup tailored to your firm.</li>
           </ul>
-          <div class="actions"><a class="button" href="#contact-form" data-track="Hero meeting">Book a meet<span aria-hidden="true"> &#8599;</span></a><a class="button secondary" href="#workspace" data-track="See how it works">See how it works<span aria-hidden="true">↓</span></a></div>
+          <div class="actions"><a class="button" href="demo.html" data-track="Home hero FirmFlow demo">Try FirmFlow</a><a class="button secondary" href="#contact-form" data-track="Hero meeting">Book a demo</a></div>
           <p class="availability">We’re building with founding partner firms in India. Early access, limited spots.</p>
         </div>
         <div class="hero-visual" data-tabs>
@@ -224,7 +224,7 @@
         </div>
         <div class="workload-next">
           <p>That’s the recurring work we’d help you organise.</p>
-          <a class="button" href="#contact-form" data-track="Workload meeting">Book a meet<span aria-hidden="true"> &#8599;</span></a>
+          <a class="button" href="#contact-form" data-track="Workload meeting">Book a demo<span aria-hidden="true"> &#8599;</span></a>
         </div>
       </div>
     </section>
@@ -240,7 +240,7 @@
         <figure class="media media-tall reveal"><img src="assets/photos/laptop-work.jpg" alt="A professional working on a laptop at a desk." loading="lazy" decoding="async"></figure>
         </div>
         <p class="tools-note">LambTech is designed to work alongside Tally and Excel. We’ll discuss what data you want to bring over during setup.</p>
-        <a class="text-link meeting-link" href="#contact-form" data-track="Onboarding meeting">Book a meet<span aria-hidden="true"> &#8599;</span></a>
+        <a class="text-link meeting-link" href="#contact-form" data-track="Onboarding meeting">Book a demo<span aria-hidden="true"> &#8599;</span></a>
       </div>
     </section>
     <section class="section security-band">
@@ -251,7 +251,7 @@
     </section>
     <section class="section partner-band">
       <div class="wrap split">
-        <div class="section-heading reveal"><p class="kicker">Founding partners</p><h2>Help us build it.</h2><a class="button" href="#contact-form" data-track="Founding partners meeting">Book a meet<span aria-hidden="true"> &#8599;</span></a></div>
+        <div class="section-heading reveal"><p class="kicker">Founding partners</p><h2>Help us build it.</h2><a class="button" href="#contact-form" data-track="Founding partners meeting">Book a demo<span aria-hidden="true"> &#8599;</span></a></div>
         <div><p>We're working with a small group of founding partner firms.</p>
         <dl class="partner-details">
           <div><dt>What you get:</dt><dd>hands-on setup, a founding rate locked for your first year, and a direct line to the founder.</dd></div>
@@ -282,7 +282,7 @@
           <details name="lambtech-faq"><summary>How does it fit with Tally and Excel?</summary><p>Use LambTech to organise client work, track deadlines and assign tasks alongside the tools you already use. We’ll discuss what data you want to bring over during setup.</p></details>
           <details name="lambtech-faq"><summary>Where is our data stored, and who sees it?</summary><p>Ask us about hosting and access for your firm on the early-access call. We’re designing role-based access and an audit trail so firms can control who sees what and review changes.</p></details>
           <details name="lambtech-faq"><summary>How much does it cost?</summary><p>We discuss pricing once we understand your firm’s setup. Founding partners get their agreed rate locked for the first year.</p></details>
-          <details name="lambtech-faq"><summary>What happens after I request a meeting?</summary><p>We&rsquo;ll reply by email to arrange a time. On the call, we talk through the work you want to set up first.</p></details>
+          <details name="lambtech-faq"><summary>What happens after I request a demo?</summary><p>We&rsquo;ll reply by email to arrange a time. On the call, we talk through the work you want to set up first.</p></details>
         </div>
       </div>
     </section>
@@ -294,7 +294,7 @@
           <div class="contact-links"><a href="mailto:ceo@lambtech.in">ceo@lambtech.in</a><a href="https://x.com/LambTechLabs">X: @LambTechLabs</a></div>
         </div>
         <form class="contact-form" aria-labelledby="inquiry-title" action="/api/early-access" method="post" data-early-access>
-          <h3 id="inquiry-title">Request a meeting</h3>
+          <h3 id="inquiry-title">Request a demo</h3>
           <div class="form-fields">
             <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
             <label>Firm<input name="firm" autocomplete="organization" maxlength="140" required></label>
@@ -305,7 +305,7 @@
           <div hidden><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <label class="consent"><input type="checkbox" name="consent" value="yes" aria-describedby="privacy-note" required><span>I agree to be contacted about this inquiry.</span></label>
           <p class="privacy-note" id="privacy-note">See how we use your details in our <a href="privacy.html">privacy policy</a>.</p>
-          <button class="button" type="submit">Send meeting request <span aria-hidden="true">↗</span></button>
+          <button class="button" type="submit">Send demo request <span aria-hidden="true">↗</span></button>
           <div class="form-status" role="status" data-form-status></div>
         </form>
       </div>
@@ -321,5 +321,6 @@
       <small>© 2026</small>
     </div>
   </footer>
+  <a class="button floating-demo" href="#contact-form" data-track="Floating demo booking">Book a demo</a>
 </body>
 </html>

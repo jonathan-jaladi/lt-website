@@ -88,6 +88,14 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .button.secondary { color: var(--ink); background: #fff; border-color: var(--line-2); box-shadow: none; }
 .button.secondary:hover { border-color: var(--ink); color: var(--ink); box-shadow: var(--shadow-sm); }
 .button:disabled { opacity: .65; cursor: wait; }
+.floating-demo {
+  position: fixed;
+  z-index: 21;
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 8px 24px #0f172a40;
+}
+html:has(.floating-demo) { scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
 .text-link { display: inline-flex; gap: .5rem; align-items: center; font-size: .95rem; font-weight: 700; text-decoration: none; }
 .text-link:hover { text-decoration: underline; }
 .kicker { color: var(--accent); font: 500 .74rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: .9rem; }
@@ -339,7 +347,7 @@ button.stat[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px currentColor; }
 .form-status[data-success]:not(:empty) { background: var(--green-soft); border-color: var(--green); }
 .form-email-draft { display: inline-block; margin-top: .6rem; font-size: .86rem; font-weight: 700; }
 
-.site-footer { padding-block: 2.25rem; background: var(--midnight); }
+.site-footer { padding-block: 2.25rem calc(5.5rem + env(safe-area-inset-bottom, 0px)); background: var(--midnight); }
 .site-footer .brand { color: #fff; }
 .site-footer :focus-visible { outline-color: #c7d2fe; }
 .footer-inner { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.75rem; }
@@ -386,6 +394,24 @@ button.stat[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px currentColor; }
 .policy h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: .75rem; }
 .policy p + h2 { margin-top: 2.5rem; }
 .policy .reading { background: #fff; border: 1px solid var(--line); border-radius: 1.5rem; padding: clamp(1.5rem, 4vw, 3rem); box-shadow: var(--shadow-sm); }
+
+/* The toolbar stays outside FirmFlow's scrolling workspace. */
+.demo-page { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; }
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: calc(.5rem + env(safe-area-inset-top, 0px)) calc(.75rem + env(safe-area-inset-right, 0px)) .5rem calc(.75rem + env(safe-area-inset-left, 0px));
+  background: var(--rule-soft);
+  border-bottom: 1px solid var(--line-2);
+}
+.demo-bar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.demo-bar-actions .text-link { font-size: .85rem; }
+.demo-bar-actions .button { min-height: 2.75rem; padding: .5rem .85rem; }
+.demo-workspace { padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.demo-workspace iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* Scroll reveal (enabled by site.js) */
 .reveal-ready .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
