@@ -15,6 +15,7 @@
   <script defer data-domain="lambtech.in" src="https://plausible.io/js/script.js"></script>
   <script defer src="assets/site.js"></script>
   <script defer src="assets/wave.js"></script>
+  <script defer src="assets/demo-billing.js"></script>
 </head>
 <body class="demo-page" data-tabs data-demo-workspace>
   <div class="ribbon" aria-hidden="true"></div>
@@ -122,14 +123,72 @@
         </div>
       </section>
     </section>
-    <section id="firmflow-billing" data-tab-panel>
-      <div class="demo-heading"><div><h1>Billing</h1><p>Review sample work that has been approved for billing.</p></div></div>
-      <section class="dashboard" aria-labelledby="demo-billing-list">
-        <div class="dashboard-top"><h2 id="demo-billing-list">Ready to bill</h2><span class="chip complete">1 approved</span></div>
-        <ul class="demo-rows">
-          <li><div><strong>Approve filing pack</strong><p>Cedarfield Works &middot; Approved by Rohan P.</p></div><span class="demo-amount">&#8377;18,500</span></li>
-        </ul>
-      </section>
+    <section id="firmflow-billing" data-tab-panel data-demo-billing>
+      <div class="demo-heading billing-heading">
+        <div>
+          <p class="kicker">Special automation &middot; Billing</p>
+          <h1>Ticket invoices and payouts</h1>
+          <p>When a ticket is resolved, FirmFlow drafts a client invoice and a worker payout from its billing terms. In this demo, approvals and payment references are simulated.</p>
+        </div>
+      </div>
+      <dl class="billing-totals" aria-label="Billing summary">
+        <div><dt>Invoiced before GST</dt><dd>&#8377;28,750<small>3 draft invoices</small></dd></div>
+        <div><dt>Payouts to approve</dt><dd><span data-payout-total="draft">&#8377;1,625</span><small>Drafted on resolution</small></dd></div>
+        <div><dt>Approved, to pay</dt><dd><span data-payout-total="approved">&#8377;813</span><small>Paid outside FirmFlow</small></dd></div>
+        <div><dt>Paid</dt><dd><span data-payout-total="paid">&#8377;1,575</span><small>With payment reference</small></dd></div>
+      </dl>
+      <div class="billing-panels">
+        <section class="dashboard" aria-labelledby="demo-worker-payouts">
+          <div class="dashboard-top"><h2 id="demo-worker-payouts">Worker payouts</h2></div>
+          <div class="billing-filter-wrap" data-payout-controls hidden>
+            <div class="billing-filters" role="group" aria-label="Payout status">
+              <button type="button" data-payout-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-payout-filter="draft" aria-pressed="false">To approve</button>
+              <button type="button" data-payout-filter="approved" aria-pressed="false">To pay</button>
+              <button type="button" data-payout-filter="paid" aria-pressed="false">Paid</button>
+            </div>
+          </div>
+          <p class="billing-empty" data-payout-empty hidden>No sample payouts in this status.</p>
+          <p class="billing-feedback" data-payout-feedback role="status" hidden></p>
+          <div class="billing-row" data-payout="PAY-T-0005" data-status="draft" data-minutes="150" data-rate="650">
+            <div><strong>PAY-T-0005 &middot; Asha R.</strong><p>Filing pack review &middot; Cedarfield Works</p></div>
+            <div><strong class="billing-amount" data-payout-amount>&#8377;1,625</strong><p class="billing-note" data-payout-note>2h 30m at &#8377;650/h</p></div>
+            <div class="billing-row-actions"><span class="chip upcoming" data-payout-badge>To approve</span><button type="button" class="billing-button" data-payout-secondary hidden>Adjust</button><button type="button" class="billing-button" data-payout-primary hidden>Approve &#8377;1,625</button></div>
+          </div>
+          <div class="billing-row" data-payout="PAY-T-0004" data-status="approved" data-minutes="75" data-rate="650">
+            <div><strong>PAY-T-0004 &middot; Dev M.</strong><p>Ledger reconciliation &middot; Fernline Studio</p></div>
+            <div><strong class="billing-amount" data-payout-amount>&#8377;813</strong><p class="billing-note" data-payout-note>1h 15m at &#8377;650/h</p></div>
+            <div class="billing-row-actions"><span class="chip review" data-payout-badge>Approved, to pay</span><button type="button" class="billing-button" data-payout-secondary hidden>Back to draft</button><button type="button" class="billing-button" data-payout-primary hidden>Mark paid</button></div>
+          </div>
+          <div class="billing-row" data-payout="PAY-T-0003" data-status="paid" data-minutes="210" data-rate="450" data-reference="DEMO-NEFT-0003">
+            <div><strong>PAY-T-0003 &middot; Rohan P.</strong><p>Vendor statement review &middot; Cedarfield Works</p></div>
+            <div><strong class="billing-amount" data-payout-amount>&#8377;1,575</strong><p class="billing-note" data-payout-note>3h 30m at &#8377;450/h &middot; DEMO-NEFT-0003</p></div>
+            <div class="billing-row-actions"><span class="chip complete" data-payout-badge>Paid</span><button type="button" class="billing-button" data-payout-secondary hidden>Back to draft</button><button type="button" class="billing-button" data-payout-primary hidden>Mark paid</button></div>
+          </div>
+        </section>
+        <section class="dashboard" aria-labelledby="demo-client-invoices">
+          <div class="dashboard-top"><h2 id="demo-client-invoices">Client invoices</h2><span class="billing-note">Sample drafts</span></div>
+          <details class="billing-invoice">
+            <summary class="billing-row"><span><strong>INV-T-0005 &middot; Cedarfield Works</strong><small>Filing pack &middot; 5 h at &#8377;3,700/h</small></span><span class="billing-amount">&#8377;18,500 + &#8377;3,330 GST</span><span class="chip">Draft</span></summary>
+            <dl class="billing-invoice-lines" aria-label="Invoice breakdown"><div><dt>Services</dt><dd>&#8377;18,500</dd></div><div><dt>Sample GST</dt><dd>&#8377;3,330</dd></div><div><dt>Invoice total</dt><dd>&#8377;21,830</dd></div></dl>
+          </details>
+          <details class="billing-invoice">
+            <summary class="billing-row"><span><strong>INV-T-0004 &middot; Fernline Studio</strong><small>Ledger reconciliation &middot; 2.5 h at &#8377;2,500/h</small></span><span class="billing-amount">&#8377;6,250 + &#8377;1,125 GST</span><span class="chip">Draft</span></summary>
+            <dl class="billing-invoice-lines" aria-label="Invoice breakdown"><div><dt>Services</dt><dd>&#8377;6,250</dd></div><div><dt>Sample GST</dt><dd>&#8377;1,125</dd></div><div><dt>Invoice total</dt><dd>&#8377;7,375</dd></div></dl>
+          </details>
+          <details class="billing-invoice">
+            <summary class="billing-row"><span><strong>INV-T-0003 &middot; Cedarfield Works</strong><small>Vendor statement review &middot; 2 h at &#8377;2,000/h</small></span><span class="billing-amount">&#8377;4,000 + &#8377;720 GST</span><span class="chip">Draft</span></summary>
+            <dl class="billing-invoice-lines" aria-label="Invoice breakdown"><div><dt>Services</dt><dd>&#8377;4,000</dd></div><div><dt>Sample GST</dt><dd>&#8377;720</dd></div><div><dt>Invoice total</dt><dd>&#8377;4,720</dd></div></dl>
+          </details>
+        </section>
+      </div>
+      <dialog class="billing-dialog" aria-labelledby="billing-adjust-title" data-payout-dialog>
+        <form method="dialog">
+          <h2 id="billing-adjust-title">Adjust sample payout</h2>
+          <label>Hourly rate (&#8377;)<input name="rate" type="number" min="1" max="100000" step="1" required></label>
+          <div class="billing-row-actions"><button class="button secondary" type="submit" value="cancel" formnovalidate>Cancel</button><button class="button" type="submit" value="save">Save rate</button></div>
+        </form>
+      </dialog>
     </section>
     <section id="firmflow-lookup" data-tab-panel>
       <div class="demo-heading"><div><h1>Client lookup</h1><p>Choose a question to see its answer and the sample document it came from.</p></div></div>
