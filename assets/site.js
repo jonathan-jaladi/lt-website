@@ -30,6 +30,7 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
   const tablist = group.querySelector("[data-tablist]");
   const tabs = Array.from(tablist.querySelectorAll("button"));
   const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+  const demoWorkspace = group.hasAttribute("data-demo-workspace");
 
   const select = (active) => {
     tabs.forEach((tab, index) => {
@@ -46,7 +47,10 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
     panels[index].setAttribute("role", "tabpanel");
     panels[index].setAttribute("aria-labelledby", tab.id);
     panels[index].tabIndex = 0;
-    tab.addEventListener("click", () => select(index));
+    tab.addEventListener("click", () => {
+      select(index);
+      if (demoWorkspace) window.scrollTo({ top: 0, behavior: "instant" });
+    });
   });
   tablist.addEventListener("keydown", (event) => {
     const current = tabs.indexOf(event.target);
@@ -63,6 +67,17 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
   });
   select(0);
   tablist.hidden = false;
+
+  if (demoWorkspace) {
+    const questionsButton = group.querySelector("[data-demo-tab]");
+    const lookupPanel = document.getElementById(questionsButton.dataset.demoTab);
+    const lookupTab = tabs[panels.indexOf(lookupPanel)];
+    questionsButton.hidden = false;
+    questionsButton.addEventListener("click", () => {
+      lookupTab.click();
+      lookupPanel.focus({ preventScroll: true });
+    });
+  }
 });
 
 document.querySelectorAll("[data-workload]").forEach((tool) => {
