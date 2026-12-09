@@ -65,7 +65,8 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
     select(next);
     tabs[next].focus();
   });
-  select(0);
+  const initial = demoWorkspace ? panels.findIndex((panel) => window.location.hash === `#${panel.id}`) : 0;
+  select(Math.max(0, initial));
   tablist.hidden = false;
 
   if (demoWorkspace) {
