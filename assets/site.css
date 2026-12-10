@@ -605,6 +605,23 @@ a.product-shot:hover > span { text-decoration: underline; }
 .demo-answer dl { display: flex; flex-wrap: wrap; gap: .6rem 1.75rem; margin-top: .5rem; padding-top: .65rem; border-top: 1px solid var(--line); }
 .demo-answer dt { color: var(--muted); font-size: .78rem; }
 .demo-answer dd { color: var(--ink); }
+.demo-chat-layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 3fr); gap: 1rem; align-items: start; }
+.demo-chat-threads { display: grid; gap: .35rem; padding: .65rem; }
+.demo-chat-threads button { display: grid; gap: .2rem; min-width: 0; padding: .7rem .8rem; border: 1px solid transparent; border-radius: .6rem; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.demo-chat-threads button:hover { background: #f8fafc; }
+.demo-chat-threads button[aria-selected="true"] { border-color: #c7d2fe; background: var(--accent-soft); color: var(--accent-ink); }
+.demo-chat-threads small, .demo-chat-byline small, .demo-chat-byline time { color: var(--muted); font-size: .75rem; }
+.demo-chat-main .dashboard-top .text-link { font-size: .82rem; }
+.demo-chat-log { display: flex; flex-direction: column; gap: .75rem; min-height: 16rem; max-height: 25rem; overflow-y: auto; padding: 1rem 1.15rem; }
+.demo-chat-log article { align-self: flex-start; max-width: min(100%, 40rem); padding: .65rem .85rem; border-radius: .75rem; background: #f1f5f9; color: var(--ink); font-size: .88rem; overflow-wrap: anywhere; }
+.demo-chat-log .demo-chat-sent { align-self: flex-end; background: var(--accent-soft); }
+.demo-chat-log article > p:last-child { white-space: pre-wrap; }
+.demo-chat-byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin-bottom: .2rem; }
+.demo-chat-compose { display: grid; gap: .35rem; padding: .85rem 1.15rem 1rem; border-top: 1px solid var(--line); }
+.demo-chat-compose label { color: var(--ink); font-size: .86rem; font-weight: 700; }
+.demo-chat-compose > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .6rem; }
+.demo-chat-compose textarea { width: 100%; padding: .55rem .7rem; border: 1px solid var(--line-2); border-radius: .5rem; color: var(--ink); font: inherit; resize: vertical; }
+.demo-chat-compose .button { min-height: 2.65rem; padding: .55rem .85rem; }
 .demo-samples {
   position: fixed;
   z-index: 21;
@@ -639,6 +656,8 @@ a.product-shot:hover > span { text-decoration: underline; }
   .record-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem; }
   .template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lookup-document-layout { grid-template-columns: minmax(0, 1fr); }
+  .demo-chat-layout { grid-template-columns: minmax(0, 1fr); }
+  .demo-chat-threads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 480px) {
@@ -650,6 +669,8 @@ a.product-shot:hover > span { text-decoration: underline; }
   .billing-row { grid-template-columns: minmax(0, 1fr); }
   .billing-invoice .chip { justify-self: start; }
   .template-preview, .template-grid, .lookup-modes { grid-template-columns: minmax(0, 1fr); }
+  .demo-chat-threads { grid-template-columns: minmax(0, 1fr); }
+  .demo-chat-threads button { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
 }
 
 @media print {

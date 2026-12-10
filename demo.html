@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#d1d5db">
   <title>FirmFlow demo</title>
-  <meta name="description" content="Explore FirmFlow with fictional client records, a sample task queue and preloaded lookup answers.">
+  <meta name="description" content="Explore FirmFlow with fictional client records, a sample task queue, team chat and preloaded lookup answers.">
   <link rel="canonical" href="https://www.lambtech.in/demo.html">
   <link rel="icon" href="assets/brand-mark.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,6 +18,7 @@
   <script defer src="assets/demo-billing.js"></script>
   <script defer src="assets/demo-records.js"></script>
   <script defer src="assets/demo-workspace.js"></script>
+  <script defer src="assets/demo-chat.js"></script>
 </head>
 <body class="demo-page" data-tabs data-demo-workspace>
   <div class="ribbon" aria-hidden="true"></div>
@@ -31,6 +32,7 @@
         <button id="firmflow-work-tab" type="button" aria-controls="firmflow-work">Work</button>
         <button id="firmflow-templates-tab" type="button" aria-controls="firmflow-templates">Templates</button>
         <button id="firmflow-billing-tab" type="button" aria-controls="firmflow-billing">Billing</button>
+        <button id="firmflow-chat-tab" type="button" aria-controls="firmflow-chat">Chat</button>
         <button id="firmflow-lookup-tab" type="button" aria-controls="firmflow-lookup" aria-label="Client lookup">Lookup</button>
       </nav>
       <div class="demo-bar-actions">
@@ -253,6 +255,52 @@
         </form>
       </dialog>
     </section>
+    <section id="firmflow-chat" data-tab-panel>
+      <div class="demo-heading workspace-heading">
+        <div><h1>Team chat</h1><p>Explore sample conversations and try sending a message in this browser tab.</p></div>
+      </div>
+      <div class="demo-chat-layout" data-tabs>
+        <div class="dashboard demo-chat-sidebar">
+          <div class="dashboard-top"><h2>Conversations</h2></div>
+          <div class="demo-chat-threads" data-tablist aria-label="Chat conversations" hidden>
+            <button id="chat-team-tab" type="button" aria-controls="chat-team"><strong>Firm operations</strong><small>Team channel</small></button>
+            <button id="chat-gst-tab" type="button" aria-controls="chat-gst"><strong>Cedarfield GST review</strong><small>Work conversation</small></button>
+            <button id="chat-vendors-tab" type="button" aria-controls="chat-vendors"><strong>Dev M.</strong><small>Direct message</small></button>
+          </div>
+        </div>
+        <div class="dashboard demo-chat-main">
+          <section id="chat-team" data-tab-panel>
+            <div class="dashboard-top"><h2>Firm operations</h2></div>
+            <div class="demo-chat-log" role="log" aria-label="Firm operations messages">
+              <article><p class="demo-chat-byline"><strong>Mira K.</strong><small>9:15 am</small></p><p>Morning team. Please post any filing blockers here before our review.</p></article>
+              <article><p class="demo-chat-byline"><strong>Asha R.</strong><small>9:24 am</small></p><p>Fernline&rsquo;s <a class="text-link" href="#firmflow-work/F-0003">quarterly TDS statement</a> is filed. I&rsquo;m preparing the next checklist.</p></article>
+            </div>
+          </section>
+          <section id="chat-gst" data-tab-panel>
+            <div class="dashboard-top"><h2>Cedarfield GST review</h2><a class="text-link" href="#firmflow-work/T-0007">Open ticket</a></div>
+            <div class="demo-chat-log" role="log" aria-label="Cedarfield GST review messages">
+              <article><p class="demo-chat-byline"><strong>Rohan P.</strong><small>10:05 am</small></p><p>The <a class="text-link" href="#firmflow-work/F-0002">GSTR-1 filing</a> is ready for manager review. Please match outward supplies to the sales register.</p></article>
+              <article><p class="demo-chat-byline"><strong>Mira K.</strong><small>10:18 am</small></p><p>I&rsquo;ll review the reconciliation this afternoon and flag any differences here.</p></article>
+            </div>
+          </section>
+          <section id="chat-vendors" data-tab-panel>
+            <div class="dashboard-top"><h2>Dev M.</h2></div>
+            <div class="demo-chat-log" role="log" aria-label="Messages with Dev M.">
+              <article><p class="demo-chat-byline"><strong>Dev M.</strong><small>11:02 am</small></p><p>I&rsquo;ve followed up with Fernline about the missing <a class="text-link" href="#firmflow-work/T-0006">vendor statements</a>.</p></article>
+              <article><p class="demo-chat-byline"><strong>Dev M.</strong><small>11:09 am</small></p><p>I&rsquo;ll update the ticket when they come in.</p></article>
+            </div>
+          </section>
+          <form class="demo-chat-compose" data-chat-compose hidden>
+            <label for="demo-chat-message">Message</label>
+            <div>
+              <textarea id="demo-chat-message" name="message" rows="2" maxlength="1000" placeholder="Write a message…" required></textarea>
+              <button class="button" type="submit">Send</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section id="firmflow-lookup" data-tab-panel>
       <div class="demo-heading workspace-heading"><div><p class="kicker">Lookup</p><h1>Ask FirmFlow</h1><p>Explore the firm&rsquo;s sample records or a sample document by choosing a preset question.</p></div></div>
       <div data-tabs data-demo-lookup-modes>
