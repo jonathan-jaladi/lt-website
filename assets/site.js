@@ -103,6 +103,33 @@ document.querySelectorAll("[data-tabs]").forEach((group) => {
   }
 });
 
+document.querySelectorAll("[data-archive-estimator]").forEach((tool) => {
+  const controls = tool.querySelector("fieldset");
+  const { archiveGb, staff, minutes } = controls.elements;
+  const archiveLabel = archiveGb.parentElement.querySelector("[data-range-value]");
+  const staffLabel = staff.parentElement.querySelector("[data-range-value]");
+  const minutesLabel = minutes.parentElement.querySelector("[data-range-value]");
+  const hoursOut = tool.querySelector("[data-estimator-hours]");
+  const storageOut = tool.querySelector("[data-estimator-storage]");
+  const number = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 1 });
+  const formatStorage = (gb) => (gb >= 1000 ? `${number.format(gb / 1000)} TB` : `${number.format(gb)} GB`);
+
+  const update = () => {
+    const gb = archiveGb.valueAsNumber;
+    const people = staff.valueAsNumber;
+    const mins = minutes.valueAsNumber;
+    archiveLabel.value = formatStorage(gb);
+    staffLabel.value = number.format(people);
+    minutesLabel.value = `${number.format(mins)} min`;
+    hoursOut.textContent = number.format((people * mins * 22) / 60);
+    storageOut.textContent = formatStorage(Math.round(gb * 0.2));
+  };
+
+  controls.addEventListener("input", update);
+  controls.disabled = false;
+  update();
+});
+
 document.querySelectorAll("[data-workload]").forEach((tool) => {
   const controls = tool.querySelector("fieldset");
   const { clients, tasks: tasksPerClient, minutes } = controls.elements;
