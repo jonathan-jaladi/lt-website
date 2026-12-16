@@ -71,7 +71,7 @@ a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .brand img { border-radius: 50%; flex: none; background: #fff; padding: 2px; }
 .dashboard-name img { border-radius: 50%; flex: none; }
 .nav-links { display: flex; gap: .2rem; align-items: center; }
-.nav-links a { color: #334155; text-decoration: none; font-size: .9rem; font-weight: 600; padding: .5rem .85rem; border-radius: .6rem; transition: background .15s, color .15s; }
+.nav-links a { color: #334155; text-decoration: none; font-size: .9rem; font-weight: 600; padding: .5rem .85rem; border-radius: .6rem; white-space: nowrap; transition: background .15s, color .15s; }
 .nav-links a:hover { color: var(--ink); background: #0f172a14; }
 .nav-links [aria-current] { color: #fff; background: var(--ink); }
 .nav-links [aria-current]:hover { color: #fff; background: var(--ink-2); }
@@ -103,7 +103,7 @@ html:has(.floating-demo) { scroll-padding-bottom: calc(5.5rem + env(safe-area-in
 
 /* ---------- hero with the animated ribbon ---------- */
 .hero, .subpage-hero { position: relative; background: transparent; }
-.hero { padding-block: clamp(4.5rem, 9vw, 8.5rem) clamp(4rem, 8vw, 7rem); }
+.hero { padding-block: clamp(3.5rem, 6.5vw, 6rem) clamp(3.25rem, 6vw, 5.25rem); }
 .ribbon { position: fixed; z-index: -1; inset: 0; pointer-events: none; }
 .ribbon canvas { width: 100%; height: 100%; display: block; }
 /* Fallback before/without WebGL: a soft static ribbon. */
@@ -804,6 +804,13 @@ a.product-shot:hover > span { text-decoration: underline; }
 .career-actions { display: grid; gap: .7rem; }
 .career-actions .button { width: 100%; }
 
+.team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.team-card { display: flex; flex-direction: column; gap: .55rem; padding: 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-sm); }
+.team-role { font: 600 .72rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.team-card h3 { font-size: 1.2rem; }
+.team-card p { font-size: .93rem; }
+.team-card .text-link { margin-top: auto; padding-top: .35rem; font-size: .88rem; }
+
 /* Scroll reveal (enabled by site.js) */
 .reveal-ready .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); }
 .reveal-ready .reveal.is-in { opacity: 1; transform: none; }
@@ -837,20 +844,18 @@ a.product-shot:hover > span { text-decoration: underline; }
 }
 @media (max-width: 920px) {
   .hero-layout { gap: 2.5rem; }
-  .hero h1 { font-size: clamp(2.9rem, 7.6vw, 4.6rem); }
-}
-@media (max-width: 825px) {
+  .hero h1 { font-size: clamp(2.8rem, 7vw, 4.3rem); }
   .wrap { width: calc(100% - 2.5rem); }
   .nav { display: flex; flex-wrap: wrap; gap: 0 .65rem; padding-block: .75rem; min-height: 0; }
   .nav .brand { margin-right: auto; }
   .back-nav { display: block; padding-block: .8rem; font-size: .88rem; font-weight: 700; }
   .menu-toggle { display: block; order: 2; }
-  .nav > .button { min-height: 2.6rem; padding: .5rem .75rem; font-size: .78rem; gap: .3rem; }
+  .nav > .button { min-height: 2.6rem; padding: .5rem .75rem; font-size: .8rem; gap: .3rem; }
   .nav-links { order: 3; width: 100%; flex-wrap: wrap; gap: .3rem; margin-top: .6rem; border-top: 1px solid #94a3b880; padding-top: .55rem; }
   .nav-links.is-collapsed { display: none; }
 }
 @media (max-width: 760px) {
-  .hero-layout, .split, .contact-layout, .workload-tool, .faq-layout, .feature-layout, .footer-grid { grid-template-columns: 1fr; }
+  .hero-layout, .split, .contact-layout, .workload-tool, .faq-layout, .feature-layout, .footer-grid, .team-grid { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(2.7rem, 10.5vw, 4.4rem); }
   .hero-visual { max-width: 38rem; }
   .ribbon { opacity: .6; }
