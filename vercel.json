@@ -15,6 +15,6 @@
     { "source": "/ca-tax.html", "destination": "/solutions.html", "permanent": true },
     { "source": "/logistics.html", "destination": "/", "permanent": true },
     { "source": "/custom-builds.html", "destination": "/solutions.html#custom-implementations", "permanent": true },
-    { "source": "/managed-teams.html", "destination": "/careers.html", "permanent": true }
+    { , "destination": "/careers.html", "permanent": true }
   ]
 }
