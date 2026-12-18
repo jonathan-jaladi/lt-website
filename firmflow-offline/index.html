@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d1d5db">
+  <title>FirmFlow | Offline walkthrough</title>
+  <link rel="icon" href="/brand.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/assets/site.js"></script>
+  <script defer src="/assets/wave.js"></script>
+  <script defer src="/assets/demo-billing.js"></script>
+  <script defer src="/assets/demo-records.js"></script>
+  <script defer src="/assets/demo-workspace.js"></script>
+  <script defer src="/assets/demo-chat.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body class="demo-page demo-offline" data-tabs data-demo-workspace>
+  <div class="ribbon" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="demo-bar">
+    <aside class="banner" id="banner" aria-label="Firm-wide announcement"></aside>
+    <div class="wrap demo-bar-inner">
+      <a class="brand" href="#firmflow-dashboard" aria-label="FirmFlow dashboard"><img src="assets/brand-mark.png" width="36" height="36" alt=""><span>FirmFlow</span></a>
+      <nav class="demo-nav" data-tablist aria-label="FirmFlow workspace" hidden>
+        <button id="firmflow-dashboard-tab" type="button" aria-controls="firmflow-dashboard">Dashboard</button>
+        <button id="firmflow-clients-tab" type="button" aria-controls="firmflow-clients">Clients</button>
+        <button id="firmflow-work-tab" type="button" aria-controls="firmflow-work">Work</button>
+        <button id="firmflow-templates-tab" type="button" aria-controls="firmflow-templates">Documents</button>
+        <button id="firmflow-billing-tab" type="button" aria-controls="firmflow-billing">Billing</button>
+        <button id="firmflow-lookup-tab" type="button" aria-controls="firmflow-lookup">AI Assistant</button>
+        <button id="firmflow-chat-tab" type="button" aria-controls="firmflow-chat"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></svg>Chat<span class="demo-chat-count" data-chat-total aria-label="3 unread messages">3</span></button>
+        <button id="announcements-tab" type="button" aria-controls="announcements">Announcements</button>
+        <button id="offer-tab" type="button" aria-controls="offer">Founding offer</button>
+      </nav>
+      <label class="demo-role">Demo role <select id="demo-role"><option value="staff">Staff</option><option value="admin">Admin</option></select></label>
+    </div>
+  </header>
+  <main class="wrap demo-workspace" id="main">
+    <section id="firmflow-dashboard" data-tab-panel>
+      <div class="demo-heading">
+        <div>
+          <p class="kicker">Good to see you, Mira</p>
+          <h1>What needs attention</h1>
+          <p>Filing stages and items waiting on you, overdue work, and jobs ready for billing.</p>
+        </div>
+        <div class="workspace-actions"><span class="demo-badge">Fictional workspace</span><a class="button" href="#firmflow-work/NEW-ENGAGEMENT">+ New engagement</a></div>
+      </div>
+      <dl class="demo-metrics">
+        <div><dt>Waiting on you</dt><dd>3</dd></div>
+        <div><dt>Overdue filings and tasks</dt><dd>2</dd></div>
+        <div><dt>Open tickets</dt><dd>3</dd></div>
+        <div><dt>Ready to bill</dt><dd>1</dd></div>
+      </dl>
+      <div class="demo-workspace-grid">
+        <div class="demo-panel-stack">
+          <section class="dashboard demo-waiting" aria-labelledby="demo-waiting">
+            <div class="dashboard-top"><h2 id="demo-waiting">Waiting on you</h2><span class="chip upcoming">3 open</span></div>
+            <ul class="demo-rows record-activity">
+              <li><div><a class="record-link" href="#firmflow-work/T-0007">Review GST return</a><p>Submitted for review &middot; Cedarfield Works</p></div><span class="demo-meta">Due in 2 days</span></li>
+              <li><div><a class="record-link" href="#firmflow-work/F-0002">GSTR-1 outward supplies</a><p>Manager review &middot; Cedarfield Works</p></div><span class="demo-meta">Due in 2 days</span></li>
+              <li><div><a class="record-link" href="#firmflow-work/E-0002">Annual accounts and close</a><p>Partner approval &middot; Maplebridge Retail</p></div><span class="demo-meta">Due in 3 days</span></li>
+            </ul>
+          </section>
+          <section class="dashboard" aria-labelledby="demo-activity">
+            <div class="dashboard-top"><h2 id="demo-activity">Recent activity</h2></div>
+            <ul class="demo-rows record-activity">
+              <li><div><a class="record-link" href="#firmflow-work/T-0005">Filing pack approved</a><p>Rohan P. completed the review for Cedarfield Works.</p></div><span class="demo-meta">Today</span></li>
+              <li><div><a class="record-link" href="#firmflow-clients/DEMO-02">Client profile reviewed</a><p>Dev M. checked the sample records for Fernline Studio.</p></div><span class="demo-meta">Yesterday</span></li>
+              <li><div><a class="record-link" href="#firmflow-work/T-0004">Reconciliation completed</a><p>Fernline Studio&rsquo;s ledger reconciliation moved to billing.</p></div><span class="demo-meta">Yesterday</span></li>
+            </ul>
+          </section>
+        </div>
+        <div class="demo-panel-stack">
+          <section class="dashboard" aria-labelledby="demo-next">
+            <div class="dashboard-top"><h2 id="demo-next">Your next steps</h2></div>
+            <ul class="demo-rows">
+              <li><div><a class="record-link" href="#firmflow-work/T-0008">Prepare TDS checklist</a><p>Asha R. &middot; Fernline Studio</p></div><span class="demo-meta">Due in 4 days</span></li>
+            </ul>
+          </section>
+          <section class="dashboard" aria-labelledby="demo-overdue">
+            <div class="dashboard-top"><h2 id="demo-overdue">Overdue</h2></div>
+            <ul class="demo-rows record-activity">
+              <li><div><a class="record-link" href="#firmflow-work/F-0001">TDS/TCS deposit (challan)</a><p class="demo-overdue">2 days overdue &middot; Dev M.</p></div></li>
+              <li><div><a class="record-link" href="#firmflow-work/T-0006">Request vendor statements</a><p class="demo-overdue">1 day overdue &middot; Dev M.</p></div></li>
+            </ul>
+          </section>
+          <section class="dashboard" aria-labelledby="demo-bill">
+            <div class="dashboard-top"><h2 id="demo-bill">Ready to bill</h2></div>
+            <ul class="demo-rows">
+              <li><div><a class="record-link" href="#firmflow-billing/INV-T-0005">Approve filing pack</a><p>Cedarfield Works</p></div><span class="demo-amount">&#8377;18,500</span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <div class="offline-pane dashboard-personal">
+        <div class="metrics" id="metrics"></div>
+        <div class="columns dashboard-columns">
+          <section class="card"><h2>My tasks</h2>
+            <form class="inline" id="task-form"><label class="sr" for="task-title">New task</label><input id="task-title" name="title" placeholder="Add a task for yourself" required maxlength="150"><button>Add task</button></form>
+            <div id="tasks"></div>
+          </section>
+          <section class="card"><h2>Latest firm update</h2><div id="latest-update"></div></section>
+        </div>
+      </div>
+    </section>
+    <section id="firmflow-clients" data-tab-panel>
+      <div class="demo-heading workspace-heading">
+        <div><p class="kicker">Clients</p><h1>Clients and their compliance</h1><p>Each client&rsquo;s profile determines the filings and deadlines in their calendar.</p></div>
+        <a class="button" href="#firmflow-clients/NEW">+ Add client</a>
+      </div>
+      <div class="dashboard workspace-table-wrap" tabindex="0" role="region" aria-label="Sample clients">
+        <table class="workspace-table">
+          <thead><tr><th scope="col">Client</th><th scope="col">Type</th><th scope="col">GST</th><th scope="col">Manager</th><th scope="col">Staff</th><th scope="col">Open now</th><th scope="col">Overdue</th><th scope="col">Tickets</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a class="record-link" href="#firmflow-clients/DEMO-01">Cedarfield Works</a><small>DEMO-01</small></th><td>Company</td><td>Monthly</td><td>Mira K.</td><td>Rohan P.</td><td>4</td><td>0</td><td>1</td></tr>
+            <tr><th scope="row"><a class="record-link" href="#firmflow-clients/DEMO-02">Fernline Studio</a><small>DEMO-02</small></th><td>Company</td><td>Quarterly</td><td>Dev M.</td><td>Asha R.</td><td>2</td><td><span class="chip overdue">1</span></td><td>2</td></tr>
+            <tr><th scope="row"><a class="record-link" href="#firmflow-clients/DEMO-03">Maplebridge Retail</a><small>DEMO-03</small></th><td>Partnership</td><td>Monthly</td><td>Mira K.</td><td>Dev M.</td><td>2</td><td><span class="chip overdue">1</span></td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="firmflow-work" data-tab-panel>
+      <div class="demo-heading workspace-heading">
+        <div><p class="kicker">Client work</p><h1>Work</h1><p>See recurring filings, engagements and one-off tickets across your sample clients.</p></div>
+        <div class="workspace-actions"><a class="button" href="#firmflow-work/NEW-TICKET">+ Raise ticket</a><a class="button secondary" href="#firmflow-work/NEW-ENGAGEMENT">+ New engagement</a></div>
+      </div>
+      <div class="workspace-collection" data-demo-collection>
+        <div class="workspace-filters" role="group" aria-label="Work type" hidden>
+          <button type="button" data-demo-filter="all" aria-pressed="true">All <span>12</span></button>
+          <button type="button" data-demo-filter="filing" aria-pressed="false">Recurring filings <span>4</span></button>
+          <button type="button" data-demo-filter="engagement" aria-pressed="false">Engagements <span>2</span></button>
+          <button type="button" data-demo-filter="ticket" aria-pressed="false">Tickets <span>6</span></button>
+        </div>
+        <form class="workspace-search" data-demo-search hidden>
+          <label for="demo-work-search">Search</label>
+          <div><input id="demo-work-search" name="search" type="search" placeholder="Client, filing, engagement or ticket"><button class="button" type="submit">Search</button></div>
+        </form>
+        <div class="dashboard workspace-table-wrap" tabindex="0" role="region" aria-label="Sample work">
+          <table class="workspace-table work-register">
+            <thead><tr><th scope="col">Due</th><th scope="col">Type</th><th scope="col">Client</th><th scope="col">Work</th><th scope="col">Owner</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr data-demo-item="filing"><td><span class="workspace-late">2 days late</span></td><td><span class="chip review">Filing</span></td><td>Maplebridge Retail</td><th scope="row"><a class="record-link" href="#firmflow-work/F-0001">TDS/TCS deposit (challan)</a><small>Income tax and TDS &middot; Sample month</small></th><td>Dev M.</td><td><span class="chip">Not started</span></td></tr>
+              <tr data-demo-item="ticket"><td><span class="workspace-late">1 day late</span></td><td><span class="chip upcoming">Ticket</span></td><td>Fernline Studio</td><th scope="row"><a class="record-link" href="#firmflow-work/T-0006">Request vendor statements</a><small>T-0006 &middot; Waiting for documents</small></th><td>Dev M.</td><td><span class="chip overdue">Overdue</span></td></tr>
+              <tr data-demo-item="engagement"><td>Today</td><td><span class="chip complete">Engagement</span></td><td>Cedarfield Works</td><th scope="row"><a class="record-link" href="#firmflow-work/E-0001">Statutory audit support</a><small>Manager: Mira K.</small></th><td>Mira K.</td><td><span class="chip review">In progress</span></td></tr>
+              <tr data-demo-item="filing"><td>In 2 days</td><td><span class="chip review">Filing</span></td><td>Cedarfield Works</td><th scope="row"><a class="record-link" href="#firmflow-work/F-0002">GSTR-1 outward supplies</a><small>GST &middot; Sample month</small></th><td>Rohan P.</td><td><span class="chip upcoming">Manager review</span></td></tr>
+              <tr data-demo-item="ticket"><td>In 2 days</td><td><span class="chip upcoming">Ticket</span></td><td>Cedarfield Works</td><th scope="row"><a class="record-link" href="#firmflow-work/T-0007">Review GST return</a><small>T-0007 &middot; Submitted for review</small></th><td>Mira K.</td><td><span class="chip review">In review</span></td></tr>
+              <tr data-demo-item="engagement"><td>In 3 days</td><td><span class="chip complete">Engagement</span></td><td>Maplebridge Retail</td><th scope="row"><a class="record-link" href="#firmflow-work/E-0002">Annual accounts and close</a><small>Manager: Mira K.</small></th><td>Mira K.</td><td><span class="chip upcoming">With partner</span></td></tr>
+              <tr data-demo-item="ticket"><td>In 4 days</td><td><span class="chip upcoming">Ticket</span></td><td>Fernline Studio</td><th scope="row"><a class="record-link" href="#firmflow-work/T-0008">Prepare TDS checklist</a><small>T-0008 &middot; Period review</small></th><td>Asha R.</td><td><span class="chip">Not started</span></td></tr>
+              <tr data-demo-item="filing"><td>In 7 days</td><td><span class="chip review">Filing</span></td><td>Cedarfield Works</td><th scope="row"><a class="record-link" href="#firmflow-work/F-0004">ROC annual return</a><small>Company filings &middot; Sample year</small></th><td>Rohan P.</td><td><span class="chip">Not started</span></td></tr>
+              <tr data-demo-item="filing"><td>Filed</td><td><span class="chip review">Filing</span></td><td>Fernline Studio</td><th scope="row"><a class="record-link" href="#firmflow-work/F-0003">Quarterly TDS statement</a><small>TDS &middot; Sample quarter</small></th><td>Asha R.</td><td><span class="chip complete">Filed</span></td></tr>
+              <tr data-demo-item="ticket"><td>Resolved</td><td><span class="chip upcoming">Ticket</span></td><td>Cedarfield Works</td><th scope="row"><a class="record-link" href="#firmflow-work/T-0005">Approve filing pack</a><small>T-0005 &middot; Ready to bill</small></th><td>Rohan P.</td><td><span class="chip complete">Resolved</span></td></tr>
+              <tr data-demo-item="ticket"><td>Resolved</td><td><span class="chip upcoming">Ticket</span></td><td>Fernline Studio</td><th scope="row"><a class="record-link" href="#firmflow-work/T-0004">Ledger reconciliation</a><small>T-0004 &middot; Draft invoice created</small></th><td>Dev M.</td><td><span class="chip complete">Resolved</span></td></tr>
+              <tr data-demo-item="ticket"><td>Resolved</td><td><span class="chip upcoming">Ticket</span></td><td>Cedarfield Works</td><th scope="row"><a class="record-link" href="#firmflow-work/T-0003">Vendor statement review</a><small>T-0003 &middot; Payout recorded</small></th><td>Rohan P.</td><td><span class="chip complete">Resolved</span></td></tr>
+            </tbody>
+          </table>
+          <p class="billing-empty" data-demo-empty role="status" hidden>No sample work matches this filter.</p>
+        </div>
+      </div>
+    </section>
+    <section id="firmflow-templates" class="offline-pane" data-tab-panel hidden>
+        <div class="heading">
+          <div><h1>Documents</h1><p>Search the firm’s files, scan new documents, and download templates.</p></div>
+          <div class="document-actions"><a class="button secondary" href="#firmflow-templates/templates">Templates</a><a class="button" href="#firmflow-templates/upload">Upload a document</a></div>
+        </div>
+        <details class="card" id="document-upload">
+          <summary>Upload and scan a document</summary>
+          <div class="columns">
+            <form class="card" id="upload-form"><h2>Upload from this laptop</h2>
+              <label for="upload-file">PNG, JPG, WebP, TXT or CSV</label><input id="upload-file" name="file" type="file" accept=".png,.jpg,.jpeg,.webp,.txt,.csv" required>
+              <button>Extract and file</button>
+            </form>
+            <div class="card sample"><img src="/sample.png" alt="Preview of the sample travel policy scan"><div><h2>Try the sample scan</h2><p>Travel and meal reimbursement policy</p><button type="button" id="sample-button">Scan sample and file</button> <a href="/sample.png" download="travel-policy-scan.png">Download sample</a></div></div>
+          </div>
+          <p id="upload-status" class="status" role="status"></p><div id="upload-result"></div>
+          <details><summary>File pasted text</summary>
+            <form id="paste-form"><label>Document title<input name="title" required maxlength="150"></label><label>Document text<textarea name="text" required maxlength="40000" rows="4"></textarea></label><button>Classify and file</button></form>
+          </details>
+        </details>
+        <details class="card" id="document-templates">
+          <summary>Download templates</summary>
+          <div id="template-list"></div>
+        </details>
+        <div class="card filter"><label>Search <input id="document-filter" type="search" placeholder="File name, client, or document text"></label><label>Category <select id="category-filter"></select></label></div>
+        <p id="document-count" class="record-meta document-count" role="status"></p>
+        <div id="document-list"></div>
+        <details class="card"><summary>Configure filing rules</summary><p>Use comma-separated keywords. The category with the most matches is selected. Ties and unrecognized documents go to Needs review.</p>
+          <form id="rules-form"><div id="rules"></div><button>Save filing rules</button> <span id="rules-status" role="status"></span></form>
+        </details>
+        <details class="card" id="workflow-templates"><summary>Client forms and compliance workflows</summary>
+      <div class="demo-heading workspace-heading">
+        <div><p class="kicker">Standard automation &middot; Templates</p><h1>Templates and forms</h1><p>Open sample onboarding forms, engagement letters, document checklists and filing reviews, with the client details already filled in.</p></div>
+      </div>
+      <div class="template-grid">
+        <a class="template-card" href="#firmflow-templates/FORM-01"><small>Per client</small><strong>Client onboarding and KYC</strong><p>Entity profile, registrations, authorisations and intake checks.</p><span>1 signed-off sample</span></a>
+        <a class="template-card" href="#firmflow-templates/FORM-02"><small>Per client</small><strong>Engagement letter and scope / fee sheet</strong><p>Services, fees, billing frequency and client acceptance.</p><span>1 awaiting sign-off</span></a>
+        <a class="template-card" href="#firmflow-templates/FORM-03"><small>Per client</small><strong>Document collection checklist</strong><p>Track the documents needed for the period and what is missing.</p><span>1 draft</span></a>
+        <a class="template-card" href="#firmflow-templates/FORM-04"><small>From a filing</small><strong>Filing and audit review checklist</strong><p>Review reconciliations, working papers and filing references.</p><span>1 signed-off sample</span></a>
+      </div>
+      <div class="billing-panels template-panels">
+        <section class="dashboard" aria-labelledby="demo-preview-form">
+          <div class="dashboard-top"><h2 id="demo-preview-form">Preview a form</h2></div>
+          <form class="dashboard-body template-preview" data-demo-form-preview hidden>
+            <label>Template<select name="template"><option value="FORM-01">Client onboarding and KYC</option><option value="FORM-02">Engagement letter</option><option value="FORM-03">Document collection checklist</option><option value="FORM-04">Filing and audit review</option></select></label>
+            <label>Client<select name="client"><option value="DEMO-01">Cedarfield Works</option><option value="DEMO-02">Fernline Studio</option><option value="DEMO-03">Maplebridge Retail</option></select></label>
+            <button class="button" type="submit">Open sample form</button>
+          </form>
+        </section>
+        <section class="dashboard" aria-labelledby="demo-all-forms" data-demo-collection>
+          <div class="dashboard-top"><h2 id="demo-all-forms">All forms</h2><span class="chip upcoming">1 awaiting sign-off</span></div>
+          <div class="billing-filter-wrap"><div class="billing-filters workspace-filters" role="group" aria-label="Form status" hidden>
+            <button type="button" data-demo-filter="all" aria-pressed="true">All</button><button type="button" data-demo-filter="draft" aria-pressed="false">Drafts</button><button type="button" data-demo-filter="review" aria-pressed="false">Awaiting sign-off</button><button type="button" data-demo-filter="returned" aria-pressed="false">Returned</button><button type="button" data-demo-filter="approved" aria-pressed="false">Signed off</button>
+          </div></div>
+          <p class="billing-empty" data-demo-empty role="status" hidden>No sample forms in this status.</p>
+          <ul class="demo-rows record-activity">
+            <li data-demo-item="approved"><div><a class="record-link" href="#firmflow-templates/FORM-04">Filing review &middot; Quarterly TDS statement</a><p>Fernline Studio &middot; Asha R.</p></div><span class="chip complete">Signed off</span></li>
+            <li data-demo-item="draft"><div><a class="record-link" href="#firmflow-templates/FORM-03">Document checklist &middot; Sample month</a><p>Fernline Studio &middot; Dev M.</p></div><span class="chip">Draft</span></li>
+            <li data-demo-item="review"><div><a class="record-link" href="#firmflow-templates/FORM-02">Engagement letter &middot; Annual accounts</a><p>Maplebridge Retail &middot; Mira K.</p></div><span class="chip upcoming">Awaiting sign-off</span></li>
+            <li data-demo-item="approved"><div><a class="record-link" href="#firmflow-templates/FORM-01">Onboarding / KYC</a><p>Cedarfield Works &middot; Rohan P.</p></div><span class="chip complete">Signed off</span></li>
+          </ul>
+        </section>
+        <section class="dashboard" aria-labelledby="demo-blueprints">
+          <div class="dashboard-top"><h2 id="demo-blueprints">Recurring compliance workflow blueprints</h2></div>
+          <ul class="demo-rows record-activity">
+            <li><div><a class="record-link" href="#firmflow-templates/GST">Monthly / quarterly GST</a><p>Preparation, manager review, filing and acknowledgement.</p></div><span class="chip complete">In use</span></li>
+            <li><div><a class="record-link" href="#firmflow-templates/TDS">Quarterly TDS / TCS statement</a><p>Reconcile deductions and verify the working papers.</p></div><span class="chip complete">In use</span></li>
+            <li><div><a class="record-link" href="#firmflow-templates/ADVANCE">Advance tax instalment</a><p>Prepare the estimate, review the instalment and record the challan.</p></div><span class="chip complete">In use</span></li>
+            <li><div><a class="record-link" href="#firmflow-templates/AUDIT">ITR and tax audit</a><p>Review working papers and move the return through sign-off.</p></div><span class="chip complete">In use</span></li>
+            <li><div><a class="record-link" href="#firmflow-templates/ROC">ROC / LLP filing</a><p>Review the filing pack and record its acknowledgement.</p></div><span class="chip complete">In use</span></li>
+          </ul>
+        </section>
+      </div>
+        </details>
+    </section>
+    <section id="firmflow-billing" data-tab-panel data-demo-billing>
+      <div class="demo-heading billing-heading">
+        <div>
+          <p class="kicker">Special automation &middot; Billing</p>
+          <h1>Ticket invoices and payouts</h1>
+          <p>When a ticket is resolved, FirmFlow drafts a client invoice and a worker payout from its billing terms. In this demo, approvals and payment references are simulated.</p>
+        </div>
+      </div>
+      <dl class="billing-totals" aria-label="Billing summary">
+        <div><dt>Invoiced before GST</dt><dd>&#8377;28,750<small>3 draft invoices</small></dd></div>
+        <div><dt>Payouts to approve</dt><dd><span data-payout-total="draft">&#8377;1,625</span><small>Drafted on resolution</small></dd></div>
+        <div><dt>Approved, to pay</dt><dd><span data-payout-total="approved">&#8377;813</span><small>Paid outside FirmFlow</small></dd></div>
+        <div><dt>Paid</dt><dd><span data-payout-total="paid">&#8377;1,575</span><small>With payment reference</small></dd></div>
+      </dl>
+      <div class="billing-panels">
+        <section class="dashboard" aria-labelledby="demo-worker-payouts">
+          <div class="dashboard-top"><h2 id="demo-worker-payouts">Worker payouts</h2></div>
+          <div class="billing-filter-wrap" data-payout-controls hidden>
+            <div class="billing-filters" role="group" aria-label="Payout status">
+              <button type="button" data-payout-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-payout-filter="draft" aria-pressed="false">To approve</button>
+              <button type="button" data-payout-filter="approved" aria-pressed="false">To pay</button>
+              <button type="button" data-payout-filter="paid" aria-pressed="false">Paid</button>
+            </div>
+          </div>
+          <p class="billing-empty" data-payout-empty hidden>No sample payouts in this status.</p>
+          <p class="billing-feedback" data-payout-feedback role="status" hidden></p>
+          <div class="billing-row" data-payout="PAY-T-0005" data-status="draft" data-minutes="150" data-rate="650">
+            <div><a class="record-link" href="#firmflow-billing/PAY-T-0005">PAY-T-0005 &middot; Asha R.</a><p><a class="text-link billing-ticket-link" href="#firmflow-work/T-0005">Filing pack review</a> &middot; Cedarfield Works</p></div>
+            <div><strong class="billing-amount" data-payout-amount>&#8377;1,625</strong><p class="billing-note" data-payout-note>2h 30m at &#8377;650/h</p></div>
+            <div class="billing-row-actions"><span class="chip upcoming" data-payout-badge>To approve</span><button type="button" class="billing-button" data-payout-secondary hidden>Adjust</button><button type="button" class="billing-button" data-payout-primary hidden>Approve &#8377;1,625</button></div>
+          </div>
+          <div class="billing-row" data-payout="PAY-T-0004" data-status="approved" data-minutes="75" data-rate="650">
+            <div><a class="record-link" href="#firmflow-billing/PAY-T-0004">PAY-T-0004 &middot; Dev M.</a><p><a class="text-link billing-ticket-link" href="#firmflow-work/T-0004">Ledger reconciliation</a> &middot; Fernline Studio</p></div>
+            <div><strong class="billing-amount" data-payout-amount>&#8377;813</strong><p class="billing-note" data-payout-note>1h 15m at &#8377;650/h</p></div>
+            <div class="billing-row-actions"><span class="chip review" data-payout-badge>Approved, to pay</span><button type="button" class="billing-button" data-payout-secondary hidden>Back to draft</button><button type="button" class="billing-button" data-payout-primary hidden>Mark paid</button></div>
+          </div>
+          <div class="billing-row" data-payout="PAY-T-0003" data-status="paid" data-minutes="210" data-rate="450" data-reference="DEMO-NEFT-0003">
+            <div><a class="record-link" href="#firmflow-billing/PAY-T-0003">PAY-T-0003 &middot; Rohan P.</a><p><a class="text-link billing-ticket-link" href="#firmflow-work/T-0003">Vendor statement review</a> &middot; Cedarfield Works</p></div>
+            <div><strong class="billing-amount" data-payout-amount>&#8377;1,575</strong><p class="billing-note" data-payout-note>3h 30m at &#8377;450/h &middot; DEMO-NEFT-0003</p></div>
+            <div class="billing-row-actions"><span class="chip complete" data-payout-badge>Paid</span><button type="button" class="billing-button" data-payout-secondary hidden>Back to draft</button><button type="button" class="billing-button" data-payout-primary hidden>Mark paid</button></div>
+          </div>
+        </section>
+        <section class="dashboard" aria-labelledby="demo-client-invoices">
+          <div class="dashboard-top"><h2 id="demo-client-invoices">Client invoices</h2><span class="billing-note">Sample drafts</span></div>
+          <a class="billing-row billing-invoice" href="#firmflow-billing/INV-T-0005" data-invoice="INV-T-0005" data-subtotal="18500" data-tax="3330"><span><strong>INV-T-0005 &middot; Cedarfield Works</strong><small>Filing pack &middot; 5 h at &#8377;3,700/h</small></span><span class="billing-amount">&#8377;18,500 + &#8377;3,330 GST</span><span class="chip">Draft</span></a>
+          <a class="billing-row billing-invoice" href="#firmflow-billing/INV-T-0004" data-invoice="INV-T-0004" data-subtotal="6250" data-tax="1125"><span><strong>INV-T-0004 &middot; Fernline Studio</strong><small>Ledger reconciliation &middot; 2.5 h at &#8377;2,500/h</small></span><span class="billing-amount">&#8377;6,250 + &#8377;1,125 GST</span><span class="chip">Draft</span></a>
+          <a class="billing-row billing-invoice" href="#firmflow-billing/INV-T-0003" data-invoice="INV-T-0003" data-subtotal="4000" data-tax="720"><span><strong>INV-T-0003 &middot; Cedarfield Works</strong><small>Vendor statement review &middot; 2 h at &#8377;2,000/h</small></span><span class="billing-amount">&#8377;4,000 + &#8377;720 GST</span><span class="chip">Draft</span></a>
+        </section>
+      </div>
+      <dialog class="billing-dialog" aria-labelledby="billing-adjust-title" data-payout-dialog>
+        <form method="dialog">
+          <h2 id="billing-adjust-title">Adjust sample payout</h2>
+          <label>Hourly rate (&#8377;)<input name="rate" type="number" min="1" max="100000" step="1" required></label>
+          <div class="billing-row-actions"><button class="button secondary" type="submit" value="cancel" formnovalidate>Cancel</button><button class="button" type="submit" value="save">Save rate</button></div>
+        </form>
+      </dialog>
+    </section>
+    <section id="firmflow-chat" data-tab-panel>
+      <div class="demo-chat-layout">
+        <aside class="demo-chat-sidebar" aria-labelledby="demo-chat-title">
+          <header class="demo-chat-heading"><h1 id="demo-chat-title">Team chat</h1><p>Everyone in the firm</p></header>
+          <nav class="demo-chat-threads" aria-label="Chat conversations">
+            <section aria-labelledby="demo-chat-channels">
+              <div class="demo-chat-group"><h2 id="demo-chat-channels">Channels</h2><button type="button" data-chat-new="channel" aria-label="Add channel">+</button></div>
+              <div data-chat-list="channel"></div>
+            </section>
+            <section aria-labelledby="demo-chat-direct">
+              <div class="demo-chat-group"><h2 id="demo-chat-direct">Direct messages</h2><button type="button" data-chat-new="direct" aria-label="New direct message">+</button></div>
+              <p data-chat-empty>None yet. Press + to message someone.</p>
+              <div data-chat-list="direct"></div>
+            </section>
+            <section aria-labelledby="demo-chat-departments">
+              <div class="demo-chat-group"><h2 id="demo-chat-departments">Departments</h2></div>
+              <div data-chat-list="department"></div>
+            </section>
+          </nav>
+        </aside>
+        <section class="demo-chat-main" aria-labelledby="demo-chat-thread">
+          <header class="demo-chat-heading"><h2 id="demo-chat-thread"># general</h2><p data-chat-description>Firm-wide announcements and anything that doesn&rsquo;t fit elsewhere</p></header>
+          <div class="demo-chat-log" role="log" aria-labelledby="demo-chat-thread" tabindex="0"></div>
+          <form class="demo-chat-compose" aria-label="Send a demo message">
+            <textarea id="demo-chat-message" name="message" rows="2" maxlength="1000" aria-label="Message" required></textarea>
+            <button class="button" type="submit" disabled>Send</button>
+          </form>
+        </section>
+      </div>
+      <dialog class="demo-chat-dialog" aria-labelledby="demo-chat-dialog-title">
+        <form>
+          <h2 id="demo-chat-dialog-title"></h2>
+          <label data-chat-channel-field>Channel name<input name="channel" maxlength="32" pattern="[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*" placeholder="e.g. payroll"></label>
+          <label data-chat-person-field>Team member<select name="person"></select></label>
+          <div><button class="button secondary" type="button" data-chat-cancel>Cancel</button><button class="button" type="submit" data-chat-confirm></button></div>
+        </form>
+      </dialog>
+    </section>
+
+    <section id="firmflow-lookup" class="offline-pane" data-tab-panel hidden>
+        <div class="heading"><div><h1>Ask FirmFlow</h1><p>Search every filed document by name, client, or content. Attach a new file to make it searchable here.</p></div></div>
+        <div class="card chat">
+          <div id="chat-log" role="log" aria-label="Chat conversation"><div class="message"><p>Ask me about the firm’s documents, or attach a file and ask me to scan and file it.</p></div></div>
+          <div class="chat-prompts">
+            <button class="secondary" type="button" data-sample-question>How many casual leave days do we get?</button>
+            <button class="secondary" type="button" data-sample-question>What time does the Pune office open?</button>
+            <button class="secondary" type="button" data-sample-question>Who approves a laptop replacement?</button>
+            <button class="secondary" type="button" id="sample-question" data-sample-question>What is the new meal reimbursement limit?</button>
+          </div>
+          <form id="chat-form"><label class="sr" for="question">Your message</label><div class="inline"><input id="question" name="question" placeholder="Ask a question or say ‘Scan and file this’" maxlength="300"><button>Send</button></div>
+            <label>Attach a scan, text file or CSV <input name="file" type="file" accept=".png,.jpg,.jpeg,.webp,.txt,.csv"></label>
+          </form>
+        </div>
+        <details class="card" id="assistant-examples"><summary>Sample questions and source records</summary>
+      <div data-tabs data-demo-lookup-modes>
+        <div class="lookup-modes" data-tablist aria-label="Lookup mode" hidden>
+          <button id="lookup-firm-tab" type="button" aria-controls="lookup-firm"><strong>Clients, filings and the books</strong><span>Check deadlines, client details and billing using sample workspace records.</span></button>
+          <button id="lookup-documents-tab" type="button" aria-controls="lookup-documents"><strong>Look up a document</strong><span>See how answers link back to a passage in a sample document.</span></button>
+        </div>
+        <div id="lookup-firm" data-tab-panel>
+        <section class="dashboard" aria-labelledby="client-lookup" data-tabs>
+        <div class="dashboard-top"><h2 id="client-lookup">Sample questions</h2></div>
+        <div class="dashboard-body demo-questions">
+          <div class="demo-question-options" data-tablist aria-label="Sample lookup questions" hidden>
+            <button id="question-address" type="button" aria-controls="answer-address">What address is on file for Cedarfield Works?</button>
+            <button id="question-director" type="button" aria-controls="answer-director">Who is listed as a director of Cedarfield Works?</button>
+            <button id="question-gst" type="button" aria-controls="answer-gst">Who owns the GST review, and when is it due?</button>
+            <button id="question-vendors" type="button" aria-controls="answer-vendors">What&rsquo;s holding up the Fernline Studio work?</button>
+            <button id="question-billing" type="button" aria-controls="answer-billing">What&rsquo;s ready to bill for Cedarfield Works?</button>
+          </div>
+          <section class="demo-answer" id="answer-address" data-tab-panel>
+            <h3>Registered address</h3>
+            <p>Cedarfield Works&rsquo; registered address is 12 Example Road, Pune.</p>
+            <details><summary>View sample client profile</summary><dl><div><dt>Client</dt><dd>Cedarfield Works (DEMO-01)</dd></div><div><dt>Registered address</dt><dd>12 Example Road, Pune</dd></div></dl></details>
+          </section>
+          <section class="demo-answer" id="answer-director" data-tab-panel>
+            <h3>Director on record</h3>
+            <p>Anika S. is listed as a director of Cedarfield Works.</p>
+            <details><summary>View sample director register</summary><dl><div><dt>Company</dt><dd>Cedarfield Works</dd></div><div><dt>Director listed on page 2</dt><dd>Anika S.</dd></div></dl></details>
+          </section>
+          <section class="demo-answer" id="answer-gst" data-tab-panel>
+            <h3>GST review</h3>
+            <p>Mira K. owns the review for Cedarfield Works. It&rsquo;s due in two days.</p>
+            <details><summary>View sample filing tracker</summary><dl><div><dt>Task</dt><dd>Review GST return</dd></div><div><dt>Owner</dt><dd>Mira K.</dd></div><div><dt>Due</dt><dd>In two days</dd></div></dl></details>
+          </section>
+          <section class="demo-answer" id="answer-vendors" data-tab-panel>
+            <h3>Fernline Studio blocker</h3>
+            <p>Dev M. is waiting for vendor statements before the team can finish reconciliation.</p>
+            <details><summary>View sample reconciliation note</summary><dl><div><dt>Assigned to</dt><dd>Dev M.</dd></div><div><dt>Blocker</dt><dd>Vendor statements pending</dd></div></dl></details>
+          </section>
+          <section class="demo-answer" id="answer-billing" data-tab-panel>
+            <h3>Ready to bill</h3>
+            <p>The Cedarfield Works filing pack is approved for billing at &#8377;18,500.</p>
+            <details><summary>View sample billing approval</summary><dl><div><dt>Approved by</dt><dd>Rohan P.</dd></div><div><dt>Approved amount</dt><dd>&#8377;18,500</dd></div></dl></details>
+          </section>
+        </div>
+        </section>
+        </div>
+        <div id="lookup-documents" data-tab-panel>
+          <div class="lookup-document-layout">
+            <section class="dashboard" aria-labelledby="lookup-sample-docs">
+              <div class="dashboard-top"><h2 id="lookup-sample-docs">Sample documents</h2></div>
+              <ul class="demo-rows record-activity">
+                <li><div><strong>Cedarfield filing notes</strong><p>Client call notes &middot; 1 sample page</p></div></li>
+              </ul>
+            </section>
+            <section class="dashboard lookup-document" aria-labelledby="lookup-doc-name" data-tabs>
+              <div class="dashboard-top"><h2 id="lookup-doc-name">cedarfield-filing-notes.txt</h2><span class="demo-meta">Sample document</span></div>
+              <div class="dashboard-body demo-questions">
+                <div class="demo-question-options" data-tablist aria-label="Document questions" hidden>
+                  <button id="document-priority-tab" type="button" aria-controls="document-priority">What should the reviewer check?</button>
+                  <button id="document-deadline-tab" type="button" aria-controls="document-deadline">What is the target filing date?</button>
+                </div>
+                <section class="demo-answer" id="document-priority" data-tab-panel><h3>Review priority</h3><p>Check the outward supplies against the sample sales register before manager review.</p><details><summary>View source passage</summary><p>Page 1 &middot; &ldquo;Before Mira reviews the return, match the outward supplies to the month-end sales register.&rdquo;</p></details></section>
+                <section class="demo-answer" id="document-deadline" data-tab-panel><h3>Filing target</h3><p>The sample target is two days from now.</p><details><summary>View source passage</summary><p>Page 1 &middot; &ldquo;Aim to finish the review and file within two days.&rdquo;</p></details></section>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+        </details>
+    </section>
+    <section id="announcements" class="offline-pane" data-tab-panel hidden>
+        <div class="heading"><div><h1>Announcements</h1><p>Publish firm-wide news and turn updates into personal tasks.</p></div></div>
+        <div class="columns announcement-columns">
+          <div id="announcement-list"></div>
+          <details class="card" id="announcement-compose" data-announcement-admin hidden>
+            <summary>New announcement</summary>
+            <form id="announcement-form">
+              <label>Banner headline<input name="title" required maxlength="90" placeholder="New travel reimbursement policy"></label>
+              <label>Update<textarea name="body" rows="4" required maxlength="700" placeholder="The travel policy is changing on 1 January."></textarea></label>
+              <label>Source document<select name="source"></select></label>
+              <label class="check"><input type="checkbox" name="pinned" checked> Pin to the top of the workspace</label><button>Publish announcement</button>
+            </form>
+          </details>
+        </div>
+    </section>
+    <section id="offer" class="offline-pane" data-tab-panel hidden>
+        <div class="heading"><div><p class="eyebrow">FirmFlow for CA firms</p><h1>Founding offer</h1><p>Get firm documents, announcements and follow-up tasks into one workspace.</p></div></div>
+        <div class="metrics prices">
+          <div><span>One-time founding price</span><strong>₹50,000</strong><p>Standard ₹75,000. Founding discount ₹25,000.</p></div>
+          <div><span>Recurring subscription</span><strong>₹10,000</strong><p>Per month</p></div>
+          <div><span>Referral commission</span><strong>10%</strong><p>For successful referrals</p></div>
+        </div>
+    </section>
+    <p class="sr" id="workspace-status" role="status"></p>
+  </main>
+  <button class="demo-samples" type="button" data-demo-tab="firmflow-lookup" hidden><span>Sample questions</span><span class="demo-chat-assistant"><span aria-hidden="true">&#10022;</span> Ask FirmFlow</span></button>
+</body>
+</html>

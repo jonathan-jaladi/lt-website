@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1500">
+  <title>LambTech X Profile Banner</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <style>
+    :root {
+      --paper: #fff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-ink: #3730a3;
+      --accent-soft: #eef2ff;
+      --body: Manrope, system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 1500px;
+      height: 500px;
+      overflow: hidden;
+    }
+
+    body { font: 400 18px/1.5 var(--body); }
+    h1, h2, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+
+    .banner {
+      position: relative;
+      width: 1500px;
+      height: 500px;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stripe-pattern {
+      position: absolute;
+      top: -56px;
+      left: -54px;
+      width: 445px;
+      height: 540px;
+      clip-path: polygon(23% 0, 52% 0, 36% 68%, 100% 68%, 93% 94%, 0 94%);
+      background: repeating-linear-gradient(
+        135deg,
+        rgba(79, 70, 229, .07) 0 6px,
+        transparent 6px 17px,
+        rgba(71, 85, 105, .06) 17px 23px,
+        transparent 23px 34px
+      );
+    }
+
+    .ribbon {
+      position: absolute;
+      inset: 0 0 0 430px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ribbon::before, .ribbon::after {
+      content: "";
+      position: absolute;
+      height: 260px;
+      width: 900px;
+      border-radius: 50%;
+      transform: rotate(-24deg);
+    }
+
+    .ribbon::before { right: -300px; top: 178px; border: 44px solid #eef2ff; }
+    .ribbon::after { right: -310px; top: 196px; border: 1px solid #c7d2fe; }
+
+    .message {
+      position: absolute;
+      inset: 50px auto 50px 450px;
+      width: 540px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--accent-ink);
+      font: 600 14px/20px var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 40px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .headline {
+      margin-top: 18px;
+      font: 800 65px/1.04 var(--body);
+      letter-spacing: -.046em;
+    }
+
+    .headline span { display: block; white-space: nowrap; }
+    .headline .accent { color: var(--accent); }
+
+    .subline {
+      max-width: 520px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 28px;
+      text-wrap: balance;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+      white-space: nowrap;
+    }
+
+    .tags li {
+      padding: 5px 12px;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .site-address {
+      margin-top: 18px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 24px;
+    }
+
+    .dashboard-visual {
+      position: absolute;
+      top: 95px;
+      left: 1000px;
+      width: 390px;
+      height: 310px;
+    }
+
+    .dashboard {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 20px 48px -12px #0f172a40;
+    }
+
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .dashboard-header h2 { font-size: 15px; font-weight: 800; }
+
+    .illustration {
+      padding: 3px 8px;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #cbd5e1;
+      font: 500 10px/15px var(--mono);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 14px 16px 10px;
+    }
+
+    .stats li {
+      padding: 8px 9px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .stats li:nth-child(1) { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+    .stats li:nth-child(2) { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .stats li:nth-child(3) { background: var(--accent-soft); border-color: #c7d2fe; color: var(--accent-ink); }
+
+    .stats strong {
+      display: block;
+      margin-top: 2px;
+      font: 700 27px/1.05 var(--mono);
+      letter-spacing: -.05em;
+    }
+
+    .tasks {
+      width: calc(100% - 32px);
+      margin-inline: 16px;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .tasks tr { border-bottom: 1px solid var(--line); }
+    .tasks tr:last-child { border-bottom: 0; }
+    .tasks th, .tasks td { height: 42px; padding: 0 4px; white-space: nowrap; }
+    .tasks th { width: 43%; text-align: left; font-size: 13px; font-weight: 800; }
+    .tasks td:nth-child(2) { color: var(--muted); font: 600 12px/1.3 var(--mono); }
+    .tasks td:last-child { text-align: right; }
+
+    .task-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .task-status::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .task-status.overdue { background: #fff1f2; color: #be123c; }
+    .task-status.review { background: var(--accent-soft); color: var(--accent-ink); }
+
+    .source {
+      position: absolute;
+      bottom: -12px;
+      left: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--accent-ink);
+      box-shadow: 0 8px 20px -10px #0f172a55;
+      font: 600 12px/17px var(--mono);
+      white-space: nowrap;
+    }
+
+    .source::before {
+      content: "";
+      width: 6px;
+      height: 10px;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: translateY(-1px) rotate(45deg);
+    }
+  </style>
+</head>
+<body>
+  <main class="banner">
+    <div class="stripe-pattern" aria-hidden="true"></div>
+    <div class="ribbon" aria-hidden="true"></div>
+    <div class="message">
+      <p class="eyebrow">Early access · For CA, CS &amp; compliance firms</p>
+      <h1 class="headline">
+        <span>Run your practice</span>
+        <span class="accent">from one place.</span>
+      </h1>
+      <p class="subline">Recurring work, projects, documents and lookup with sources.</p>
+      <ul class="tags" aria-label="Product features">
+        <li>Recurring work</li>
+        <li>Projects</li>
+        <li>Data lookup</li>
+        <li>Dashboard</li>
+      </ul>
+      <p class="site-address">www.lambtech.in</p>
+    </div>
+    <div class="dashboard-visual">
+      <section class="dashboard" aria-labelledby="dashboard-title">
+        <header class="dashboard-header">
+          <h2 id="dashboard-title">Practice overview</h2>
+          <span class="illustration">Illustration</span>
+        </header>
+        <ul class="stats" aria-label="Example task counts">
+          <li>Overdue <strong>1</strong></li>
+          <li>Due this week <strong>2</strong></li>
+          <li>In review <strong>2</strong></li>
+        </ul>
+        <table class="tasks" aria-label="Example tasks">
+          <tbody>
+            <tr><th scope="row">PF records</th><td>DEMO-04</td><td><span class="task-status overdue">Overdue</span></td></tr>
+            <tr><th scope="row">GST review</th><td>DEMO-01</td><td><span class="task-status review">In review</span></td></tr>
+            <tr><th scope="row">TDS checklist</th><td>DEMO-02</td><td><span class="task-status">Pending</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <p class="source">Source: DEMO-01 client record</p>
+    </div>
+  </main>
+</body>
+</html>
