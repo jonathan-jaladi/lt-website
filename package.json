@@ -1,0 +1,16 @@
+{
+  "name": "lambtech-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --target=es2020 --format=iife --outfile=assets/home.js",
+    "test": "node --test tests/early-access.test.js"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
