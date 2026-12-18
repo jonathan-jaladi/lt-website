@@ -93,7 +93,7 @@ function SiteHeader() {
       <nav className="wrap nav home-nav" aria-label="Main navigation">
         <a className="brand home-brand" href="/" aria-label="LambTech home" onClick={closeMenu}>
           <img src="assets/brand-mark.png" width="36" height="36" alt="" />
-          <span>LambTech<span className="brand-period">.</span></span>
+          <span className="brand-wordmark"><span>Lamb</span><span className="brand-name-tech">Tech</span><span className="brand-period">.</span></span>
         </a>
         <button className="menu-toggle home-menu-toggle" type="button" aria-controls="primary-nav" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? "Close" : "Menu"}
@@ -102,6 +102,7 @@ function SiteHeader() {
           <a href="#fears" onClick={closeMenu}>Fears</a>
           <a href="#privacy" onClick={closeMenu}>Privacy</a>
           <a href="#faq" onClick={closeMenu}>FAQ</a>
+          <a href="#solution" onClick={closeMenu}>Solution</a>
           <a href="#founder" onClick={closeMenu}>Founder</a>
         </div>
         <a className="button button-nav" href="#contact-form" onClick={() => { track("Navigation request a 10-minute chat"); closeMenu(); }}>
@@ -263,6 +264,47 @@ function PrivacyFaq() {
   );
 }
 
+function Solution() {
+  const steps = [
+    {
+      title: "Start with the folders you already use",
+      copy: "Choose existing office drives and shared folders. Your team keeps its current tools and file locations.",
+    },
+    {
+      title: "Clean and read files locally",
+      copy: "Group duplicate documents and run OCR on scanned PDFs using your office hardware.",
+    },
+    {
+      title: "Find the answer with its source",
+      copy: "Search the archive and open the exact file and page behind a result, so your team can verify it.",
+    },
+  ];
+
+  return (
+    <section className="solution-section" id="solution" aria-labelledby="solution-title">
+      <div className="wrap solution-layout">
+        <div className="solution-intro">
+          <p className="eyebrow-label"><span className="section-index">04</span> The local-first solution</p>
+          <h2 id="solution-title">Make local client files easier to find and trust.</h2>
+          <p>LambTech adds a cleanup and cited-lookup layer beneath your existing software. Files stay on office hardware, with no external cloud upload.</p>
+          <div className="solution-proof"><Icon name="lock" size={18} /><span>Keep Tally, Excel, and your current practice tracker.</span></div>
+        </div>
+        <ol className="solution-steps">
+          {steps.map(({ title, copy }, index) => (
+            <li key={title}>
+              <span className="solution-step-number">0{index + 1}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 function Founder() {
   return (
     <section className="founder-section" id="founder" aria-labelledby="founder-title">
@@ -272,7 +314,7 @@ function Founder() {
           <span className="founder-photo-label">Founder, LambTech</span>
         </div>
         <div className="founder-note">
-          <p className="eyebrow-label"><span className="section-index">04</span> A note from the founder</p>
+          <p className="eyebrow-label"><span className="section-index">05</span> A note from the founder</p>
           <h2 id="founder-title">Listening before building more.</h2>
           <blockquote>
             <p>I’m Jonathan Jaladi, an Industrial Engineering student at MIT Manipal. I’m speaking with CA partners across India to validate whether local drive chaos and cloud hesitation are worth solving before overbuilding.</p>
@@ -370,7 +412,7 @@ function Contact() {
     <section className="home-section contact-section" id="contact-form" aria-labelledby="contact-title">
       <div className="wrap contact-layout">
         <div className="contact-intro">
-          <p className="eyebrow-label"><span className="section-index">05</span> A short, useful conversation</p>
+          <p className="eyebrow-label"><span className="section-index">06</span> A short, useful conversation</p>
           <h2 id="contact-title">Where does your archive make work harder?</h2>
           <p>Share the headache you would fix first. We’ll use your feedback to decide what is worth building.</p>
           <div className="contact-assurance"><Icon name="lock" size={17} /><span>No client files. No pressure. Just a 10-minute archive conversation.</span></div>
@@ -386,7 +428,7 @@ function Footer() {
   return (
     <footer className="home-footer">
       <div className="wrap home-footer-inner">
-        <span className="footer-wordmark">LambTech<span>.</span></span>
+        <span className="footer-wordmark"><span>Lamb</span><span className="brand-name-tech">Tech</span><span className="brand-period">.</span></span>
         <nav aria-label="Footer navigation">
           <a href="/">Home</a>
           <a href="privacy.html">Privacy</a>
@@ -408,6 +450,7 @@ function App() {
         <Fears />
         <FitStrip />
         <PrivacyFaq />
+        <Solution />
         <Founder />
         <Contact />
       </main>

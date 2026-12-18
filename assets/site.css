@@ -1037,6 +1037,7 @@ a.product-shot:hover > span { text-decoration: underline; }
 }
 
 .home-page {
+  --heading: "Inter Tight", Inter, ui-sans-serif, system-ui, sans-serif;
   --home-paper: #f5f6ff;
   --home-ink: #11182f;
   --home-muted: #4f5b73;
@@ -1052,7 +1053,8 @@ a.product-shot:hover > span { text-decoration: underline; }
   color: var(--home-ink);
   font-family: var(--body);
 }
-.home-page h1, .home-page h2, .home-page h3 { font-family: var(--heading); letter-spacing: -.035em; }
+.home-page h1, .home-page h2 { font-family: var(--heading); font-weight: 800; letter-spacing: -.025em; }
+.home-page h3 { font-family: var(--heading); font-weight: 700; letter-spacing: -.015em; }
 .home-page p { color: inherit; }
 .home-page :focus-visible { outline: 3px solid #818cf8; outline-offset: 4px; }
 .home-page .site-header.home-header { background: #101b24f5; border-bottom: 1px solid #ffffff1a; backdrop-filter: blur(18px); }
@@ -1060,9 +1062,11 @@ a.product-shot:hover > span { text-decoration: underline; }
 .home-page .nav.home-nav { position: relative; grid-template-columns: auto 1fr auto; min-height: 5rem; gap: clamp(1rem, 3vw, 2.8rem); }
 .home-page .home-brand { color: #f7f8f6; gap: .55rem; font-size: 1.15rem; }
 .home-page .home-brand img { width: 2.1rem; height: 2.1rem; border: 1px solid #ffffff29; }
-.brand-period, .footer-wordmark span { color: var(--home-accent-light); }
+.home-brand .brand-wordmark { display: inline-flex; align-items: baseline; font-family: var(--heading); font-size: 1.45rem; font-weight: 800; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+.home-brand .brand-name-tech { color: #c7d2fe; }
+.brand-period { color: #818cf8; }
 .home-page .home-nav-links { justify-self: center; gap: clamp(.1rem, 1vw, .7rem); }
-.home-page .home-nav-links a { color: #c3ced1; font-size: .85rem; padding: .55rem .8rem; transition: color .18s, background .18s; }
+.home-page .home-nav-links a { color: #c3ced1; font-size: .9rem; padding: .55rem .8rem; transition: color .18s, background .18s; }
 .home-page .home-nav-links a:hover { color: #fff; background: #ffffff10; }
 .home-page .home-menu-toggle { color: #fff; border-color: #ffffff42; background: #ffffff0b; }
 .home-page .button {
@@ -1096,7 +1100,7 @@ a.product-shot:hover > span { text-decoration: underline; }
 .home-eyebrow { margin-bottom: 1.35rem; }
 .eyebrow-mark { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border: 1px solid #818cf869; border-radius: .35rem; color: var(--home-accent-light); }
 .eyebrow-divider { color: #70838a; }
-.home-hero h1 { max-width: 14ch; color: #f6f7f5; font-size: clamp(3.15rem, 5.2vw, 5.25rem); font-weight: 800; letter-spacing: -.055em; line-height: 1.01; }
+.home-hero h1 { max-width: 15ch; color: #f6f7f5; font-size: clamp(3.15rem, 5vw, 5rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; }
 .home-hero-lead { max-width: 40rem; margin-top: 1.45rem; color: #c3ced1 !important; font-size: clamp(1.02rem, 1.3vw, 1.18rem); line-height: 1.8; }
 .home-page .hero-cta { min-height: 3.45rem; margin-top: 1.8rem; padding-inline: 1.25rem; gap: .7rem; }
 .button-subtitle { color: #13212acb; font-size: .82em; font-weight: 550; }
@@ -1143,7 +1147,7 @@ a.product-shot:hover > span { text-decoration: underline; }
 .home-section-heading > div { max-width: 47rem; }
 .home-section-heading .eyebrow-label, .privacy-intro .eyebrow-label, .contact-intro .eyebrow-label, .founder-note .eyebrow-label { margin-bottom: .9rem; }
 .section-index { display: inline-grid; place-items: center; min-width: 1.8rem; height: 1.35rem; margin-right: .25rem; border: 1px solid currentColor; border-radius: .25rem; font: 700 .59rem/1 var(--mono); letter-spacing: .04em; }
-.home-section-heading h2, .privacy-intro h2, .founder-note h2, .contact-intro h2 { font-size: clamp(2.15rem, 4vw, 3.55rem); line-height: 1.08; }
+.home-section-heading h2, .privacy-intro h2, .founder-note h2, .contact-intro h2 { font-size: clamp(2.15rem, 4vw, 3.55rem); line-height: 1.12; }
 .section-aside { max-width: 19rem; padding-left: 1rem; border-left: 2px solid #a5b4fc; color: #59647a !important; font-size: .87rem; line-height: 1.7; }
 .fears-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .fear-card { position: relative; overflow: hidden; min-height: 15.5rem; padding: clamp(1.35rem, 2.8vw, 2rem); border: 1px solid #dae1dd; border-radius: .75rem; border-top: 1px solid #dae1dd; background: #fff; box-shadow: 0 8px 26px #15242a09; transition: border-color .22s, box-shadow .22s, transform .22s; }
@@ -1154,7 +1158,7 @@ a.product-shot:hover > span { text-decoration: underline; }
 .fear-number { display: block; margin: 0; color: #4f46e5 !important; font: 700 .71rem/1 var(--mono); letter-spacing: .06em; }
 .fear-icon { display: inline-grid; place-items: center; width: 2.7rem; height: 2.7rem; border: 1px solid #d5d9fb; border-radius: .65rem; background: #eef0ff; color: #4338ca; }
 .fear-label { justify-self: end; color: #708087; font-size: .62rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
-.fear-card h3 { max-width: 25rem; margin-bottom: .65rem; color: #172832; font-size: clamp(1.25rem, 1.8vw, 1.55rem); line-height: 1.22; }
+.fear-card h3 { max-width: 25rem; margin-bottom: .65rem; color: #172832; font-size: clamp(1.25rem, 1.8vw, 1.55rem); line-height: 1.3; }
 .fear-card > p { max-width: 36rem; margin: 0; color: #5c6b72; font-size: .9rem; line-height: 1.75; }
 .fear-rule { display: block; width: 2.5rem; height: 2px; margin-top: 1.35rem; background: #a5b4fc; transition: width .25s ease; }
 .fear-card:hover .fear-rule { width: 4.5rem; }
@@ -1188,6 +1192,17 @@ a.product-shot:hover > span { text-decoration: underline; }
 .answer-number { flex: none; padding-top: .2rem; color: #4f46e5; font: 700 .65rem/1 var(--mono); }
 .direct-answers dd { margin: .35rem 0 0 1.7rem; color: #5e6d73; font-size: .83rem; line-height: 1.7; }
 .compliance-caveat { margin-top: 1rem; color: #65747a !important; font-size: .74rem; line-height: 1.65; }
+.solution-section { padding-block: clamp(4rem, 7vw, 6.25rem); border-block: 1px solid #dce1f0; background: #f8f9ff; }
+.solution-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+.solution-intro h2 { max-width: 13ch; color: #17213a; font-size: clamp(2.2rem, 4vw, 3.5rem); line-height: 1.08; }
+.solution-intro > p:not(.eyebrow-label) { max-width: 34rem; margin-top: 1.1rem; color: #52617c; font-size: .96rem; line-height: 1.8; }
+.solution-proof { display: flex; align-items: center; gap: .65rem; margin-top: 1.5rem; border: 1px solid #d5d9fb; border-radius: .6rem; padding: .8rem .9rem; background: #eef0ff; color: #303b76; font-size: .8rem; font-weight: 650; }
+.solution-proof svg { flex: none; color: #4f46e5; }
+.solution-steps { margin: 0; padding: 0; border-top: 1px solid #dce1f0; list-style: none; }
+.solution-steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 1rem; padding: 1.35rem 0; border-bottom: 1px solid #dce1f0; }
+.solution-step-number { padding-top: .2rem; color: #4f46e5; font: 700 .68rem/1.2 var(--mono); }
+.solution-steps h3 { margin-bottom: .35rem; color: #17213a; font-size: 1.08rem; line-height: 1.4; }
+.solution-steps p { max-width: 40rem; margin: 0; color: #586780; font-size: .88rem; line-height: 1.7; }
 .founder-section { position: relative; overflow: hidden; padding-block: clamp(4rem, 7vw, 6.25rem); border: 0; background: #f8f9ff; }
 .founder-layout { position: relative; display: grid; grid-template-columns: minmax(14rem, .55fr) minmax(0, 1.45fr); gap: clamp(2rem, 6vw, 5.8rem); align-items: center; }
 .founder-photo-wrap { position: relative; width: min(100%, 19rem); justify-self: center; padding: .6rem; border: 1px solid #c7d2fe; border-radius: 1rem; background: #fff; box-shadow: 0 20px 55px #24306917; transform: rotate(-2deg); }
@@ -1228,7 +1243,8 @@ a.product-shot:hover > span { text-decoration: underline; }
 .form-status.success { color: #216247 !important; }
 .home-footer { padding-block: 1.2rem; border-top: 1px solid #ffffff1a; background: #0c151c; color: #e7ece9; }
 .home-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
-.footer-wordmark { color: #f6f7f5; font-size: .95rem; font-weight: 780; letter-spacing: -.04em; }
+.footer-wordmark { color: #f6f7f5; font-family: var(--heading); font-size: 1.2rem; font-weight: 800; letter-spacing: -.045em; }
+.footer-wordmark .brand-name-tech { color: #a5b4fc; }
 .home-footer nav { display: flex; flex-wrap: wrap; gap: 1.35rem; }
 .home-footer nav a { color: #c5d0d1; font-size: .78rem; font-weight: 600; text-decoration: none; }
 .home-footer nav a:hover { color: #fff; text-decoration: underline; }
@@ -1247,7 +1263,7 @@ a.product-shot:hover > span { text-decoration: underline; }
   .hero-bottom-line { padding-inline: 1.25rem; }
 }
 @media (max-width: 760px) {
-  .home-hero-layout, .fit-layout, .privacy-panel, .founder-layout, .contact-layout { grid-template-columns: 1fr; }
+  .home-hero-layout, .fit-layout, .privacy-panel, .solution-layout, .founder-layout, .contact-layout { grid-template-columns: 1fr; }
   .home-hero-layout { gap: 2.6rem; }
   .home-hero h1 { max-width: 14ch; font-size: clamp(2.9rem, 10vw, 4.25rem); }
   .audit-card { width: min(100%, 43rem); }
@@ -1257,6 +1273,7 @@ a.product-shot:hover > span { text-decoration: underline; }
   .privacy-panel { overflow: visible; border-radius: .75rem; }
   .privacy-intro { border-radius: .7rem .7rem 0 0; }
   .privacy-intro h2 { max-width: 17ch; }
+  .solution-layout { gap: 2rem; }
   .founder-layout { gap: 2.2rem; }
   .founder-photo-wrap { width: min(70%, 17rem); }
   .contact-layout { gap: 2rem; }
@@ -1266,6 +1283,7 @@ a.product-shot:hover > span { text-decoration: underline; }
   .home-page .nav.home-nav { gap: .5rem; }
   .home-page .home-brand { font-size: 1rem; }
   .home-page .home-brand img { width: 1.8rem; height: 1.8rem; }
+  .home-brand .brand-wordmark { font-size: 1.3rem; }
   .home-page .button-nav { min-height: 2.6rem; padding: .55rem .65rem; font-size: .69rem; }
   .home-page .home-menu-toggle { min-height: 2.6rem; padding: .48rem .6rem; font-size: .76rem; }
   .home-hero { padding-block: 3.4rem 4rem; }
