@@ -4,52 +4,52 @@ import { createRoot } from "react-dom/client";
 const fears = [
   {
     number: "01",
-    label: "Confidentiality",
-    title: "Cloud and confidentiality exposure",
-    copy: "Client PANs, Aadhaar copies, bank statements, and notices leaving the office on third-party servers or random AI tools.",
-    icon: "shield",
+    label: "Repetitive work",
+    title: "The same task, every day",
+    copy: "Orders copied between spreadsheets, reports assembled by hand, and routine updates repeated across disconnected tools.",
+    icon: "layers",
   },
   {
     number: "02",
-    label: "Time pressure",
-    title: "Audit and notice panic",
-    copy: "Articles and staff losing hours opening PDFs across laptops to find one clause, date, or annexure.",
+    label: "Manual handoffs",
+    title: "Work gets stuck between tools",
+    copy: "A person has to export, reformat, check, and pass information along before the next step can begin.",
     icon: "search",
   },
   {
     number: "03",
-    label: "File integrity",
-    title: "Duplicate and version traps",
-    copy: "Final_v2, Signed_new, and local copies drifting out of sync until two people act on conflicting files.",
+    label: "Limited visibility",
+    title: "Exceptions hide in the process",
+    copy: "Small errors and missing information take time to catch when every result depends on another manual check.",
     icon: "files",
   },
   {
     number: "04",
-    label: "Change fatigue",
-    title: "Rip-and-replace fatigue",
-    copy: "Another software pitch demanding data migration and retraining on top of Tally, Excel, and existing trackers.",
-    icon: "layers",
+    label: "Tool fatigue",
+    title: "No need to replace everything",
+    copy: "A focused automation can work with the tools your team already uses instead of forcing a risky system migration.",
+    icon: "shield",
   },
 ];
 
-const archiveRows = [
-  ["Notice_143_2_scan.pdf", "Unindexed scan", "Source page flagged"],
-  ["FY23_Client_Docs_v2.pdf", "3 duplicate copies", "Local match grouped"],
-  ["Bank_Stmt_Final.pdf", "Missing from shared folder", "Path verified locally"],
+const workflowRows = [
+  ["orders_export.csv", "Manual copy and cleanup", "Ready for review"],
+  ["daily_sales.xlsx", "Numbers gathered by hand", "Report prepared"],
+  ["exceptions.csv", "Checked row by row", "Items flagged"],
 ];
 
 const questions = [
   {
-    question: "Does client data leave our office?",
-    answer: "No. Processing is designed to stay local on your office hardware.",
+    question: "What do you automate?",
+    answer: "One repetitive, well-defined task at a time, using your existing tools and a clear human review step where it matters.",
   },
   {
-    question: "Do you replace Tally, Excel, or Turia/Jamku?",
-    answer: "No. LambTech works with your existing tools. It addresses messy local files, not your accounting system or practice tracker.",
+    question: "How long does a first automation take?",
+    answer: "A focused first workflow is scoped for delivery in about 10 working days, once we agree on the inputs, outputs, and access needed.",
   },
   {
-    question: "How do founding partner calls work?",
-    answer: "A short 10-minute workflow and archive audit. Pricing is scoped to real archive size and setup needs.",
+    question: "How do we know whether it helped?",
+    answer: "We agree on a simple baseline with you, then compare the time the task takes before and after the automation.",
   },
 ];
 
@@ -99,14 +99,14 @@ function SiteHeader() {
           {menuOpen ? "Close" : "Menu"}
         </button>
         <div className={`nav-links home-nav-links${menuOpen ? " is-open" : ""}`} id="primary-nav">
-          <a href="#fears" onClick={closeMenu}>Fears</a>
-          <a href="#privacy" onClick={closeMenu}>Privacy</a>
+          <a href="#fears" onClick={closeMenu}>The problem</a>
+          <a href="#privacy" onClick={closeMenu}>How it works</a>
           <a href="#faq" onClick={closeMenu}>FAQ</a>
           <a href="#solution" onClick={closeMenu}>Solution</a>
           <a href="#founder" onClick={closeMenu}>Founder</a>
         </div>
-        <a className="button button-nav" href="#contact-form" onClick={() => { track("Navigation request a 10-minute chat"); closeMenu(); }}>
-          Request a 10-min chat <Icon name="arrow" size={17} />
+        <a className="button button-nav" href="#contact-form" onClick={() => { track("Navigation request a 15-minute chat"); closeMenu(); }}>
+          Free 15-min workflow call <Icon name="arrow" size={17} />
         </a>
       </nav>
     </header>
@@ -117,32 +117,32 @@ function AuditPreview() {
   return (
     <aside className="audit-card tech-card" aria-labelledby="audit-title">
       <div className="audit-card-top">
-        <div className="audit-product-mark"><img src="assets/brand-mark.png" width="22" height="22" alt="" /><span>Archive check</span></div>
-        <span className="local-pill"><span className="status-dot" />Local only</span>
+        <div className="audit-product-mark"><img src="assets/brand-mark.png" width="22" height="22" alt="" /><span>Workflow preview</span></div>
+        <span className="local-pill"><span className="status-dot" />Illustration</span>
       </div>
       <div className="audit-card-heading">
-        <p className="eyebrow-label">A familiar audit moment</p>
-        <h2 id="audit-title">Before vs. During an Audit</h2>
-        <p>One file hunt can put the whole team on hold.</p>
+        <p className="eyebrow-label">A sample automation</p>
+        <h2 id="audit-title">From manual work to review-ready</h2>
+        <p>One focused flow can cut out repetitive steps.</p>
       </div>
       <div className="audit-table-wrap">
         <table className="audit-table">
           <colgroup><col style={{ width: "42%" }} /><col style={{ width: "25%" }} /><col style={{ width: "33%" }} /></colgroup>
-          <thead><tr><th scope="col">File</th><th scope="col">Before</th><th scope="col">During an audit</th></tr></thead>
+          <thead><tr><th scope="col">Task</th><th scope="col">Before</th><th scope="col">After automation</th></tr></thead>
           <tbody>
-            {archiveRows.map(([file, before, after]) => (
+            {workflowRows.map(([file, before, after]) => (
               <tr key={file}>
                 <th scope="row"><span className="audit-file-name"><Icon name="file" size={16} /><code>{file}</code></span></th>
                 <td data-label="Before">{before}</td>
-                <td data-label="During an audit"><span className="audit-result"><Icon name="check" size={14} />{after}</span></td>
+                <td data-label="After automation"><span className="audit-result"><Icon name="check" size={14} />{after}</span></td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <div className="audit-card-foot">
-        <span><Icon name="lock" size={15} /> No external upload</span>
-        <span>Illustrative examples</span>
+        <span><Icon name="check" size={15} /> Human review</span>
+        <span>Fictional sample data</span>
       </div>
     </aside>
   );
@@ -154,25 +154,25 @@ function Hero() {
       <div className="hero-grid-pattern" aria-hidden="true" />
       <div className="wrap home-hero-layout">
         <div className="home-hero-copy">
-          <p className="home-eyebrow"><span className="eyebrow-mark"><Icon name="lock" size={14} /></span> Built for Indian CA partners <span className="eyebrow-divider">/</span> Zero cloud upload</p>
-          <h1 id="hero-title">One leaked client folder or missed notice can cost a CA firm its reputation.</h1>
-          <p className="home-hero-lead">Most CA offices sit on years of scattered drives, duplicate PDFs, and unsearchable scans while trying to stay safe under ICAI confidentiality standards and DPDP rules.</p>
+          <p className="home-eyebrow"><span className="eyebrow-mark"><Icon name="layers" size={14} /></span> Custom automations and AI for growing businesses</p>
+          <h1 id="hero-title">Give one repetitive task back to your team.</h1>
+          <p className="home-hero-lead">We build a practical automation around the way your business already works, then measure the time it saves. Start with one task, not a big software overhaul.</p>
           <a className="button button-primary hero-cta" href="#contact-form" onClick={() => track("Hero tell us where it hurts")}>
-            Tell us where it hurts <span className="button-subtitle">(10-min call)</span><Icon name="arrow" size={18} />
+            Find a task to automate <span className="button-subtitle">(free 15-min call)</span><Icon name="arrow" size={18} />
           </a>
           <div className="hero-assurance">
             <span className="assurance-icon"><Icon name="check" size={15} /></span>
-            <p>A focused conversation about your archive, not a software migration pitch.</p>
+            <p>A focused first workflow, scoped for delivery in about 10 working days.</p>
           </div>
           <div className="hero-credibility">
-            <span><Icon name="lock" size={15} /> Local processing</span>
+            <span><Icon name="check" size={15} /> Built around your process</span>
             <span className="credibility-separator" />
-            <span>Built around your existing office PCs</span>
+            <span>Human review where it matters</span>
           </div>
         </div>
         <AuditPreview />
       </div>
-      <div className="hero-bottom-line" aria-hidden="true"><span>LOCAL FIRST</span><span>CLIENT FILES STAY IN YOUR OFFICE</span><span>LOCAL FIRST</span></div>
+      <div className="hero-bottom-line" aria-hidden="true"><span>ONE WORKFLOW</span><span>MEASURE THE TIME SAVED</span><span>ONE WORKFLOW</span></div>
     </section>
   );
 }
@@ -183,10 +183,10 @@ function Fears() {
       <div className="wrap">
         <div className="home-section-heading">
           <div>
-            <p className="eyebrow-label"><span className="section-index">01</span> The risk is already in the archive</p>
-            <h2 id="fears-title">What actually keeps CA partners up at night.</h2>
+            <p className="eyebrow-label"><span className="section-index">01</span> Start with the work that repeats</p>
+            <h2 id="fears-title">Where does your team lose time?</h2>
           </div>
-          <p className="section-aside">Not another list of software features. The everyday risks inside a busy firm's files.</p>
+          <p className="section-aside">Not another system to learn. A practical fix for one everyday process.</p>
         </div>
         <div className="fears-grid">
           {fears.map((fear) => (
@@ -202,7 +202,7 @@ function Fears() {
             </article>
           ))}
         </div>
-        <p className="fears-footnote"><span className="status-dot" /> If one of these sounds familiar, start with the files. Nothing else needs to change.</p>
+        <p className="fears-footnote"><span className="status-dot" /> If one of these sounds familiar, start with that task. Nothing else needs to change.</p>
       </div>
     </section>
   );
@@ -213,19 +213,19 @@ function FitStrip() {
     <section className="fit-strip" aria-labelledby="fit-title">
       <div className="wrap fit-layout">
         <div className="fit-heading">
-          <p className="eyebrow-label"><span className="section-index">02</span> Only if the pain is real</p>
-          <h2 id="fit-title">Where LambTech fits</h2>
+          <p className="eyebrow-label"><span className="section-index">02</span> Small scope. Clear outcome.</p>
+          <h2 id="fit-title">One task, automated in about 10 working days.</h2>
         </div>
         <div className="fit-copy">
-          <p>A local-first cleanup and cited-lookup layer on your office PCs. It deduplicates files, OCRs scans locally, and points to the exact file and page with zero external upload. Keep Tally, Excel, and your current tracker.</p>
-          <div className="local-flow" aria-label="How LambTech fits: existing office PCs, local archive cleanup, exact file and page citations">
-            <span><Icon name="layers" size={17} /> Existing office PCs</span>
+          <p>We agree on one repetitive task, build a focused automation around your current tools, and compare the time it takes before and after. Any AI output stays reviewable by your team.</p>
+          <div className="local-flow" aria-label="How the first automation works: choose a task, build the flow, measure time saved">
+            <span><Icon name="layers" size={17} /> Choose a task</span>
             <i aria-hidden="true" />
-            <span><Icon name="files" size={17} /> Local archive cleanup</span>
+            <span><Icon name="files" size={17} /> Build the flow</span>
             <i aria-hidden="true" />
-            <span><Icon name="search" size={17} /> Exact file and page</span>
+            <span><Icon name="search" size={17} /> Measure time saved</span>
           </div>
-          <a className="button button-light" href="#contact-form" onClick={() => track("Archive fit discussion")}>Talk through my archive <Icon name="arrow" size={17} /></a>
+          <a className="button button-light" href="#contact-form" onClick={() => track("Workflow fit discussion")}>Talk through a task <Icon name="arrow" size={17} /></a>
         </div>
       </div>
       <div className="fit-orbit fit-orbit-one" aria-hidden="true" />
@@ -240,14 +240,14 @@ function PrivacyFaq() {
       <div className="wrap">
         <div className="privacy-panel">
           <div className="privacy-intro">
-            <p className="eyebrow-label"><span className="section-index">03</span> Direct answers, no hand-waving</p>
+            <p className="eyebrow-label"><span className="section-index">03</span> A straightforward first project</p>
             <div className="privacy-shield"><Icon name="shield" size={30} /></div>
-            <h2 id="privacy-title">Client files should not need a cloud to become findable.</h2>
-            <p>Processing is designed to stay on your office hardware. LambTech focuses on the files and folders underneath the tools your team already uses.</p>
-            <div className="privacy-note"><Icon name="lock" size={17} /><span>No client files are needed for an introductory conversation.</span></div>
+            <h2 id="privacy-title">Automation should fit your business, not the other way around.</h2>
+            <p>We begin with a small, defined workflow and work with the tools your team already uses. You stay in control of the process and its outputs.</p>
+            <div className="privacy-note"><Icon name="check" size={17} /><span>No system overhaul or long discovery project.</span></div>
           </div>
           <div className="faq-content" id="faq">
-            <h3>Questions partners ask first</h3>
+            <h3>Questions business owners ask first</h3>
             <dl className="direct-answers">
               {questions.map(({ question, answer }, index) => (
                 <div className="answer-item" key={question}>
@@ -256,7 +256,7 @@ function PrivacyFaq() {
                 </div>
               ))}
             </dl>
-            <p className="compliance-caveat">We do not claim a blanket compliance certification. Every setup is scoped around your firm's hardware, access controls, and retention policies.</p>
+            <p className="compliance-caveat">Every workflow is scoped before work begins. We do not claim results until they have been measured.</p>
           </div>
         </div>
       </div>
@@ -267,16 +267,16 @@ function PrivacyFaq() {
 function Solution() {
   const steps = [
     {
-      title: "Start with the folders you already use",
-      copy: "Choose existing office drives and shared folders. Your team keeps its current tools and file locations.",
+      title: "Choose one repetitive task",
+      copy: "Map the steps, inputs, exceptions, and handoffs with the people who do the work.",
     },
     {
-      title: "Clean and read files locally",
-      copy: "Group duplicate documents and run OCR on scanned PDFs using your office hardware.",
+      title: "Build a focused automation",
+      copy: "Connect the tools you already use and keep human approval for decisions that need it.",
     },
     {
-      title: "Find the answer with its source",
-      copy: "Search the archive and open the exact file and page behind a result, so your team can verify it.",
+      title: "Measure what changed",
+      copy: "Compare task time before and after delivery, then discuss ongoing maintenance for the flow.",
     },
   ];
 
@@ -284,10 +284,10 @@ function Solution() {
     <section className="solution-section" id="solution" aria-labelledby="solution-title">
       <div className="wrap solution-layout">
         <div className="solution-intro">
-          <p className="eyebrow-label"><span className="section-index">04</span> The local-first solution</p>
-          <h2 id="solution-title">Make local client files easier to find and trust.</h2>
-          <p>LambTech adds a cleanup and cited-lookup layer beneath your existing software. Files stay on office hardware, with no external cloud upload.</p>
-          <div className="solution-proof"><Icon name="lock" size={18} /><span>Keep Tally, Excel, and your current practice tracker.</span></div>
+          <p className="eyebrow-label"><span className="section-index">04</span> From task to working flow</p>
+          <h2 id="solution-title">A useful first automation, without a big-bang rollout.</h2>
+          <p>Start with one process the team repeats. Build only what the task needs, then keep the workflow understandable and maintainable.</p>
+          <div className="solution-proof"><Icon name="check" size={18} /><span>One small scope. Your existing tools. Clear human checks.</span></div>
         </div>
         <ol className="solution-steps">
           {steps.map(({ title, copy }, index) => (
@@ -315,9 +315,9 @@ function Founder() {
         </div>
         <div className="founder-note">
           <p className="eyebrow-label"><span className="section-index">05</span> A note from the founder</p>
-          <h2 id="founder-title">Listening before building more.</h2>
+          <h2 id="founder-title">Building around the work people actually do.</h2>
           <blockquote>
-            <p>I’m Jonathan Jaladi, an Industrial Engineering student at MIT Manipal. I’m speaking with CA partners across India to validate whether local drive chaos and cloud hesitation are worth solving before overbuilding.</p>
+            <p>I’m Jonathan Jaladi, an Industrial Engineering student at MIT Manipal. I’m focused on finding repetitive business tasks where a small, carefully scoped automation can save people time without adding unnecessary complexity.</p>
           </blockquote>
           <p className="founder-signoff"><strong>Jonathan Jaladi</strong><span>Founder, LambTech</span></p>
         </div>
@@ -367,7 +367,7 @@ function FeedbackForm() {
           <input id="feedback-name" name="name" autoComplete="name" required maxLength="100" />
         </div>
         <div className="form-field">
-          <label htmlFor="feedback-firm">Firm name</label>
+          <label htmlFor="feedback-firm">Business name</label>
           <input id="feedback-firm" name="firm" autoComplete="organization" required maxLength="140" />
         </div>
         <div className="form-field">
@@ -386,8 +386,8 @@ function FeedbackForm() {
           </select>
         </div>
         <div className="form-field form-field-wide">
-          <label htmlFor="feedback-challenge">Biggest headache or feedback</label>
-          <textarea id="feedback-challenge" name="challenge" rows="4" maxLength="2000" placeholder="For example, finding the right notice across shared drives" />
+          <label htmlFor="feedback-challenge">What repetitive task would you automate?</label>
+          <textarea id="feedback-challenge" name="challenge" rows="4" maxLength="2000" placeholder="For example, preparing a daily sales report from order exports" />
         </div>
       </div>
       <div className="form-honeypot" aria-hidden="true" tabIndex={-1} style={{ display: "none" }}>
@@ -413,9 +413,9 @@ function Contact() {
       <div className="wrap contact-layout">
         <div className="contact-intro">
           <p className="eyebrow-label"><span className="section-index">06</span> A short, useful conversation</p>
-          <h2 id="contact-title">Where does your archive make work harder?</h2>
-          <p>Share the headache you would fix first. We’ll use your feedback to decide what is worth building.</p>
-          <div className="contact-assurance"><Icon name="lock" size={17} /><span>No client files. No pressure. Just a 10-minute archive conversation.</span></div>
+          <h2 id="contact-title">What task is eating into your team’s day?</h2>
+          <p>Tell us what repeats, how your team handles it today, and what a better process would look like.</p>
+          <div className="contact-assurance"><Icon name="check" size={17} /><span>No pressure. Just a free 15-minute conversation about one repetitive task.</span></div>
           <p className="contact-email">Prefer email? <a href="mailto:ceo@lambtech.in">ceo@lambtech.in</a></p>
         </div>
         <FeedbackForm />
