@@ -1,41 +1,35 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 
-const fears = [
+const workflowExamples = [
   {
     number: "01",
-    label: "Repetitive work",
-    title: "The same task, every day",
-    copy: "Orders copied between spreadsheets, reports assembled by hand, and routine updates repeated across disconnected tools.",
+    label: "Example workflow",
+    title: "Orders into a daily report",
+    copy: "Bring order and payment exports together, then surface the numbers and exceptions your team needs to review.",
     icon: "layers",
   },
   {
     number: "02",
-    label: "Manual handoffs",
-    title: "Work gets stuck between tools",
-    copy: "A person has to export, reformat, check, and pass information along before the next step can begin.",
+    label: "Example workflow",
+    title: "Lead follow-up that keeps moving",
+    copy: "Route new inquiries, prepare a useful reply, and remind the right person when a lead needs attention.",
     icon: "search",
   },
   {
     number: "03",
-    label: "Limited visibility",
-    title: "Exceptions hide in the process",
-    copy: "Small errors and missing information take time to catch when every result depends on another manual check.",
+    label: "Example workflow",
+    title: "Documents ready for review",
+    copy: "Pull key details from incoming documents and prepare a draft for someone on your team to verify.",
     icon: "files",
   },
   {
     number: "04",
-    label: "Tool fatigue",
-    title: "No need to replace everything",
-    copy: "A focused automation can work with the tools your team already uses instead of forcing a risky system migration.",
+    label: "Example workflow",
+    title: "Support requests sorted",
+    copy: "Group common requests, gather the relevant context, and prepare a response for a team member to approve.",
     icon: "shield",
   },
-];
-
-const workflowRows = [
-  ["orders_export.csv", "Manual copy and cleanup", "Ready for review"],
-  ["daily_sales.xlsx", "Numbers gathered by hand", "Report prepared"],
-  ["exceptions.csv", "Checked row by row", "Items flagged"],
 ];
 
 const questions = [
@@ -99,11 +93,10 @@ function SiteHeader() {
           {menuOpen ? "Close" : "Menu"}
         </button>
         <div className={`nav-links home-nav-links${menuOpen ? " is-open" : ""}`} id="primary-nav">
-          <a href="#fears" onClick={closeMenu}>The problem</a>
-          <a href="#privacy" onClick={closeMenu}>How it works</a>
+          <a href="#fears" onClick={closeMenu}>Examples</a>
+          <a href="#solution" onClick={closeMenu}>How it works</a>
           <a href="#faq" onClick={closeMenu}>FAQ</a>
-          <a href="#solution" onClick={closeMenu}>Solution</a>
-          <a href="#founder" onClick={closeMenu}>Founder</a>
+          <a href="#founder" onClick={closeMenu}>About</a>
         </div>
         <a className="button button-nav" href="#contact-form" onClick={() => { track("Navigation request a 15-minute chat"); closeMenu(); }}>
           Free 15-min workflow call <Icon name="arrow" size={17} />
@@ -115,54 +108,74 @@ function SiteHeader() {
 
 function AuditPreview() {
   return (
-    <aside className="audit-card tech-card" aria-labelledby="audit-title">
+    <aside className="audit-card tech-card" aria-label="Illustrative sales reporting automation">
       <div className="audit-card-top">
-        <div className="audit-product-mark"><img src="assets/brand-mark.png" width="22" height="22" alt="" /><span>Workflow preview</span></div>
-        <span className="local-pill"><span className="status-dot" />Illustration</span>
+        <div className="flow-brand">
+          <img src="assets/brand-mark.png" width="22" height="22" alt="" />
+          <span><small>LAMBTECH / FLOW 01</small><strong>Sales operations</strong></span>
+        </div>
+        <span className="local-pill"><span className="status-dot" />Sample flow</span>
       </div>
-      <div className="audit-card-heading">
-        <p className="eyebrow-label">A sample automation</p>
-        <h2 id="audit-title">From manual work to review-ready</h2>
-        <p>One focused flow can cut out repetitive steps.</p>
-      </div>
-      <div className="audit-table-wrap">
-        <table className="audit-table">
-          <colgroup><col style={{ width: "42%" }} /><col style={{ width: "25%" }} /><col style={{ width: "33%" }} /></colgroup>
-          <thead><tr><th scope="col">Task</th><th scope="col">Before</th><th scope="col">After automation</th></tr></thead>
-          <tbody>
-            {workflowRows.map(([file, before, after]) => (
-              <tr key={file}>
-                <th scope="row"><span className="audit-file-name"><Icon name="file" size={16} /><code>{file}</code></span></th>
-                <td data-label="Before">{before}</td>
-                <td data-label="After automation"><span className="audit-result"><Icon name="check" size={14} />{after}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="audit-card-foot">
-        <span><Icon name="check" size={15} /> Human review</span>
-        <span>Fictional sample data</span>
+      <div className="flow-card-body">
+        <div className="flow-card-heading">
+          <p>ORDER-TO-REPORT</p>
+          <h2 id="audit-title">Daily sales, ready for review.</h2>
+        </div>
+        <div className="flow-map">
+          <div className="flow-inputs">
+            <div className="flow-node">
+              <span className="flow-node-icon"><Icon name="file" size={17} /></span>
+              <span><strong>Orders export</strong><small>Sample source</small></span>
+            </div>
+            <div className="flow-node">
+              <span className="flow-node-icon flow-node-icon-alt"><Icon name="layers" size={17} /></span>
+              <span><strong>Payment report</strong><small>Sample source</small></span>
+            </div>
+          </div>
+          <div className="flow-connector" aria-hidden="true"><span /><small>CHECK &amp; ORGANISE</small></div>
+          <div className="flow-output">
+            <div className="flow-output-top"><span>OUTPUT</span><Icon name="check" size={17} /></div>
+            <strong>Daily sales summary</strong>
+            <p>Exceptions highlighted for human review.</p>
+            <span className="flow-review-chip"><Icon name="shield" size={13} /> Human review</span>
+          </div>
+        </div>
+        <div className="flow-card-foot">
+          <span><span className="status-dot" />Fictional example</span>
+          <span>Illustration only</span>
+        </div>
       </div>
     </aside>
   );
 }
 
 function Hero() {
+  const movePointerGlow = (event) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--cursor-x", `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty("--cursor-y", `${event.clientY - bounds.top}px`);
+    event.currentTarget.classList.add("has-pointer");
+  };
+
+  const resetPointerGlow = (event) => {
+    event.currentTarget.classList.remove("has-pointer");
+  };
+
   return (
-    <section className="home-hero" aria-labelledby="hero-title">
+    <section className="home-hero" aria-labelledby="hero-title" onPointerMove={movePointerGlow} onPointerLeave={resetPointerGlow}>
       <div className="hero-grid-pattern" aria-hidden="true" />
       <div className="wrap home-hero-layout">
         <div className="home-hero-copy">
-          <p className="home-eyebrow"><span className="eyebrow-mark"><Icon name="layers" size={14} /></span> Custom automations and AI for growing businesses</p>
-          <h1 id="hero-title">Give one repetitive task back to your team.</h1>
-          <p className="home-hero-lead">We build a practical automation around the way your business already works, then measure the time it saves. Start with one task, not a big software overhaul.</p>
+          <p className="home-eyebrow"><span className="eyebrow-mark"><Icon name="layers" size={14} /></span> LambTech · Custom automation studio</p>
+          <h1 id="hero-title">Less busywork.<br /><span>More room to grow.</span></h1>
+          <p className="home-hero-lead">We build focused AI and automations around the tools your team already uses. Start with one repetitive task, then measure the time it gives back.</p>
           <a className="button button-primary hero-cta" href="#contact-form" onClick={() => track("Hero tell us where it hurts")}>
-            Find a task to automate <span className="button-subtitle">(free 15-min call)</span><Icon name="arrow" size={18} />
+            Find your first workflow <span className="button-subtitle">(free 15-min call)</span><Icon name="arrow" size={18} />
           </a>
           <div className="hero-assurance">
             <span className="assurance-icon"><Icon name="check" size={15} /></span>
-            <p>A focused first workflow, scoped for delivery in about 10 working days.</p>
+            <p>A small, clearly scoped first build — about 10 working days.</p>
           </div>
           <div className="hero-credibility">
             <span><Icon name="check" size={15} /> Built around your process</span>
@@ -172,7 +185,7 @@ function Hero() {
         </div>
         <AuditPreview />
       </div>
-      <div className="hero-bottom-line" aria-hidden="true"><span>ONE WORKFLOW</span><span>MEASURE THE TIME SAVED</span><span>ONE WORKFLOW</span></div>
+      <div className="hero-bottom-line" aria-hidden="true"><span>ONE WORKFLOW</span><span>~10 WORKING DAYS</span><span>MEASURE WHAT CHANGES</span></div>
     </section>
   );
 }
@@ -183,13 +196,13 @@ function Fears() {
       <div className="wrap">
         <div className="home-section-heading">
           <div>
-            <p className="eyebrow-label"><span className="section-index">01</span> Start with the work that repeats</p>
-            <h2 id="fears-title">Where does your team lose time?</h2>
+            <p className="eyebrow-label"><span className="section-index">01</span> Possibilities, not promises</p>
+            <h2 id="fears-title">A good first automation starts small.</h2>
           </div>
-          <p className="section-aside">Not another system to learn. A practical fix for one everyday process.</p>
+          <p className="section-aside">These are examples to spark a conversation. Your first build is scoped to one real task.</p>
         </div>
         <div className="fears-grid">
-          {fears.map((fear) => (
+          {workflowExamples.map((fear) => (
             <article className="fear-card" key={fear.number}>
               <div className="fear-card-top">
                 <span className="fear-number">{fear.number}</span>
@@ -202,7 +215,7 @@ function Fears() {
             </article>
           ))}
         </div>
-        <p className="fears-footnote"><span className="status-dot" /> If one of these sounds familiar, start with that task. Nothing else needs to change.</p>
+        <p className="fears-footnote"><span className="status-dot" /> No platform switch required. Start with the workflow that matters to your team.</p>
       </div>
     </section>
   );
@@ -225,7 +238,7 @@ function FitStrip() {
             <i aria-hidden="true" />
             <span><Icon name="search" size={17} /> Measure time saved</span>
           </div>
-          <a className="button button-light" href="#contact-form" onClick={() => track("Workflow fit discussion")}>Talk through a task <Icon name="arrow" size={17} /></a>
+          <a className="button button-primary" href="#contact-form" onClick={() => track("Workflow fit discussion")}>Talk through a task <Icon name="arrow" size={17} /></a>
         </div>
       </div>
       <div className="fit-orbit fit-orbit-one" aria-hidden="true" />
