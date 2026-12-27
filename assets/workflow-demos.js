@@ -1,5 +1,6 @@
-﻿const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 const option = (label, options) => ({ label, options });
+const number = (label, value, max) => ({ label, value, max });
 const record = (title, detail) => ({ title, detail });
 const report = (summary, rows, note = "") => ({ summary, rows, note });
 
@@ -9,7 +10,55 @@ const manualReporting = "https://www.linkedin.com/posts/christienlouviere_asked-
 const payoutDiscussion = "https://community.shopify.com/t/how-do-you-reconcile-shopify-payouts-to-bank-deposits-when-refunds-land-in-the-next-payout/738068";
 const propertyDiscussion = "https://www.reddit.com/r/RealEstateTechnology/comments/1vqf3ld/replacing_manual_real_estate_lead_followup_with_al/";
 
+const assistantRecords = [
+  {
+    prompts: /\b(renew|renews|renewal)\b/i,
+    answer: "The Cedar Court lease renews on 1 July 2027.",
+    source: "Cedar Court lease, p. 2",
+    evidence: "The initial term ends on 30 June 2027 and renews on 1 July 2027.",
+  },
+  {
+    prompts: /\b(notice|termination)\b/i,
+    answer: "Either party must give at least 60 days' written notice.",
+    source: "Cedar Court lease, p. 4",
+    evidence: "Either party must give at least 60 days' written notice before the end of the term.",
+  },
+  {
+    prompts: /\b(payout|deposit|p-104|settlement)\b/i,
+    answer: "Payout P-104 matched the sample bank deposit of ₹9,550 after fees and a refund.",
+    source: "Payout P-104 and bank ledger",
+    evidence: "Sales ₹10,500; fees ₹350; prior-order refund ₹600; bank deposit ₹9,550.",
+  },
+  {
+    prompts: /\b(missing|statement|documents|november|close)\b/i,
+    answer: "The November close is waiting for Juniper Studio's November bank statement.",
+    source: "Juniper Studio, November close checklist",
+    evidence: "Sales register: received. Expense receipts: received. November bank statement: waiting.",
+  },
+  {
+    prompts: /\b(visit|showing|appointment)\b/i,
+    answer: "Anaya is assigned to the Cedar Court visit request for Saturday at 10 am. The slot is awaiting confirmation.",
+    source: "Cedar Court inquiry CC-024",
+    evidence: "Assigned to Anaya. Requested slot Saturday, 10 am. Booking status: pending.",
+  },
+];
+
 const workflows = [
+  {
+    id: "assistant", category: "AI assistant demo", menu: "Ask the demo assistant",
+    title: "Get answers you can check.",
+    problem: "Ask a question about the sample workspace. The assistant shows the record it used and says when it cannot find an answer.",
+    insight: "This browser-only demo uses a fixed set of fictional records. Try a question it can answer, then one outside those records.",
+    inputs: { question: { label: "Your question", text: true } },
+    suggestions: ["What is the notice period?", "Did payout P-104 match?", "What’s missing for November?", "Is the Cedar Court visit confirmed?"],
+    run: "Ask assistant",
+    evaluate({ question }) {
+      const matching = assistantRecords.filter(({ prompts }) => prompts.test(question));
+      return matching.length
+        ? report("Answer from sample records", matching.map(({ source, answer, evidence }) => ({ title: source, detail: answer, evidence })))
+        : report("No matching sample record", [record("Assistant", "I can’t answer that from the records here. Try the lease, payout P-104, November documents, or the Cedar Court visit.")]);
+    },
+  },
   {
     id: "match-payments", category: "Payments & logistics", menu: "Match payouts",
     title: "Explain the gap between sales and deposits.",
@@ -17,14 +66,15 @@ const workflows = [
     insight: "Match by payout reference and explain deductions before flagging a difference.",
     source: ["Merchant discussion", payoutDiscussion],
     inputs: {
-      deposit: option("Bank entry for payout P-104", { match: "₹9,550 deposited", short: "₹9,350 deposited", pending: "Deposit not received" }),
+      deposit: option("Bank entry for payout P-104", { received: "Deposit received", pending: "Deposit not received" }),
+      amount: number("Bank deposit amount (₹)", 9550, 100000),
       refund: option("Earlier refund", { included: "Settled in P-104", next: "Settles in next payout" }),
     },
     run: "Match payout",
-    evaluate({ deposit, refund }) {
+    evaluate({ deposit, amount, refund }) {
       const gross = 10500, fee = 350, deducted = refund === "included" ? 600 : 0;
       const expected = gross - fee - deducted;
-      const actual = { match: 9550, short: 9350, pending: null }[deposit];
+      const actual = deposit === "pending" ? null : Number(amount);
       const variance = actual === null ? null : actual - expected;
       const summary = actual === null ? "Deposit pending" : variance === 0 ? "Payout matched" : `${money.format(Math.abs(variance))} difference to review`;
       return report(summary, [
@@ -65,14 +115,16 @@ const workflows = [
     inputs: {
       week: option("Period", { current: "This week", previous: "Last week" }),
       shipment: option("Warehouse export", { available: "Available", missing: "Missing" }),
+      target: number("Weekly shipment target", 105, 10000),
     },
     run: "Generate report",
-    evaluate({ week, shipment }) {
+    evaluate({ week, shipment, target }) {
       const [orders, shipped, returns] = week === "current" ? [126, 110, 8] : [118, 102, 6];
       return report(shipment === "missing" ? "Partial report · save as draft" : "Weekly report ready to review", [
         record("Orders received", `${orders} · Orders export`),
         record("Orders shipped", shipment === "missing" ? "Unavailable · Warehouse export missing" : `${shipped} · Warehouse export`),
         record("Returns logged", `${returns} · Returns register`),
+        record("Shipment target", shipment === "missing" ? "Waiting for warehouse data" : `${shipped} of ${target} · ${shipped >= Number(target) ? "Target met" : "Below target"}`),
         record("Share with", shipment === "missing" ? "Hold the team email until the warehouse file arrives." : "Operations team · preview only"),
       ]);
     },
@@ -88,14 +140,15 @@ const workflows = [
       phone: option("Contact number", { same: "Matches existing lead", new: "New number" }),
       property: option("Property", { same: "Cedar Court", new: "Maple Square" }),
       time: option("Requested visit", { morning: "Saturday, 10 am", afternoon: "Saturday, 3 pm" }),
+      available: option("Agent availability", { yes: "Available", no: "Already booked" }),
     },
     run: "Route inquiry",
-    evaluate({ phone, property, time }) {
+    evaluate({ phone, property, time, available }) {
       const duplicate = phone === "same" && property === "same";
       return report(duplicate ? "Merge with existing inquiry" : "Create a new property inquiry", [
         record("Assignment", property === "same" ? "Anaya · Cedar Court" : "Ravi · Maple Square"),
         record("Requested time", time === "morning" ? "Saturday, 10 am" : "Saturday, 3 pm"),
-        record("Next step", duplicate ? "Add the new request to the existing thread and draft one reply." : "Check agent availability and draft a confirmation."),
+        record("Next step", available === "no" ? "Draft a reply offering another time." : duplicate ? "Update the existing thread and draft one confirmation." : "Draft a confirmation for the new inquiry."),
       ]);
     },
   },
@@ -108,14 +161,16 @@ const workflows = [
     inputs: {
       bank: option("Bank statement attachment", { current: "November statement", old: "October statement" }),
       receipts: option("Expense receipts", { yes: "Attached", no: "Missing" }),
+      deadline: option("Review deadline", { soon: "Due today", later: "Due later this week" }),
     },
     run: "Check checklist",
-    evaluate({ bank, receipts }) {
+    evaluate({ bank, receipts, deadline }) {
       const missing = [bank === "old" && "November statement", receipts === "no" && "expense receipts"].filter(Boolean);
       return report(missing.length ? `${missing.length} item${missing.length === 1 ? "" : "s"} still needed` : "Checklist complete · ready for review", [
         record("Sales register", "Received · duplicate attachment skipped"),
         record("November bank statement", bank === "old" ? "Waiting · October file received instead" : "Received"),
         record("Expense receipts", receipts === "yes" ? "Received" : "Waiting"),
+        record("Priority", missing.length && deadline === "soon" ? "Flag for the reviewer today." : "Keep in the normal review queue."),
       ], missing.length ? `Reminder draft: Please send ${missing.join(" and ")} for the November close.` : "Ready to hand off to the reviewer.");
     },
   },
@@ -207,7 +262,7 @@ list.append(...links);
 
 let active;
 function showWorkflow() {
-  const workflow = workflows.find(({ id }) => location.hash.slice(1) === id) || workflows[0];
+  const workflow = workflows.find(({ id }) => location.hash.slice(1) === id) || workflows[1];
   if (workflow === active) return;
   const moveFocus = Boolean(active);
   active = workflow;
@@ -220,52 +275,105 @@ function showWorkflow() {
   elements["workflow-title"].textContent = workflow.title;
   elements["workflow-problem"].textContent = workflow.problem;
   elements["workflow-run"].textContent = workflow.run;
-  const fields = Object.entries(workflow.inputs).map(([name, { label, options }]) => {
-    const labelElement = node("label", label);
+  const fields = Object.entries(workflow.inputs).map(([name, field]) => {
+    const labelElement = node("label", field.label);
     labelElement.className = "field";
-    const select = document.createElement("select");
-    select.name = name;
-    select.append(...Object.entries(options).map(([value, text]) => new Option(text, value)));
-    labelElement.append(select);
+    const control = document.createElement(field.options ? "select" : "input");
+    control.name = name;
+    control.required = true;
+    if (field.options) {
+      control.append(...Object.entries(field.options).map(([value, text]) => new Option(text, value)));
+    } else if (field.text) {
+      control.type = "text";
+      control.maxLength = 200;
+      control.placeholder = "Ask about a sample record";
+    } else {
+      control.type = "number";
+      control.min = 0;
+      control.max = field.max;
+      control.value = field.value;
+    }
+    labelElement.append(control);
     return labelElement;
   });
   elements["workflow-inputs"].replaceChildren(...fields);
+  if (workflow.suggestions) {
+    const shortcuts = node("div", "");
+    shortcuts.className = "suggestions";
+    shortcuts.append(...workflow.suggestions.map((suggestion) => {
+      const button = node("button", suggestion);
+      button.type = "button";
+      button.addEventListener("click", () => {
+        form.elements.question.value = suggestion;
+        form.elements.question.focus();
+      });
+      return button;
+    }));
+    elements["workflow-inputs"].append(shortcuts);
+  }
 
-  const [label, url] = workflow.source;
-  const source = node("a", label);
-  source.href = url;
-  elements["workflow-insight"].replaceChildren(`${workflow.insight} `, source);
-  if (workflow.additionalSource) {
-    const [otherLabel, otherUrl] = workflow.additionalSource;
-    const otherSource = node("a", otherLabel);
-    otherSource.href = otherUrl;
-    elements["workflow-insight"].append(" · ", otherSource);
+  document.getElementById("result-heading").textContent = workflow.suggestions ? "Conversation" : "Result";
+  elements["workflow-insight"].textContent = workflow.insight;
+  for (const [label, url] of [workflow.source, workflow.additionalSource].filter(Boolean)) {
+    const source = node("a", label);
+    source.href = url;
+    elements["workflow-insight"].append(" ", source);
   }
   resetOutput();
   if (moveFocus) elements["workflow-title"].focus();
 }
 
 function resetOutput() {
-  elements["result-summary"].textContent = "Run the workflow to see what it would do.";
+  elements["result-summary"].textContent = active.suggestions
+    ? "Ask a question or choose one of the examples."
+    : "Run the workflow to see what it would do.";
   elements["workflow-output"].replaceChildren();
 }
 
-form.addEventListener("change", resetOutput);
+form.addEventListener("input", () => {
+  if (!active.suggestions) resetOutput();
+});
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const { summary, rows, note } = active.evaluate(Object.fromEntries(new FormData(form)));
+  const inputs = Object.fromEntries(new FormData(form));
+  if (active.suggestions && !inputs.question.trim()) {
+    elements["result-summary"].textContent = "Enter a question or choose an example.";
+    return;
+  }
+
+  const { summary, rows, note } = active.evaluate(inputs);
   const details = document.createElement("ul");
   details.className = "output-list";
-  details.append(...rows.map(({ title, detail }) => {
-    const row = document.createElement("li");
+  details.append(...rows.map(({ title, detail, evidence }) => {
+    const row = node("li", "");
     row.append(node("strong", title), node("span", detail));
+    if (evidence) {
+      const disclosure = node("details", "");
+      disclosure.append(node("summary", "Read source excerpt"), node("p", evidence));
+      row.append(disclosure);
+    }
     return row;
   }));
-  elements["workflow-output"].replaceChildren(details);
+
+  const output = elements["workflow-output"];
+  if (active.suggestions) {
+    const exchange = node("div", "");
+    exchange.className = "chat-exchange";
+    const question = node("p", inputs.question.trim());
+    question.className = "chat-question";
+    exchange.append(question, details);
+    output.append(exchange);
+    if (output.childElementCount > 5) output.firstElementChild.remove();
+    output.scrollTop = output.scrollHeight;
+    form.elements.question.value = "";
+  } else {
+    output.replaceChildren(details);
+  }
+
   if (note) {
     const paragraph = node("p", note);
     paragraph.className = "output-note";
-    elements["workflow-output"].append(paragraph);
+    output.append(paragraph);
   }
   elements["result-summary"].textContent = summary;
 });
