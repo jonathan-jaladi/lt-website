@@ -1625,7 +1625,7 @@ body:not(.home-page) { background: var(--paper); }
   font-size: .92rem;
   line-height: 1.75;
 }
-.home-page .wedge-grid { gap: clamp(1.25rem, 3vw, 2.75rem) clamp(1.5rem, 4vw, 4.5rem); }
+.home-page .wedge-grid { gap: 0 clamp(1.5rem, 4vw, 4.5rem); }
 .home-page .fear-card {
   min-height: 0;
   padding: 1.5rem 0 1.75rem;

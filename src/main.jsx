@@ -1,30 +1,31 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 
-const automationExamples = [
+const storeTasks = [
   {
-    title: "Documents & search",
-    copy: "Read scans, organise files and find answers with links back to the source page.",
+    title: "Match records across tools",
+    copy: "Compare invoices, payments or orders across systems and flag differences for review.",
   },
   {
-    title: "Reports & alerts",
-    copy: "Turn records from different tools into a daily report, and alert your team when something needs attention.",
+    title: "Keep information up to date",
+    copy: "Move updates between spreadsheets and business software so people can enter information once.",
   },
   {
-    title: "Approvals & deadlines",
-    copy: "Send work to the right person for review, remind them before it’s due and track who signed off.",
+    title: "Send reports automatically",
+    copy: "Send recurring summaries and alerts to the tools your team already checks.",
+  },
+];
+
+const lanes = [
+  {
+    kicker: "Real estate agencies",
+    title: "Inquiry to site visit",
+    copy: "Collect inquiries, send brochures, remind agents to follow up and track booked visits.",
   },
   {
-    title: "Inquiries & appointments",
-    copy: "Collect inquiries, send follow-ups and help teams book and track appointments or site visits.",
-  },
-  {
-    title: "Records & payments",
-    copy: "Match invoices, payments and orders across systems. Flag differences and keep stock records in sync.",
-  },
-  {
-    title: "Internal tools",
-    copy: "Build a shared workspace where staff can assign tasks, see what’s waiting and look up records.",
+    kicker: "Compliance & accounting",
+    title: "Get documents ready for review",
+    copy: "Read scans, check for missing information and send reports to the right person for approval.",
   },
 ];
 
@@ -166,12 +167,12 @@ function SiteHeader() {
 function Hero() {
   return (
     <section className="home-hero" aria-labelledby="hero-title">
-      <img className="hero-image" src="assets/operations-hero.jpg" alt="" fetchPriority="high" />
+      <img className="hero-image" src="assets/workflow-warehouse.jpg" alt="" fetchPriority="high" />
       <div className="wrap home-hero-layout">
         <div className="home-hero-copy">
-          <p className="home-eyebrow">Custom automation for businesses</p>
+          <p className="home-eyebrow">Custom automation, AI and internal software</p>
           <h1 id="hero-title">Bespoke systems, <span>zero bloat.</span></h1>
-          <p className="home-hero-lead">We build custom automation, AI and internal tools around the software your team already uses. Start with one repetitive task and see how much time you get back.</p>
+          <p className="home-hero-lead">We build around the way your team already works. Connect your tools, put repetitive tasks on autopilot and give people more time for work that needs their judgment.</p>
           <div className="hero-actions">
             <a className="button button-primary hero-cta" href={AUDIT_MAILTO} onClick={() => track("Hero book audit")}>
               Book a 15-minute call <Icon name="arrow" />
@@ -193,13 +194,13 @@ function Systems() {
       <div className="wrap">
         <div className="home-section-heading">
           <div>
-            <p className="eyebrow-label">What we build</p>
-            <h2 id="systems-title">Make repetitive work run on its own.</h2>
+            <p className="eyebrow-label">What we automate</p>
+            <h2 id="systems-title">Give repetitive work a better system.</h2>
           </div>
-          <p className="section-aside">From accounting and compliance to property, logistics and retail, we build around the work your team does every day.</p>
+          <p className="section-aside">If someone has to copy it, check it or send it every week, we can help automate it.</p>
         </div>
-        <div className="fears-grid wedge-grid" id="lanes">
-          {automationExamples.map((item) => (
+        <div className="fears-grid wedge-grid">
+          {storeTasks.map((item) => (
             <article className="fear-card" key={item.title}>
               <h3>{item.title}</h3>
               <p>{item.copy}</p>
@@ -210,9 +211,27 @@ function Systems() {
         <figure className="story-panel">
           <img src="assets/workflow-documents.jpg" alt="" loading="lazy" decoding="async" />
           <figcaption>
-            <strong>Your team can review the work before it’s sent or saved.</strong>
+            <strong>Your team can check the work before it’s sent or saved.</strong>
           </figcaption>
         </figure>
+
+        <div className="lane-block" id="lanes">
+          <div className="home-section-heading">
+            <div>
+              <p className="eyebrow-label">Examples by industry</p>
+              <h2>Built around the work each team does.</h2>
+            </div>
+          </div>
+          <div className="lane-grid">
+            {lanes.map((lane) => (
+              <article className="fear-card" key={lane.title}>
+                <p className="lane-kicker">{lane.kicker}</p>
+                <h3>{lane.title}</h3>
+                <p>{lane.copy}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
