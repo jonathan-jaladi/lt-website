@@ -242,6 +242,8 @@ const workflows = [
 
 const list = document.querySelector("#workflow-list");
 const form = document.querySelector("#workflow-form");
+const workspace = document.querySelector("#workflow");
+const resultPanel = document.querySelector(".panel.result");
 const elements = Object.fromEntries(
   ["workflow-category", "workflow-title", "workflow-problem", "workflow-inputs", "workflow-run", "workflow-insight", "result-summary", "workflow-output"]
     .map((id) => [id, document.getElementById(id)]),
@@ -258,7 +260,19 @@ const links = workflows.map((workflow) => {
   link.href = `#${workflow.id}`;
   return link;
 });
-list.append(...links);
+const groups = [
+  ["Assistant", ["assistant"]],
+  ["Business workflows", ["match-payments", "sync-records", "reports", "site-visits"]],
+  ["Document workflows", ["document-intake", "document-search", "review-scans", "handoff"]],
+];
+
+for (const [title, ids] of groups) {
+  const group = node("div", "");
+  group.className = "scenario-group";
+  group.append(node("p", title));
+  group.append(...ids.map((id) => links[workflows.findIndex((workflow) => workflow.id === id)]));
+  list.append(group);
+}
 
 let active;
 function showWorkflow() {
@@ -266,6 +280,8 @@ function showWorkflow() {
   if (workflow === active) return;
   const moveFocus = Boolean(active);
   active = workflow;
+  workspace.classList.toggle("is-assistant", Boolean(workflow.suggestions));
+  document.getElementById("input-heading").textContent = workflow.suggestions ? "Ask a question" : "Sample inputs";
   links.forEach((link, index) => {
     if (workflows[index] === workflow) link.setAttribute("aria-current", "true");
     else link.removeAttribute("aria-current");
@@ -300,6 +316,7 @@ function showWorkflow() {
   if (workflow.suggestions) {
     const shortcuts = node("div", "");
     shortcuts.className = "suggestions";
+    shortcuts.append(node("p", "Try a sample question"));
     shortcuts.append(...workflow.suggestions.map((suggestion) => {
       const button = node("button", suggestion);
       button.type = "button";
@@ -324,6 +341,7 @@ function showWorkflow() {
 }
 
 function resetOutput() {
+  resultPanel.classList.remove("has-output");
   elements["result-summary"].textContent = active.suggestions
     ? "Ask a question or choose one of the examples."
     : "Run the workflow to see what it would do.";
@@ -356,6 +374,7 @@ form.addEventListener("submit", (event) => {
   }));
 
   const output = elements["workflow-output"];
+  resultPanel.classList.add("has-output");
   if (active.suggestions) {
     const exchange = node("div", "");
     exchange.className = "chat-exchange";
