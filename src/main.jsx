@@ -137,7 +137,7 @@ function SiteHeader() {
     <header className={`site-header home-header${scrolled ? " is-scrolled" : ""}`}>
       <nav className="wrap nav home-nav" aria-label="Main navigation">
         <a className="brand home-brand" href="/" aria-label="LambTech home" onClick={closeMenu}>
-          <img src="assets/brand-mark.png" width="36" height="36" alt="" />
+          <img src="assets/lambtech-mark.png" width="36" height="36" alt="" />
           <Wordmark />
         </a>
         <button className="menu-toggle home-menu-toggle" type="button" aria-controls="primary-nav" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>

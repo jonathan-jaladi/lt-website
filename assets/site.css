@@ -1063,7 +1063,7 @@ a.product-shot:hover > span { text-decoration: underline; }
 .home-page .nav.home-nav { position: relative; grid-template-columns: auto 1fr auto; min-height: 5rem; gap: clamp(1rem, 3vw, 2.8rem); }
 .home-page .home-brand { color: var(--home-ink); gap: .55rem; font-size: 1.15rem; }
 .home-page .home-brand img { width: 2.1rem; height: 2.1rem; }
-.home-brand .brand-wordmark { display: inline-flex; align-items: baseline; font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -.025em; line-height: 1; white-space: nowrap; }
+.home-brand .brand-wordmark { display: inline-flex; align-items: baseline; font-family: Manrope, system-ui, sans-serif; font-size: 1.45rem; font-weight: 700; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
 .home-brand .brand-name-tech { color: var(--home-accent); }
 .brand-period { color: #a45b48; }
 .home-page .home-nav-links { justify-self: center; gap: clamp(.1rem, 1vw, .7rem); }
@@ -1253,7 +1253,7 @@ a.product-shot:hover > span { text-decoration: underline; }
 .form-status.success { color: #216247 !important; }
 .home-footer { padding-block: 1.2rem; border-top: 1px solid #ffffff1a; background: #182139; color: #e7ece9; }
 .home-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
-.footer-wordmark { color: #f3eadb; font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem; font-weight: 600; letter-spacing: -.025em; }
+.footer-wordmark { color: #f3eadb; font-family: Manrope, system-ui, sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: -.045em; }
 .footer-wordmark .brand-name-tech { color: #a5b4fc; }
 .home-footer nav { display: flex; flex-wrap: wrap; gap: 1.35rem; }
 .home-footer nav a { color: #c5d0d1; font-size: .78rem; font-weight: 600; text-decoration: none; }
@@ -1779,7 +1779,7 @@ body:not(.home-page) { background: var(--paper); }
   width: clamp(6rem, 15vw, 13rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: url("brand-mark.png") center / cover no-repeat;
+  background: url("lambtech-mark.png") center / cover no-repeat;
   mix-blend-mode: multiply;
   opacity: .075;
   pointer-events: none;
