@@ -208,6 +208,10 @@ function Systems() {
           ))}
         </div>
 
+        <a className="button workflow-demo-link" href="workflow-demos.html" onClick={() => track("Open workflow demos")}>
+          Try the interactive demos <Icon name="arrow" />
+        </a>
+
         <figure className="story-panel">
           <img src="assets/workflow-documents.jpg" alt="" loading="lazy" decoding="async" />
           <figcaption>
@@ -360,6 +364,7 @@ function Footer() {
           <a href="#sprints">10-day build</a>
           <a href="#proof">Our experience</a>
           <a href="#audit">Contact</a>
+          <a href="workflow-demos.html">Demos</a>
           <a href="privacy.html">Privacy</a>
           <a href="mailto:ceo@lambtech.in">ceo@lambtech.in</a>
         </nav>

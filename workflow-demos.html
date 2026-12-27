@@ -1,0 +1,55 @@
+﻿<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142820">
+  <title>Interactive automation demos | LambTech</title>
+  <meta name="description" content="Try sample LambTech workflows for reports, documents, payments, property inquiries and more.">
+  <link rel="canonical" href="https://www.lambtech.in/workflow-demos.html">
+  <link rel="icon" href="assets/lambtech-mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/workflow-demos.css">
+  <script type="module" src="assets/workflow-demos.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/"><img src="assets/lambtech-mark.png" width="38" height="38" alt="">LambTech</a>
+    <a href="/#audit">Talk about your workflow <span aria-hidden="true">&rarr;</span></a>
+  </header>
+  <main class="shell">
+    <header class="intro">
+      <p class="eyebrow">Interactive demos</p>
+      <h1>See what your team<br>could stop doing by hand.</h1>
+      <p>Pick a workflow, change the sample inputs and run it. See what the automation can handle and what your team still needs to check.</p>
+    </header>
+    <div class="workbench">
+      <nav class="scenarios" aria-label="Demo workflows" id="workflow-list"></nav>
+      <article class="workspace" id="workflow" aria-labelledby="workflow-title">
+        <p class="eyebrow" id="workflow-category"></p>
+        <h2 id="workflow-title" tabindex="-1"></h2>
+        <p id="workflow-problem" class="problem"></p>
+        <div class="steps">
+          <section class="panel" aria-labelledby="input-heading">
+            <h3 id="input-heading">Sample inputs</h3>
+            <form id="workflow-form">
+              <div id="workflow-inputs"></div>
+              <button class="primary" id="workflow-run" type="submit"></button>
+            </form>
+          </section>
+          <section class="panel result" aria-labelledby="result-heading">
+            <h3 id="result-heading">Result</h3>
+            <p class="result-summary" id="result-summary" role="status">Run the workflow to see what it would do.</p>
+            <div id="workflow-output"></div>
+          </section>
+        </div>
+        <p class="insight" id="workflow-insight"></p>
+      </article>
+    </div>
+    <noscript><p>Enable JavaScript to run these examples, or open the <a href="demo.html">FirmFlow sample workspace</a>.</p></noscript>
+    <div class="footnote">
+      <p>These demos use fictional records and run in this browser. They do not connect to your tools or send messages.</p>
+      <a href="demo.html">Explore the full FirmFlow demo &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>

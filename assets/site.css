@@ -1625,6 +1625,12 @@ body:not(.home-page) { background: var(--paper); }
   line-height: 1.75;
 }
 .home-page .wedge-grid { gap: 0 clamp(1.5rem, 4vw, 4.5rem); }
+.home-page .workflow-demo-link {
+  margin-top: 1.4rem;
+  background: #24473a;
+  color: #fff;
+}
+.home-page .workflow-demo-link:hover { background: #17362b; }
 .home-page .fear-card {
   min-height: 0;
   padding: 1.5rem 0 1.75rem;
