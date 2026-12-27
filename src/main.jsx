@@ -1,31 +1,30 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 
-const storeTasks = [
+const automationExamples = [
   {
-    title: "Match orders, payments and returns",
-    copy: "Compare orders, courier records and payments, and flag anything that needs a closer look.",
+    title: "Documents & search",
+    copy: "Read scans, organise files and find answers with links back to the source page.",
   },
   {
-    title: "Keep products and stock in sync",
-    copy: "Match product codes across spreadsheets and stores, and tell your team when stock runs low.",
+    title: "Reports & alerts",
+    copy: "Turn records from different tools into a daily report, and alert your team when something needs attention.",
   },
   {
-    title: "Get a daily sales summary",
-    copy: "Send a daily summary of margins, returns and sales to the tools your team already checks.",
-  },
-];
-
-const lanes = [
-  {
-    kicker: "Real estate agencies",
-    title: "Inquiry to site visit",
-    copy: "Collect inquiries, send brochures, remind agents to follow up and track booked visits.",
+    title: "Approvals & deadlines",
+    copy: "Send work to the right person for review, remind them before it’s due and track who signed off.",
   },
   {
-    kicker: "Compliance & accounting",
-    title: "Get documents ready for review",
-    copy: "Read scans, check for missing information and send reports to the right person for approval.",
+    title: "Inquiries & appointments",
+    copy: "Collect inquiries, send follow-ups and help teams book and track appointments or site visits.",
+  },
+  {
+    title: "Records & payments",
+    copy: "Match invoices, payments and orders across systems. Flag differences and keep stock records in sync.",
+  },
+  {
+    title: "Internal tools",
+    copy: "Build a shared workspace where staff can assign tasks, see what’s waiting and look up records.",
   },
 ];
 
@@ -40,7 +39,7 @@ const modules = [
   },
   {
     title: "Connect the tools you use",
-    copy: "Move updates between your store, spreadsheets and business software automatically.",
+    copy: "Move updates between spreadsheets, inboxes and business software automatically.",
   },
 ];
 
@@ -167,12 +166,12 @@ function SiteHeader() {
 function Hero() {
   return (
     <section className="home-hero" aria-labelledby="hero-title">
-      <img className="hero-image" src="assets/workflow-warehouse.jpg" alt="" fetchPriority="high" />
+      <img className="hero-image" src="assets/operations-hero.jpg" alt="" fetchPriority="high" />
       <div className="wrap home-hero-layout">
         <div className="home-hero-copy">
           <p className="home-eyebrow">Custom automation for businesses</p>
-          <h1 id="hero-title">Less manual work.<span>More time back.</span></h1>
-          <p className="home-hero-lead">We automate repetitive work across the stores, spreadsheets and software you already use. Start with one task in 10 working days.</p>
+          <h1 id="hero-title">Bespoke systems, <span>zero bloat.</span></h1>
+          <p className="home-hero-lead">We build custom automation, AI and internal tools around the software your team already uses. Start with one repetitive task and see how much time you get back.</p>
           <div className="hero-actions">
             <a className="button button-primary hero-cta" href={AUDIT_MAILTO} onClick={() => track("Hero book audit")}>
               Book a 15-minute call <Icon name="arrow" />
@@ -194,13 +193,13 @@ function Systems() {
       <div className="wrap">
         <div className="home-section-heading">
           <div>
-            <p className="eyebrow-label">Shopify and online stores</p>
-            <h2 id="systems-title">Spend less time on store admin.</h2>
+            <p className="eyebrow-label">What we build</p>
+            <h2 id="systems-title">Make repetitive work run on its own.</h2>
           </div>
-          <p className="section-aside">Keep orders, payments and stock up to date across the tools you already use.</p>
+          <p className="section-aside">From accounting and compliance to property, logistics and retail, we build around the work your team does every day.</p>
         </div>
-        <div className="fears-grid wedge-grid">
-          {storeTasks.map((item) => (
+        <div className="fears-grid wedge-grid" id="lanes">
+          {automationExamples.map((item) => (
             <article className="fear-card" key={item.title}>
               <h3>{item.title}</h3>
               <p>{item.copy}</p>
@@ -211,27 +210,9 @@ function Systems() {
         <figure className="story-panel">
           <img src="assets/workflow-documents.jpg" alt="" loading="lazy" decoding="async" />
           <figcaption>
-            <strong>See which payments match and what still needs a look.</strong>
+            <strong>Your team can review the work before it’s sent or saved.</strong>
           </figcaption>
         </figure>
-
-        <div className="lane-block" id="lanes">
-          <div className="home-section-heading">
-            <div>
-              <p className="eyebrow-label">Real estate & compliance</p>
-              <h2>Fewer manual steps for other teams, too.</h2>
-            </div>
-          </div>
-          <div className="lane-grid">
-            {lanes.map((lane) => (
-              <article className="fear-card" key={lane.title}>
-                <p className="lane-kicker">{lane.kicker}</p>
-                <h3>{lane.title}</h3>
-                <p>{lane.copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
