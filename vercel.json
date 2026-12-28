@@ -17,7 +17,7 @@
     { "source": "/logistics.html", "destination": "/", "permanent": true },
     { "source": "/custom-builds.html", "destination": "/#architecture", "permanent": true },
     { "source": "/solutions.html", "destination": "/#systems", "permanent": true },
-    { "source": "/our-work.html", "destination": "/#proof", "permanent": true },
+    { "source": "/our-work.html", "destination": "/portfolio.html", "permanent": true },
     { "source": "/product.html", "destination": "/#architecture", "permanent": true },
     { "source": "/early-access.html", "destination": "/#audit", "permanent": true },
     { "source": "/careers.html", "destination": "/", "permanent": true },

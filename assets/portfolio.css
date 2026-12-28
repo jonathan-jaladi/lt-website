@@ -1,0 +1,97 @@
+﻿@font-face {
+  font-family: Inter;
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #192a23;
+  background: #f5f3ed;
+  --forest: #142820;
+  --muted: #4e5e55;
+  --line: #d7ddd2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #285648; text-underline-offset: .22em; }
+:focus-visible { outline: 3px solid #8b6b37; outline-offset: 4px; }
+.skip-link { position: absolute; z-index: 2; top: .65rem; left: 1rem; padding: .65rem .85rem; background: #fff; transform: translateY(-150%); }
+.skip-link:focus { transform: none; }
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .8rem max(1rem, calc((100% - 71rem) / 2));
+  background: var(--forest);
+}
+.masthead a { color: #f7f2e8; font-size: .86rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 750; text-decoration: none; }
+.masthead .brand { font-size: 1.1rem; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.15rem; }
+.shell { width: min(71rem, 100% - 2rem); margin-inline: auto; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 1.35rem;
+  padding: clamp(1.5rem, 6vw, 4rem);
+  border-radius: 1.1rem;
+  color: #f7f2e8;
+  background: radial-gradient(ellipse at 87% 29%, #335446, #152c23 63%, #10231b);
+}
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 50% 3% auto auto;
+  width: clamp(10rem, 32vw, 21rem);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  background: url("lambtech-mark.png") center / contain no-repeat;
+  opacity: .1;
+  content: "";
+}
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { letter-spacing: -.045em; }
+h1 { margin-bottom: .8rem; font-size: clamp(2.7rem, 7vw, 5.7rem); line-height: 1; }
+.hero > p:not(.eyebrow) { max-width: 36rem; color: #dce8de; line-height: 1.65; }
+.eyebrow, .status { margin-bottom: .65rem; font-size: .72rem; font-weight: 750; line-height: 1.5; }
+.eyebrow { color: #d6bc8a; letter-spacing: .09em; text-transform: uppercase; }
+.hero nav a { color: #f7f2e8; font-size: .86rem; }
+.collection { margin-top: clamp(2.15rem, 5vw, 4rem); scroll-margin-top: 1rem; }
+.collection h2 { margin-bottom: 1rem; font-size: clamp(1.65rem, 4vw, 2.55rem); }
+.featured, .projects article { border: 1px solid var(--line); border-radius: .85rem; background: #fffefb; }
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(1.1rem, 4vw, 3rem);
+  align-items: center;
+  padding: clamp(1.1rem, 4vw, 2.45rem);
+  border-top: 3px solid #9c8150;
+}
+.featured .eyebrow { color: #725827; }
+.featured h3 { margin-bottom: .7rem; font-size: clamp(1.45rem, 3vw, 2.25rem); }
+.featured p:last-child, .projects article > p:last-child { margin-bottom: 0; }
+.featured p:last-child, .projects p:not(.status) { color: var(--muted); line-height: 1.65; }
+.featured ol { margin: 0; padding: .25rem 1rem; border-radius: .65rem; background: #ebf0e9; list-style: none; }
+.featured li { display: grid; grid-template-columns: 4.3rem minmax(0, 1fr); gap: .75rem; padding: .7rem 0; font-size: .84rem; line-height: 1.5; }
+.featured li + li { border-top: 1px solid #cbd8cb; }
+.featured li span { color: var(--muted); }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: .85rem; }
+.projects.personal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.projects article { padding: 1.1rem; }
+.projects h3 { margin-bottom: .55rem; font-size: 1.22rem; }
+.projects p:not(.status), .projects a { font-size: .89rem; }
+.projects a { display: block; margin-top: .5rem; }
+.status { color: #5a694c; }
+.closing { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; margin-top: 2.2rem; padding: 1.2rem 0 2rem; border-top: 1px solid var(--line); font-size: .92rem; }
+.closing p { margin: 0; }
+@media (max-width: 720px) {
+  .featured { grid-template-columns: 1fr; }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 500px) {
+  .projects, .projects.personal { grid-template-columns: 1fr; }
+  .masthead nav { gap: .45rem .75rem; justify-content: end; }
+}

@@ -327,6 +327,9 @@ function Proof() {
             </article>
           ))}
         </div>
+        <a className="button workflow-demo-link" href="portfolio.html" onClick={() => track("Open portfolio")}>
+          Explore our portfolio <Icon name="arrow" />
+        </a>
       </div>
     </section>
   );
@@ -364,6 +367,7 @@ function Footer() {
           <a href="#sprints">10-day build</a>
           <a href="#proof">Our experience</a>
           <a href="#audit">Contact</a>
+          <a href="portfolio.html">Portfolio</a>
           <a href="workflow-demos.html">Demos</a>
           <a href="privacy.html">Privacy</a>
           <a href="mailto:ceo@lambtech.in">ceo@lambtech.in</a>
