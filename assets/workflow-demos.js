@@ -283,7 +283,7 @@ function showWorkflow() {
   workspace.classList.toggle("is-assistant", Boolean(workflow.suggestions));
   document.getElementById("input-heading").textContent = workflow.suggestions ? "Ask a question" : "Sample inputs";
   links.forEach((link, index) => {
-    if (workflows[index] === workflow) link.setAttribute("aria-current", "true");
+    if (workflows[index] === workflow) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   });
 
@@ -329,7 +329,15 @@ function showWorkflow() {
     elements["workflow-inputs"].append(shortcuts);
   }
 
-  document.getElementById("result-heading").textContent = workflow.suggestions ? "Conversation" : "Result";
+  document.getElementById("result-heading").textContent = workflow.suggestions ? "Conversation" : "Workflow result";
+  const output = elements["workflow-output"];
+  if (workflow.suggestions) {
+    output.setAttribute("role", "log");
+    output.setAttribute("aria-label", "Demo assistant conversation");
+  } else {
+    output.removeAttribute("role");
+    output.removeAttribute("aria-label");
+  }
   elements["workflow-insight"].textContent = workflow.insight;
   for (const [label, url] of [workflow.source, workflow.additionalSource].filter(Boolean)) {
     const source = node("a", label);
@@ -367,7 +375,9 @@ form.addEventListener("submit", (event) => {
     row.append(node("strong", title), node("span", detail));
     if (evidence) {
       const disclosure = node("details", "");
-      disclosure.append(node("summary", "Read source excerpt"), node("p", evidence));
+      const disclosureLabel = node("summary", "Read source excerpt");
+      disclosureLabel.setAttribute("aria-label", `Read source excerpt from ${title}`);
+      disclosure.append(disclosureLabel, node("p", evidence));
       row.append(disclosure);
     }
     return row;

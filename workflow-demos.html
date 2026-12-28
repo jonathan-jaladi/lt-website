@@ -7,16 +7,27 @@
   <title>Interactive automation demos | LambTech</title>
   <meta name="description" content="Try sample LambTech workflows for reports, documents, payments, property inquiries and more.">
   <link rel="canonical" href="https://www.lambtech.in/workflow-demos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LambTech">
+  <meta property="og:title" content="Try LambTech’s interactive automation demos">
+  <meta property="og:description" content="Match payouts, check documents, run a report or ask the demo assistant a question using fictional business records.">
+  <meta property="og:url" content="https://www.lambtech.in/workflow-demos.html">
+  <meta property="og:image" content="https://www.lambtech.in/assets/social-banner.png">
+  <meta property="og:image:alt" content="LambTech banner showing orders and payment records combined into a daily sales summary, with exceptions flagged for review.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.lambtech.in/assets/social-banner.png">
+  <meta name="twitter:image:alt" content="LambTech banner showing orders and payment records combined into a daily sales summary, with exceptions flagged for review.">
   <link rel="icon" href="assets/lambtech-mark.png" type="image/png">
-  <link rel="stylesheet" href="assets/workflow-demos.css?v=workbench">
-  <script type="module" src="assets/workflow-demos.js?v=workbench"></script>
+  <link rel="stylesheet" href="assets/workflow-demos.css?v=descriptions">
+  <script type="module" src="assets/workflow-demos.js?v=descriptions"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to demos</a>
   <header class="masthead">
     <a class="brand" href="/"><img src="assets/lambtech-mark.png" width="38" height="38" alt="">LambTech</a>
     <a href="/#audit">Talk about your workflow <span aria-hidden="true">&rarr;</span></a>
   </header>
-  <main class="shell">
+  <main class="shell" id="main" tabindex="-1">
     <header class="intro">
       <div class="intro-copy">
       <p class="eyebrow">Interactive demos</p>
@@ -26,7 +37,7 @@
       </div>
     </header>
     <div class="workbench">
-      <nav class="scenarios" aria-label="Demo workflows" id="workflow-list"></nav>
+      <nav class="scenarios" aria-label="Choose a demo workflow" id="workflow-list"></nav>
       <article class="workspace" id="workflow" aria-labelledby="workflow-title">
         <p class="eyebrow" id="workflow-category"></p>
         <h2 id="workflow-title" tabindex="-1"></h2>
@@ -51,7 +62,7 @@
     <noscript><p>Enable JavaScript to run these examples, or open the <a href="demo.html">FirmFlow sample workspace</a>.</p></noscript>
     <div class="footnote">
       <p>These demos use fictional records and run in this browser. They do not connect to your tools or send messages.</p>
-      <a href="demo.html">Explore the full FirmFlow demo &rarr;</a>
+      <a href="demo.html">Open the FirmFlow sample workspace &rarr;</a>
     </div>
   </main>
 </body>

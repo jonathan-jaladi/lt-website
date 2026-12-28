@@ -213,7 +213,7 @@ function Systems() {
         </a>
 
         <figure className="story-panel">
-          <img src="assets/workflow-documents.jpg" alt="" loading="lazy" decoding="async" />
+          <img src="assets/workflow-documents.jpg" alt="A person reviewing a printed document with a pen in hand." loading="lazy" decoding="async" />
           <figcaption>
             <strong>Your team can check the work before it’s sent or saved.</strong>
           </figcaption>

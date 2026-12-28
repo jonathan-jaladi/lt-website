@@ -281,3 +281,14 @@ h1 {
   .scenarios a { min-height: 2rem; padding: .3rem .48rem; font-size: .77rem; }
   .scenarios a::after { display: none; }
 }
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  inset: .6rem auto auto 1rem;
+  padding: .65rem .85rem;
+  border-radius: .4rem;
+  background: #fffefb;
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: none; }
