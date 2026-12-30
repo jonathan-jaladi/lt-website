@@ -3,129 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142820">
-  <title>Project Portfolio | LambTech</title>
-  <meta name="description" content="Explore LambTech's shipped property TDS workflow, try the FirmFlow demo, and see engineering projects by Jonathan Jaladi and Barnak Roy Nandy.">
+  <meta name="theme-color" content="#192d25">
+  <title>Engineering Portfolio &amp; Managed Delivery | LambTech</title>
+  <meta name="description" content="Explore LambTech's property TDS workflow, try FirmFlow, and scope a paid two-week pilot.">
   <link rel="canonical" href="https://www.lambtech.in/portfolio.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LambTech">
-  <meta property="og:title" content="Project Portfolio | LambTech">
-  <meta property="og:description" content="Shipped client work, interactive demos and engineering projects from the LambTech team.">
+  <meta property="og:title" content="Engineering Portfolio &amp; Managed Delivery | LambTech">
+  <meta property="og:description" content="Workflow demos, engineering projects and a fixed-scope pilot for founder-led teams.">
   <meta property="og:url" content="https://www.lambtech.in/portfolio.html">
   <link rel="icon" href="assets/lambtech-mark.png" type="image/png">
   <link rel="stylesheet" href="assets/portfolio.css">
+  <script src="assets/portfolio.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to projects</a>
   <header class="masthead">
     <a class="brand" href="/" aria-label="LambTech home"><img src="assets/lambtech-mark.png" width="36" height="36" alt="">LambTech</a>
     <nav aria-label="Main navigation">
-      <a href="workflow-demos.html">Try the demos</a>
-      <a href="/#audit">Contact</a>
+      <a href="#lambtech">Selected work</a>
+      <a href="#engineering">Project index</a>
+      <a href="#sprint">Two-week pilot</a>
     </nav>
   </header>
   <main id="main" tabindex="-1" class="shell">
     <header class="hero">
-      <p class="eyebrow">Portfolio</p>
-      <h1>What we’ve built.</h1>
-      <p>Client work, software you can try, and engineering projects from Jonathan Jaladi and Barnak Roy Nandy.</p>
-      <nav aria-label="Portfolio sections">
-        <a href="#lambtech">LambTech projects</a>
-        <a href="#jonathan">Jonathan Jaladi</a>
-        <a href="#roy">Barnak Roy Nandy</a>
-      </nav>
+      <div class="hero-content">
+        <p class="eyebrow">LambTech · Selected work</p>
+        <h1>From messy inputs to <em>working systems.</em></h1>
+        <p>We build software that turns transaction documents into filing drafts, scattered records into review queues, and brittle agent flows into repeatable tests.</p>
+        <nav aria-label="Portfolio sections">
+          <a class="button" href="#lambtech">See selected work <span aria-hidden="true">&darr;</span></a>
+          <a href="#sprint">Scope a pilot <span aria-hidden="true">&nearr;</span></a>
+        </nav>
+      </div>
+      <a class="hero-preview" href="demo.html" aria-label="Open the FirmFlow interactive demo">
+        <span class="preview-stage">
+          <img src="linkedin-firmflow/01-firmflow-dashboard.png" alt="" fetchpriority="high">
+        </span>
+        <span class="preview-label"><span><strong>FirmFlow</strong><small>Interactive workspace demo</small></span><span class="preview-arrow" aria-hidden="true">&nearr;</span></span>
+      </a>
     </header>
 
     <section id="lambtech" class="collection" aria-labelledby="lambtech-heading">
-      <h2 id="lambtech-heading">LambTech projects</h2>
-      <article class="featured">
+      <h2 id="lambtech-heading">See the work in action</h2>
+      <article class="featured" id="property-tds">
         <div>
-          <p class="eyebrow">Shipped client project</p>
+          <p class="eyebrow">LambTech workflow</p>
           <h3>1% Property TDS Automation</h3>
-          <p>Property tax deduction at source involves reading transaction documents, checking the details against filing rules, and carrying the same information into a filing draft. We built a workflow that brings those steps together and leaves the final review with a person.</p>
+          <p>Preparing a property TDS filing starts with a stack of transaction documents. We built a workflow that pulls out the relevant fields, checks them against filing rules, and hands a draft to the person responsible for review.</p>
         </div>
-        <ol aria-label="Property TDS workflow">
-          <li><strong>Extract</strong><span>Pull key fields from transaction documents.</span></li>
-          <li><strong>Check</strong><span>Apply filing rules and flag fields that need attention.</span></li>
-          <li><strong>Draft</strong><span>Prepare a filing draft for human review.</span></li>
-        </ol>
+        <div class="workflow-panel">
+          <p>Filing workflow</p>
+          <ol aria-label="Property TDS workflow">
+            <li><strong>Extract</strong><span>Read key fields from the transaction documents.</span></li>
+            <li><strong>Check</strong><span>Apply filing rules and surface exceptions.</span></li>
+            <li><strong>Review</strong><span>Hand the prepared draft to a reviewer.</span></li>
+          </ol>
+        </div>
       </article>
       <div class="projects">
-        <article>
-          <p class="status">Interactive workspace demo</p>
-          <h3>FirmFlow Practice Workspace</h3>
-          <p>Explore recurring filing queues, client document vaults, billing approvals and answers that point back to the source.</p>
-          <a href="demo.html">Open FirmFlow <span aria-hidden="true">&rarr;</span></a>
+        <article class="demo-feature">
+          <div>
+            <p class="status">Interactive workspace demo</p>
+            <h3>FirmFlow Practice Workspace</h3>
+            <p>Open a filing queue, find the documents behind a client task, and see how billing approvals and cited lookup fit into the same workspace.</p>
+            <a href="demo.html">Open FirmFlow <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <img src="linkedin-firmflow/02-firmflow-work-queue.png" alt="FirmFlow filing queue preview" loading="lazy">
         </article>
         <article>
           <p class="status">Proposed builds and demos</p>
           <h3>Local Archive &amp; Reconciliation</h3>
-          <p>Two concepts: read and search scanned documents on existing local drives, and compare Tally, Excel and GSTR-2B records to flag differences for review.</p>
+          <p>OCR and search for scanned records on existing local drives. A separate reconciliation concept compares Tally, Excel, and GSTR-2B records and surfaces exceptions for review.</p>
           <a href="workflow-demos.html#document-search">Try document lookup <span aria-hidden="true">&rarr;</span></a>
           <a href="workflow-demos.html#match-payments">Try an example of record matching <span aria-hidden="true">&rarr;</span></a>
         </article>
         <article>
           <p class="status">Independent engineering patterns</p>
-          <h3>Vision &amp; Triage</h3>
-          <p>Two-stage image detection and classification with confidence thresholds. When a result is uncertain, the workflow hands it to a person to check.</p>
+          <h3>Computer Vision &amp; Exception Review</h3>
+          <p>Two-stage detection and classification with confidence thresholds that route uncertain results to a human reviewer.</p>
         </article>
       </div>
     </section>
 
-    <section id="jonathan" class="collection" aria-labelledby="jonathan-heading">
-      <h2 id="jonathan-heading">Jonathan Jaladi</h2>
-      <div class="projects personal">
-        <article>
-          <p class="status">19-repository engineering casebook</p>
-          <h3>Jawknee-builds</h3>
-          <p>Reference implementations for coordinating AI agents, relaying results from edge-vision systems, building low-latency gateways and helping staff work with ERP software.</p>
-        </article>
-        <article>
-          <p class="status">Prototypes</p>
-          <h3>Edge AI &amp; Hardware</h3>
-          <p>A three-axis POS tester built with OpenCV and Raspberry Pi, alongside edge-vision, wearable and hardware prototypes.</p>
-        </article>
-        <article>
-          <p class="status">Research and prototypes</p>
-          <h3>Clinical &amp; Hackathon R&amp;D</h3>
-          <p>A medical device project that placed in the top five at Lifeathon 2.0, plus iris-study research and RADONC imaging pilot work.</p>
-        </article>
-        <article>
-          <p class="status">Automation and integration builds</p>
-          <h3>Ops &amp; Automation Scripts</h3>
-          <p>Python automations, connectors for importing and reading scanned documents, and integrations for voice concierge and clinic workflows.</p>
-        </article>
+    <section id="engineering" class="collection" aria-labelledby="engineering-heading">
+      <h2 id="engineering-heading">Engineering projects</h2>
+      <div class="project-filters" role="group" aria-label="Filter engineering projects" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All projects</button>
+        <button type="button" data-filter="systems" aria-pressed="false">Platforms &amp; integrations</button>
+        <button type="button" data-filter="vision" aria-pressed="false">Vision &amp; hardware</button>
+        <button type="button" data-filter="operations" aria-pressed="false">Operations &amp; reporting</button>
       </div>
-    </section>
-
-    <section id="roy" class="collection" aria-labelledby="roy-heading">
-      <h2 id="roy-heading">Barnak Roy Nandy</h2>
-      <div class="projects personal">
-        <article>
-          <p class="status">Detection tooling</p>
-          <h3>LSAL</h3>
-          <p>Tooling for detecting leakage and flagging anomalies for investigation.</p>
+      <p class="sr-only" id="project-count" role="status"></p>
+      <div class="projects engineering">
+        <article data-domain="systems">
+          <p class="status">Jonathan Jaladi &middot; <a href="https://github.com/Jawknee-builds">GitHub</a></p>
+          <h3>Systems Engineering Casebook</h3>
+          <p>Reference implementations for agent orchestration, edge-vision relays, low-latency gateways, and assistants for ERP workflows.</p>
         </article>
-        <article>
-          <p class="status">CRM and analytics workspace</p>
-          <h3>Client Desk</h3>
-          <p>A 14-screen workspace for managing customer records and reviewing operational data, originally scoped for a woodcraft business.</p>
+        <article data-domain="vision">
+          <p class="status">Hardware prototypes</p>
+          <h3>Edge Vision &amp; Hardware Testing</h3>
+          <p>A three-axis point-of-sale test rig using OpenCV and Raspberry Pi, alongside edge-vision and wearable prototypes.</p>
         </article>
-        <article>
-          <p class="status">Education reporting automation</p>
-          <h3>OBE Automate</h3>
-          <p>Automates outcome-based education and accreditation reporting.</p>
+        <article data-domain="vision">
+          <p class="status">Research and pilot work</p>
+          <h3>Clinical Device &amp; Imaging R&amp;D</h3>
+          <p>Medical-device prototype that placed in the top five at Lifeathon 2.0, plus iris-study research and a RADONC imaging pilot.</p>
         </article>
-        <article>
+        <article data-domain="systems operations">
+          <p class="status">Automation and integrations</p>
+          <h3>Operations Workflow Integrations</h3>
+          <p>Python automation for document intake and OCR, plus integrations for voice concierge and clinic workflows.</p>
+        </article>
+        <article data-domain="operations">
+          <p class="status">LSAL</p>
+          <h3>Leakage &amp; Anomaly Detection</h3>
+          <p>Detection tooling that flags potential leakage and anomalies for investigation.</p>
+        </article>
+        <article data-domain="operations">
+          <p class="status">Client Desk &middot; <a href="https://github.com/Xenomorph27/Client-Relationship-Management-System">GitHub</a></p>
+          <h3>CRM &amp; Operations Analytics</h3>
+          <p>A 14-screen workspace for customer records and operational reporting, originally scoped for a woodcraft business.</p>
+        </article>
+        <article data-domain="operations">
+          <p class="status">OBE Automate &middot; <a href="https://github.com/Xenomorph27/obe-automate">GitHub</a></p>
+          <h3>Accreditation Reporting</h3>
+          <p>Reporting automation for outcome-based education and accreditation workflows.</p>
+        </article>
+        <article data-domain="vision">
           <p class="status">Open-source repositories</p>
-          <h3>Computer Vision Repos</h3>
-          <p>Standalone computer vision implementations for detection and classification.</p>
+          <h3>Computer Vision Pipelines</h3>
+          <p>Standalone open-source implementations for image detection and classification.</p>
         </article>
       </div>
     </section>
+
+    <section id="sprint" class="collection" aria-labelledby="sprint-heading">
+      <p class="eyebrow">Paid two-week pilot</p>
+      <h2 id="sprint-heading">Ship one milestone with the LambTech team.</h2>
+      <p class="section-intro">Jonathan scopes the work with you and Barnak leads engineering. We agree on a fixed fee and acceptance criteria for one deliverable, show progress on Fridays and hand over the code or findings with test results and setup notes. For ongoing work, you can keep the same team on a capped monthly retainer.</p>
+      <div class="projects">
+        <article id="data-ingestion">
+          <h3>Data ingestion &amp; permissions</h3>
+          <p>Connect one project data source and check that records stay within the intended tenant, or review the access rules on one existing ingestion path.</p>
+          <p class="deliverable">Handoff · Connector and isolation checks, or access review findings</p>
+        </article>
+        <article id="mobile-agents">
+          <h3>Mobile agent tooling</h3>
+          <p>Build a selector and timing test harness for one device flow, or cover a defined set of CLI or MCP edge cases.</p>
+          <p class="deliverable">Handoff · Test harness and instructions to reproduce failures</p>
+        </article>
+        <article id="agent-relays">
+          <h3>Agent relays &amp; QA</h3>
+          <p>Exercise what happens when an agent relay disconnects and reconnects, then add diagnostics where the failure is hard to trace.</p>
+          <p class="deliverable">Handoff · Integration tests and diagnostic output</p>
+        </article>
+      </div>
+      <div class="sprint-contact">
+        <a class="button" href="mailto:ceo@lambtech.in?subject=Two-week%20LambTech%20pilot&amp;body=Workflow%20or%20repo%3A%0A%0ADeliverable%3A%0A%0AWhat%20would%20make%20it%20ready%20to%20accept%3A%0A">Email a pilot brief</a>
+        <p>Send a workflow or repo, the deliverable you want, and how you’d check it.</p>
+      </div>
+    </section>
+
     <footer class="closing">
-      <p>Have a workflow you’d like us to build?</p>
-      <a href="/#audit">Talk to LambTech <span aria-hidden="true">&rarr;</span></a>
+      <p>Have a milestone in mind?</p>
+      <a href="#sprint">Scope it with LambTech <span aria-hidden="true">&rarr;</span></a>
     </footer>
   </main>
 </body>

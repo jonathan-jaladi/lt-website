@@ -3,16 +3,16 @@ import { createRoot } from "react-dom/client";
 
 const storeTasks = [
   {
-    title: "Match records across tools",
-    copy: "Compare invoices, payments or orders across systems and flag differences for review.",
+    title: "AI & workflow automation",
+    copy: "Extract data from documents, reconcile records and route exceptions for human review.",
   },
   {
-    title: "Keep information up to date",
-    copy: "Move updates between spreadsheets and business software so people can enter information once.",
+    title: "Internal tools & integrations",
+    copy: "Connect APIs and databases, build dashboards or ship a scoped feature in your existing product.",
   },
   {
-    title: "Send reports automatically",
-    copy: "Send recurring summaries and alerts to the tools your team already checks.",
+    title: "Sales operations systems",
+    copy: "Connect lead intake, qualification, CRM updates and follow-up so your team can see where deals stall.",
   },
 ];
 
@@ -45,262 +45,150 @@ const modules = [
 ];
 
 const sprint = [
-  ["Day 1", "Choose one task, review sample data and agree on what the tool needs to do."],
-  ["Days 2 to 4", "Connect your tools and build the first version."],
-  ["Days 5 to 8", "Test tricky examples and add alerts for anything your team needs to review."],
-  ["Days 9 to 10", "Launch, check that it works with live data and show your team how to use it."],
+  ["Kickoff", "Agree on one workflow or backlog item, the required access and acceptance criteria."],
+  ["Week 1", "Build the first version and review it in a Friday demo."],
+  ["Week 2", "Test against agreed examples, demo the result and hand over the code, tests and setup notes."],
 ];
 
 const proof = [
-  {
-    title: "180+ business software rollouts",
-    copy: "Set up operations and customer management software across multiple teams.",
-  },
-  {
-    title: "Work with international teams",
-    copy: "Built tools and helped deliver services for US-based managed IT providers.",
-  },
-  {
-    title: "19 documented software projects",
-    copy: "Documented design decisions for software that processes images and helps staff use business systems.",
-  },
-  {
-    title: "Healthcare and hardware pilots",
-    copy: "Worked on clinical and imaging pilots, built wearable prototypes and interviewed more than 20 people about their work.",
-  },
+  { title: "Property TDS automation", category: "LambTech workflow", href: "portfolio.html#property-tds", label: "See the filing workflow", copy: "LambTech built and demoed a workflow that extracts transaction data, checks it and prepares filing drafts for human approval." },
+  { title: "FirmFlow", category: "LambTech product", href: "demo.html", label: "Try the workspace", copy: "LambTech built a compliance workspace informed by accounting-firm discovery, with recurring filings, client documents and AI lookup." },
+  { title: "Retail ERP and sales operations", category: "Prior experience / Jonathan", href: "https://github.com/Jawknee-builds", label: "Explore Jonathan’s projects", copy: "Jonathan led product work on GoPerch's ERP serving 15+ retail locations, built outbound automation at People Pro and worked on US MSP partnerships at PurpleRain TechSafe." },
+  { title: "CRM analytics and edge vision", category: "Prior experience / Barnak", href: "https://github.com/Xenomorph27/Client-Relationship-Management-System", label: "See Client Desk on GitHub", copy: "Barnak built Client Desk for a woodcraft business and developed image classification and edge inference pipelines at GoPerch." },
 ];
 
-const AUDIT_MAILTO = "mailto:ceo@lambtech.in?subject=15-minute%20intro%20call";
-
-const models = [
-  {
-    title: "15-minute intro call",
-    meta: "Free",
-    copy: "Tell us which task takes too much time. We’ll discuss whether existing software or a custom build makes sense.",
-    href: AUDIT_MAILTO,
-    label: "Book a 15-minute call",
-  },
-  {
-    title: "10-day build",
-    meta: "One workflow",
-    copy: "We agree on what one task should do, then build the tool and get it running.",
-    href: "#sprints",
-    label: "See the schedule",
-  },
-  {
-    title: "Ongoing support",
-    meta: "After launch",
-    copy: "We can monitor the software, improve it and build new tools as your team grows.",
-    href: "#audit",
-    label: "Ask about support",
-  },
+const team = [
+  { name: "Jonathan Jaladi", role: "Founder / Product and delivery", copy: "Leads discovery, scoping and client delivery. Brings experience in startup operations, product management and B2B sales.", github: "https://github.com/Jawknee-builds" },
+  { name: "Barnak Roy Nandy", role: "Engineering lead", copy: "Leads implementation, testing and technical handoff across Python, FastAPI, PostgreSQL, React and applied ML.", github: "https://github.com/Xenomorph27" },
 ];
 
-function Icon({ name, size = 18 }) {
-  const paths = {
-    arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
-    check: <path d="m5 12 4 4L19 6" />,
-  };
-  return (
-    <svg aria-hidden="true" focusable="false" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      {paths[name]}
-    </svg>
-  );
+const AUDIT_MAILTO = "mailto:ceo@lambtech.in?subject=LambTech%20pilot%20scoping&body=Workflow%20or%20backlog%20item%3A%0A%0ATools%20in%20use%3A%0A%0ASuccess%20criteria%3A%0A";
+
+
+function Arrow() {
+  return <span aria-hidden="true">→</span>;
 }
 
-function track(label) {
-  window.plausible?.("CTA Click", { props: { label } });
+function PilotLink({ label = "Discuss a pilot" }) {
+  return <a className="lt-button" href={AUDIT_MAILTO} onClick={() => window.plausible?.("CTA Click", { props: { label } })}>{label} <Arrow /></a>;
 }
 
-function Wordmark() {
-  return (
-    <span className="brand-wordmark">
-      Lamb<span className="brand-name-tech">Tech</span>
-    </span>
-  );
-}
-
-function SiteHeader() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 8);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
-  const closeMenu = () => setMenuOpen(false);
+function Header() {
+  const [open, setOpen] = useState(false);
 
   return (
-    <header className={`site-header home-header${scrolled ? " is-scrolled" : ""}`}>
-      <nav className="wrap nav home-nav" aria-label="Main navigation">
-        <a className="brand home-brand" href="/" aria-label="LambTech home" onClick={closeMenu}>
-          <img src="assets/lambtech-mark.png" width="36" height="36" alt="" />
-          <Wordmark />
+    <header className="lt-header" onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        event.currentTarget.querySelector("button").focus();
+      }
+    }}>
+      <div className="lt-shell lt-header-inner">
+        <a className="lt-brand" href="/" aria-label="LambTech home">
+          <img src="assets/lambtech-mark.png" width="32" height="32" alt="" /> LambTech
         </a>
-        <button className="menu-toggle home-menu-toggle" type="button" aria-controls="primary-nav" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? "Close" : "Menu"}
-        </button>
-        <div className={`nav-links home-nav-links${menuOpen ? " is-open" : ""}`} id="primary-nav">
-          <a href="#systems" onClick={closeMenu}>What we build</a>
-          <a href="#sprints" onClick={closeMenu}>10-day build</a>
-          <a href="#proof" onClick={closeMenu}>Our experience</a>
-          <a href="#audit" onClick={closeMenu}>Contact</a>
-          <a className="nav-architecture" href="#architecture" onClick={() => { track("Navigation see architecture"); closeMenu(); }}>How it works</a>
-        </div>
-        <div className="nav-actions">
-          <a className="button button-ghost nav-ghost" href="#architecture" onClick={() => track("Navigation see architecture")}>
-            How it works
-          </a>
-          <a className="button button-nav" href={AUDIT_MAILTO} onClick={() => { track("Navigation book audit"); closeMenu(); }}>
-            <span className="cta-full">Book a 15-minute call</span>
-            <span className="cta-short">Book a call</span>
-          </a>
-        </div>
-      </nav>
+        <button type="button" className="lt-menu" aria-expanded={open} aria-controls="primary-nav" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
+        <nav id="primary-nav" className={open ? "is-open" : ""} aria-label="Main navigation" onClick={(event) => {
+          if (event.target.closest("a")) setOpen(false);
+        }}>
+          <a href="#systems">Services</a>
+          <a href="#proof">Selected work</a>
+          <a href="#sprints">The pilot</a>
+          <a href="#team">Team</a>
+        </nav>
+        <a className="lt-button lt-header-action" href="#audit">Contact <Arrow /></a>
+      </div>
     </header>
   );
 }
 
 function Hero() {
   return (
-    <section className="home-hero" aria-labelledby="hero-title">
-      <img className="hero-image" src="assets/workflow-warehouse.jpg" alt="" fetchPriority="high" />
-      <div className="wrap home-hero-layout">
-        <div className="home-hero-copy">
-          <p className="home-eyebrow">Custom automation, AI and internal software</p>
-          <h1 id="hero-title">Bespoke systems, <span>zero bloat.</span></h1>
-          <p className="home-hero-lead">We build around the way your team already works. Connect your tools, put repetitive tasks on autopilot and give people more time for work that needs their judgment.</p>
-          <div className="hero-actions">
-            <a className="button button-primary hero-cta" href={AUDIT_MAILTO} onClick={() => track("Hero book audit")}>
-              Book a 15-minute call <Icon name="arrow" />
-            </a>
-            <a className="button button-ghost" href="#sprints" onClick={() => track("Hero scope sprint")}>
-              See the 10-day plan
-            </a>
+    <section className="lt-hero" aria-labelledby="hero-title">
+      <div className="lt-shell lt-hero-grid">
+        <div>
+          <p className="lt-label">Managed AI &amp; automation for startups</p>
+          <h1 id="hero-title">Ship your first automation <em>in two weeks.</em></h1>
+          <p className="lt-lead">Bring us one workflow or product bottleneck. Our product and engineering team will scope, build and test a solution with you in a paid pilot.</p>
+          <div className="lt-actions">
+            <PilotLink />
+            <a className="lt-link" href="#proof">See selected work <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-      </div>
-      <a className="hero-scroll" href="#systems"><span>Scroll to explore</span><i aria-hidden="true" /></a>
-    </section>
-  );
-}
-
-function Systems() {
-  return (
-    <section className="home-section fears-section" id="systems" aria-labelledby="systems-title">
-      <div className="wrap">
-        <div className="home-section-heading">
-          <div>
-            <p className="eyebrow-label">What we automate</p>
-            <h2 id="systems-title">Give repetitive work a better system.</h2>
-          </div>
-          <p className="section-aside">If someone has to copy it, check it or send it every week, we can help automate it.</p>
-        </div>
-        <div className="fears-grid wedge-grid">
-          {storeTasks.map((item) => (
-            <article className="fear-card" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-            </article>
-          ))}
-        </div>
-
-        <a className="button workflow-demo-link" href="workflow-demos.html" onClick={() => track("Open workflow demos")}>
-          Try the interactive demos <Icon name="arrow" />
+        <a className="lt-preview" href="demo.html">
+          <img src="linkedin-firmflow/01-firmflow-dashboard.png" alt="" fetchPriority="high" />
+          <span className="lt-preview-caption"><span><strong>FirmFlow</strong><small>Interactive compliance workspace</small></span><Arrow /></span>
         </a>
+      </div>
+      <dl className="lt-shell lt-facts">
+        <div><dt>Scope</dt><dd>One deliverable</dd></div>
+        <div><dt>Timeline</dt><dd>Two weeks</dd></div>
+        <div><dt>Review</dt><dd>Friday demos</dd></div>
+        <div><dt>Handoff</dt><dd>Code, tests and setup notes</dd></div>
+      </dl>
+    </section>
+  );
+}
 
-        <figure className="story-panel">
-          <img src="assets/workflow-documents.jpg" alt="A person reviewing a printed document with a pen in hand." loading="lazy" decoding="async" />
-          <figcaption>
-            <strong>Your team can check the work before it’s sent or saved.</strong>
-          </figcaption>
-        </figure>
-
-        <div className="lane-block" id="lanes">
-          <div className="home-section-heading">
-            <div>
-              <p className="eyebrow-label">Examples by industry</p>
-              <h2>Built around the work each team does.</h2>
-            </div>
-          </div>
-          <div className="lane-grid">
-            {lanes.map((lane) => (
-              <article className="fear-card" key={lane.title}>
-                <p className="lane-kicker">{lane.kicker}</p>
-                <h3>{lane.title}</h3>
-                <p>{lane.copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
+function Services() {
+  return (
+    <section className="lt-section lt-shell" id="systems" aria-labelledby="systems-title">
+      <p className="lt-label">Services</p>
+      <h2 id="systems-title">What we build</h2>
+      <p className="lt-lead">For founder-led teams with a workflow stuck in spreadsheets or a product milestone to ship while hiring.</p>
+      <div className="lt-service-list">
+        {storeTasks.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.copy}</p></article>)}
+      </div>
+      <div className="lt-details" id="architecture">
+        <details id="lanes">
+          <summary>Examples by industry</summary>
+          <ul>{lanes.map((lane) => <li key={lane.title}><strong>{lane.kicker} · {lane.title}</strong><p>{lane.copy}</p></li>)}</ul>
+        </details>
+        <details>
+          <summary>How the workflows work</summary>
+          <ul>{modules.map((module) => <li key={module.title}><strong>{module.title}</strong><p>{module.copy}</p></li>)}</ul>
+        </details>
       </div>
     </section>
   );
 }
 
-function Architecture() {
+function Work() {
+  const [property, firmflow, ...priorWork] = proof;
   return (
-    <section className="solution-section" id="architecture" aria-labelledby="architecture-title">
-      <img className="architecture-image" src="assets/workflow-team.jpg" alt="" loading="lazy" decoding="async" />
-      <div className="wrap solution-layout">
-        <div className="solution-intro">
-          <p className="eyebrow-label">How it works</p>
-          <h2 id="architecture-title">Custom tools that fit the way you work.</h2>
-          <p>We reuse parts we’ve already tested and tailor the rest to your team’s needs.</p>
+    <section className="lt-work lt-section" id="proof" aria-labelledby="proof-title">
+      <div className="lt-shell">
+        <div className="lt-heading-row">
+          <div><p className="lt-label">Selected work</p><h2 id="proof-title">Built by LambTech</h2></div>
+          <a className="lt-link" href="portfolio.html">View the portfolio <Arrow /></a>
         </div>
-        <ol className="solution-steps">
-          {modules.map((module, index) => (
-            <li key={module.title}>
-              <span className="solution-step-number">0{index + 1}</span>
-              <div>
-                <h3>{module.title}</h3>
-                <p>{module.copy}</p>
+        <div className="lt-grid lt-grid-two">
+          <article className="lt-card lt-case">
+            <ol aria-label="Property TDS workflow" className="lt-flow"><li>Extract</li><li>Check</li><li>Review</li></ol>
+            <h3>{property.title}</h3><p>{property.copy}</p>
+            <a className="lt-link" href={property.href}>{property.label} <Arrow /></a>
+          </article>
+          <article className="lt-card lt-case">
+            <img className="lt-case-image" src="linkedin-firmflow/02-firmflow-work-queue.png" alt="FirmFlow work queue" loading="lazy" />
+            <h3>{firmflow.title}</h3><p>{firmflow.copy}</p>
+            <a className="lt-link" href={firmflow.href}>{firmflow.label} <Arrow /></a>
+          </article>
+        </div>
+        <a className="lt-link lt-more" href="workflow-demos.html">Explore interactive workflow demos <Arrow /></a>
+      </div>
+      <div className="lt-shell lt-team" id="team">
+        <h2>Who you’ll work with</h2>
+        <div className="lt-grid lt-grid-two">
+          {team.map((person, index) => (
+            <article className="lt-person" key={person.name}>
+              <p className="lt-label">{person.role}</p>
+              <h3>{person.name}</h3>
+              <p>{person.copy}</p>
+              <p><strong>{priorWork[index].title}.</strong> {priorWork[index].copy}</p>
+              <div className="lt-actions">
+                <a className="lt-link" href={priorWork[index].href}>{index === 0 ? "Explore Jonathan’s projects" : priorWork[index].label} <Arrow /></a>
+                {index === 1 && <a className="lt-link" href={person.github} aria-label={person.name + " on GitHub"}>GitHub <Arrow /></a>}
               </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-function Sprints() {
-  return (
-    <section className="home-section sprint-section" id="sprints" aria-labelledby="sprints-title">
-      <div className="wrap">
-        <div className="home-section-heading">
-          <div>
-            <p className="eyebrow-label">From kickoff to launch</p>
-            <h2 id="sprints-title">How a 10-day build works.</h2>
-          </div>
-          <p className="section-aside">On day one we agree on what the tool needs to do. On day ten we get it running with your team.</p>
-        </div>
-        <div className="sprint-table-wrap">
-          <table className="sprint-table">
-            <caption className="visually-hidden">10-day build schedule</caption>
-            <thead>
-              <tr><th scope="col">When</th><th scope="col">What happens</th></tr>
-            </thead>
-            <tbody>
-              {sprint.map(([window, deliverable]) => (
-                <tr key={window}>
-                  <th scope="row">{window}</th>
-                  <td>{deliverable}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="engage-grid" id="engage">
-          {models.map((model) => (
-            <article className="engage-card" key={model.title}>
-              <p className="lane-kicker">{model.meta}</p>
-              <h3>{model.title}</h3>
-              <p>{model.copy}</p>
-              <a href={model.href} onClick={() => track(model.label)}>{model.label} <Icon name="arrow" size={15} /></a>
             </article>
           ))}
         </div>
@@ -309,107 +197,52 @@ function Sprints() {
   );
 }
 
-function Proof() {
+function Pilot() {
   return (
-    <section className="home-section proof-section" id="proof" aria-labelledby="proof-title">
-      <div className="wrap">
-        <div className="home-section-heading">
-          <div>
-            <p className="eyebrow-label">Past work</p>
-            <h2 id="proof-title">What we’ve worked on.</h2>
-          </div>
-        </div>
-        <div className="proof-grid">
-          {proof.map((item) => (
-            <article className="fear-card" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-            </article>
-          ))}
-        </div>
-        <a className="button workflow-demo-link" href="portfolio.html" onClick={() => track("Open portfolio")}>
-          Explore our portfolio <Icon name="arrow" />
-        </a>
+    <section className="lt-section lt-shell lt-pilot" id="sprints" aria-labelledby="sprints-title">
+      <div>
+        <p className="lt-label">The pilot</p>
+        <h2 id="sprints-title">One milestone. Two weeks.</h2>
+        <p className="lt-lead">We start with a free 15-minute scoping call, then quote a fixed fee for one agreed deliverable.</p>
+        <p id="engage">Have more to ship after the pilot? Keep the same team on a capped monthly retainer with a shared backlog, weekly prioritization and Friday demos.</p>
       </div>
+      <ol className="lt-timeline" id="pilot-schedule">
+        {sprint.map(([when, outcome]) => <li key={when}><h3>{when}</h3><p>{outcome}</p></li>)}
+      </ol>
     </section>
-  );
-}
-
-function Audit() {
-  return (
-    <section className="home-section contact-section" id="audit" aria-labelledby="audit-title">
-      <div className="wrap contact-layout">
-        <div className="contact-intro">
-          <p className="eyebrow-label">Free 15-minute call</p>
-          <h2 id="audit-title">What’s taking up too much time?</h2>
-          <p>Bring one task your team does by hand. We’ll talk through whether an existing tool or a custom build would help.</p>
-        </div>
-        <div className="contact-mail-card">
-          <h3>Tell us about the task.</h3>
-          <p>Email us a short description of the task and the tools you use today.</p>
-          <a className="button button-primary contact-mail-button" href={AUDIT_MAILTO} onClick={() => track("Audit email contact")}>
-            Write to LambTech <Icon name="arrow" />
-          </a>
-          <a className="contact-mail-address" href="mailto:ceo@lambtech.in">ceo@lambtech.in</a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="home-footer">
-      <div className="wrap home-footer-inner">
-        <span className="footer-wordmark">Lamb<span className="brand-name-tech">Tech</span></span>
-        <nav aria-label="Footer">
-          <a href="#systems">What we build</a>
-          <a href="#sprints">10-day build</a>
-          <a href="#proof">Our experience</a>
-          <a href="#audit">Contact</a>
-          <a href="portfolio.html">Portfolio</a>
-          <a href="workflow-demos.html">Demos</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="mailto:ceo@lambtech.in">ceo@lambtech.in</a>
-        </nav>
-        <small>© 2026 LambTech</small>
-      </div>
-    </footer>
   );
 }
 
 function App() {
   useEffect(() => {
-    const updateProgress = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
-      document.documentElement.style.setProperty("--scroll-progress", String(progress));
-    };
-    const section = document.getElementById(window.location.hash.slice(1));
-    section?.scrollIntoView({ behavior: "instant" });
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
-    return () => {
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
-    };
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
   }, []);
 
   return (
     <>
-      <div className="scroll-progress" aria-hidden="true" />
-      <a className="skip-link" href="#main">Skip to content</a>
-      <SiteHeader />
-      <main id="main">
+      <a className="lt-skip" href="#main">Skip to content</a>
+      <Header />
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <Systems />
-        <Architecture />
-        <Sprints />
-        <Proof />
-        <Audit />
+        <Services />
+        <Work />
+        <Pilot />
+        <section className="lt-contact" id="audit" aria-labelledby="audit-title">
+          <div className="lt-shell lt-contact-inner">
+            <div>
+              <p className="lt-label">Free 15-minute call</p>
+              <h2 id="audit-title">What would you like to ship?</h2>
+              <p>Tell us what needs to work better, which tools you use, and what a good result looks like.</p>
+            </div>
+            <div className="lt-contact-action"><PilotLink /><a href="mailto:ceo@lambtech.in">ceo@lambtech.in</a></div>
+          </div>
+        </section>
       </main>
-      <Footer />
+      <footer className="lt-shell lt-footer">
+        <a className="lt-brand" href="/">LambTech</a>
+        <nav aria-label="Footer"><a href="portfolio.html">Portfolio</a><a href="workflow-demos.html">Demos</a><a href="privacy.html">Privacy</a></nav>
+        <small>© 2026 LambTech</small>
+      </footer>
     </>
   );
 }
