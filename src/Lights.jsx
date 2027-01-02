@@ -81,8 +81,8 @@ function rays(canvas) {
         const dy = -y * spread * h * .91;
         const focus = (depth + 1) * .5;
         const pulse = Math.max(0, 1 - Math.abs(wave - spread) * 5);
-        const hue = Math.round(238 - y * 31 + 7 * depth);
-        ctx.strokeStyle = ctx.fillStyle = `hsl(${hue} 95% ${Math.round(51 + y * 12)}%)`;
+        const hue = Math.round(214 - y * 43 + 6 * depth);
+        ctx.strokeStyle = ctx.fillStyle = `hsl(${hue} 95% ${Math.round(41 + y * 3)}%)`;
         ctx.globalAlpha = .09 + .52 * focus;
         ctx.lineWidth = scale * (.56 + focus * .7);
         ctx.beginPath();
