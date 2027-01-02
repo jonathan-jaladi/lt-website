@@ -1,0 +1,20 @@
+.lt-ribbon { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.lt-ribbon canvas { display: block; width: 100%; height: 100%; }
+.lt-ribbon:not(.is-live)::before {
+  content: "";
+  position: absolute;
+  inset: 0 -12%;
+  animation: drift 7s ease-in-out infinite alternate paused;
+  background:
+    radial-gradient(ellipse 32% 22% at 8% 35%, #ffbe4e, transparent 70%),
+    radial-gradient(ellipse 25% 26% at 20% 54%, #ff806d, transparent 75%),
+    radial-gradient(ellipse 31% 22% at 36% 72%, #ff74b1, transparent 76%),
+    radial-gradient(ellipse 31% 22% at 60% 74%, #be76fc, transparent 80%),
+    radial-gradient(ellipse 22% 30% at 80% 53%, #8175ff, transparent 80%),
+    radial-gradient(ellipse 22% 27% at 92% 30%, #4fcdff, transparent 80%);
+}
+.lt-ribbon[data-playing="true"]::before { animation-play-state: running; }
+@keyframes drift {
+  0% { transform: translate(-3%, -3%) skewY(-4deg); }
+  100% { transform: translate(4%, 4%) skewY(5deg); }
+}

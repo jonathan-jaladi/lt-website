@@ -1,17 +1,21 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { MotionButton, Ribbon, Signal, useMotion } from "./Lights";
 
 const storeTasks = [
   {
     title: "AI & workflow automation",
+    icon: <path d="M4 5h5v5H4zM15 14h5v5h-5zM9 7.5h6a3 3 0 0 1 3 3V12M15 16.5H9a3 3 0 0 1-3-3V12" />,
     copy: "Extract data from documents, reconcile records and route exceptions for human review.",
   },
   {
     title: "Internal tools & integrations",
+    icon: <path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-14-4 18" />,
     copy: "Connect APIs and databases, build dashboards or ship a scoped feature in your existing product.",
   },
   {
     title: "Sales operations systems",
+    icon: <path d="M4 20V10m7 10V7m7 13V4" />,
     copy: "Connect lead intake, qualification, CRM updates and follow-up so your team can see where deals stall.",
   },
 ];
@@ -65,8 +69,8 @@ const team = [
 const AUDIT_MAILTO = "mailto:ceo@lambtech.in?subject=LambTech%20pilot%20scoping&body=Workflow%20or%20backlog%20item%3A%0A%0ATools%20in%20use%3A%0A%0ASuccess%20criteria%3A%0A";
 
 
-function Arrow() {
-  return <span aria-hidden="true">→</span>;
+function Arrow({ down = false }) {
+  return <svg className={down ? "lt-arrow down" : "lt-arrow"} aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10h14m-6-6 6 6-6 6" /></svg>;
 }
 
 function PilotLink({ label = "Discuss a pilot" }) {
@@ -102,22 +106,25 @@ function Header() {
   );
 }
 
-function Hero() {
+function Hero({ playing, toggle }) {
   return (
     <section className="lt-hero" aria-labelledby="hero-title">
-      <div className="lt-shell lt-hero-grid">
-        <div>
+      <div className="lt-intro">
+        <div className="lt-shell">
           <p className="lt-label">Managed AI &amp; automation for startups</p>
-          <h1 id="hero-title">Ship your first automation <em>in two weeks.</em></h1>
+          <h1 id="hero-title"><span>Ship your first</span> automation <em>in two weeks.</em></h1>
           <p className="lt-lead">Bring us one workflow or product bottleneck. Our product and engineering team will scope, build and test a solution with you in a paid pilot.</p>
           <div className="lt-actions">
             <PilotLink />
-            <a className="lt-link" href="#proof">See selected work <span aria-hidden="true">↓</span></a>
+            <a className="lt-link" href="#proof">See selected work <Arrow down /></a>
           </div>
         </div>
+        <MotionButton playing={playing} toggle={toggle} />
+      </div>
+      <div className="lt-shell lt-showcase">
         <a className="lt-preview" href="demo.html">
-          <img src="linkedin-firmflow/01-firmflow-dashboard.png" alt="" fetchPriority="high" />
-          <span className="lt-preview-caption"><span><strong>FirmFlow</strong><small>Interactive compliance workspace</small></span><Arrow /></span>
+          <img src="linkedin-firmflow/01-firmflow-dashboard.png" width="1440" height="1080" alt="" fetchPriority="high" />
+          <span className="lt-preview-caption"><span><strong>FirmFlow</strong><small>Interactive compliance workspace</small></span><span>Try the demo <Arrow /></span></span>
         </a>
       </div>
       <dl className="lt-shell lt-facts">
@@ -130,14 +137,24 @@ function Hero() {
   );
 }
 
-function Services() {
+function Services({ playing, toggle }) {
   return (
     <section className="lt-section lt-shell" id="systems" aria-labelledby="systems-title">
-      <p className="lt-label">Services</p>
-      <h2 id="systems-title">What we build</h2>
-      <p className="lt-lead">For founder-led teams with a workflow stuck in spreadsheets or a product milestone to ship while hiring.</p>
-      <div className="lt-service-list">
-        {storeTasks.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.copy}</p></article>)}
+      <div className="lt-services">
+        <div>
+          <p className="lt-label">Services</p>
+          <h2 id="systems-title">What we build</h2>
+          <p className="lt-lead">For founder-led teams with a workflow stuck in spreadsheets or a product milestone to ship while hiring.</p>
+          <div className="lt-service-list">
+            {storeTasks.map((item) => (
+              <article key={item.title}>
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{item.icon}</svg>
+                <div><h3>{item.title}</h3><p>{item.copy}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
+        <Signal playing={playing} toggle={toggle} />
       </div>
       <div className="lt-details" id="architecture">
         <details id="lanes">
@@ -214,6 +231,8 @@ function Pilot() {
 }
 
 function App() {
+  const [playing, setPlaying] = useMotion();
+  const toggle = () => setPlaying(value => !value);
   useEffect(() => {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
   }, []);
@@ -221,10 +240,11 @@ function App() {
   return (
     <>
       <a className="lt-skip" href="#main">Skip to content</a>
+      <Ribbon playing={playing} />
       <Header />
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <Services />
+        <Hero playing={playing} toggle={toggle} />
+        <Services playing={playing} toggle={toggle} />
         <Work />
         <Pilot />
         <section className="lt-contact" id="audit" aria-labelledby="audit-title">

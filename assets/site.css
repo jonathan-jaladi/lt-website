@@ -105,8 +105,13 @@ html:has(.floating-demo) { scroll-padding-bottom: calc(5.5rem + env(safe-area-in
 .hero { padding-block: clamp(3.5rem, 6.5vw, 6rem) clamp(3.25rem, 6vw, 5.25rem); }
 .ribbon { position: fixed; z-index: -1; inset: 0; pointer-events: none; }
 .ribbon canvas { width: 100%; height: 100%; display: block; }
-/* Fallback before/without WebGL: a soft static ribbon. */
+/* Keep the band visible even if WebGL is unavailable or the context is lost. */
 .ribbon:not(.is-live) { background: radial-gradient(40% 30% at 38% 62%, #ff7a5988, transparent 70%), radial-gradient(40% 32% at 52% 48%, #ec489988, transparent 70%), radial-gradient(40% 30% at 66% 36%, #6366f188, transparent 70%); filter: blur(10px); }
+.ribbon:not(.is-live)[data-playing="true"] { animation: ribbon-drift 8s ease-in-out infinite alternate; }
+@keyframes ribbon-drift {
+  from { transform: translate(-5%, -6%) rotate(-8deg); }
+  to { transform: translate(5%, 6%) rotate(8deg); }
+}
 .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
 .hero h1 { font-size: clamp(2.8rem, 4.4vw, 4.1rem); line-height: 1.04; }
 .hero h1 em { display: block; font-style: normal; background: linear-gradient(90deg, var(--accent) 0%, #9333ea 55%, #db2777 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -396,7 +401,11 @@ a.product-shot:hover > span { text-decoration: underline; }
 .closing .button { justify-self: end; }
 .policy h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: .75rem; }
 .policy p + h2 { margin-top: 2.5rem; }
-.policy .reading { background: #fff; border: 1px solid var(--line); border-radius: 1.5rem; padding: clamp(1.5rem, 4vw, 3rem); box-shadow: var(--shadow-sm); }
+.policy .reading { background: #ffffffdb; border: 1px solid var(--line); border-radius: 1.5rem; padding: clamp(1.5rem, 4vw, 3rem); box-shadow: var(--shadow-sm); }
+@media (max-width: 600px) {
+  /* The sticky header already contains this action. Avoid covering the closing link. */
+  body:has(.policy) .floating-demo { display: none; }
+}
 
 .demo-page { min-height: 100vh; }
 .demo-bar {
@@ -618,7 +627,7 @@ a.product-shot:hover > span { text-decoration: underline; }
   border: 1px solid #dce4ee;
   border-radius: 1.15rem;
   box-shadow: 0 1px 3px #0f172a25;
-  background: #fff;
+  background: #ffffffdb;
 }
 .demo-chat-sidebar { overflow: auto; border-right: 1px solid var(--chat-line); background: #f7f8fa; }
 .demo-chat-heading { min-height: 5rem; padding: .95rem var(--chat-padding); border-bottom: 1px solid var(--chat-line); }
@@ -1340,7 +1349,7 @@ body:not(.home-page) { background: var(--paper); }
 .site-header:not(.home-header):not(.demo-bar) { background: #fcfbf8ed; border-color: var(--line); backdrop-filter: blur(18px); }
 .site-header:not(.home-header):not(.demo-bar) .nav > .button { background: var(--accent); border-color: var(--accent); }
 .site-header:not(.home-header):not(.demo-bar) .nav > .button:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
-.subpage-hero { overflow: hidden; background: radial-gradient(ellipse at 92% 10%, #7664f213, transparent 30%), linear-gradient(180deg, #f7f5fb, #fcfbf8); }
+.subpage-hero { overflow: hidden; background: radial-gradient(ellipse at 92% 10%, #7664f213, transparent 30%), linear-gradient(180deg, #f7f5fbac, #fcfbf88c); }
 .subpage-hero h1 { letter-spacing: -.055em; }
 .subpage-hero .lead { color: #535a73; }
 .product-shot { border-color: #e2e1ef; border-radius: 1.1rem; box-shadow: 0 24px 60px -40px #17153670; }
@@ -1350,8 +1359,8 @@ body:not(.home-page) { background: var(--paper); }
 .dashboard { border-color: #e3e2ef; border-radius: 1rem; box-shadow: 0 16px 42px -30px #11132952; }
 .dashboard-top { background: #191833; }
 .section-band-tinted { background: linear-gradient(180deg, #f4f2fa, #fcfbf8); }
-.closing { background: radial-gradient(ellipse at 98% 0, #7565ef13, transparent 34%), #fcfbf8; }
-.site-footer { background: #20263c; }
+.closing { background: radial-gradient(ellipse at 98% 0, #7565ef13, transparent 34%), #fcfbf8b0; }
+.site-footer { background: #20263ce8; }
 
 .home-page .nav-actions { display: flex; align-items: center; justify-content: flex-end; gap: .55rem; }
 .home-page .button-ghost { border-color: #d9d6ea; background: #fff; color: var(--home-ink); box-shadow: none; }

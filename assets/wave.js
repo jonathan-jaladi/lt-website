@@ -7,7 +7,7 @@
  */
 (() => {
   const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
-  const FRAG = `
+  const COMMON = `
 precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
@@ -36,7 +36,9 @@ vec3 palette(float s){
   if (s < 3.0) return mix(c2, c3, s - 2.0);
   if (s < 4.0) return mix(c3, c4, s - 3.0);
   return mix(c4, c5, s - 4.0);
-}
+}`;
+
+  const FRAG = `
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
   float aspect = uRes.x / uRes.y;
@@ -67,11 +69,7 @@ void main(){
   gl_FragColor = vec4(c * alpha, alpha);
 }`;
 
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function start(host) {
-    const canvas = document.createElement("canvas");
-    canvas.setAttribute("aria-hidden", "true");
+  function createRenderer(canvas, fragment) {
     const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false, alpha: true });
     if (!gl) return;
 
@@ -82,7 +80,7 @@ void main(){
       return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
     };
     const vs = compile(gl.VERTEX_SHADER, VERT);
-    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+    const fs = compile(gl.FRAGMENT_SHADER, COMMON + fragment);
     if (!vs || !fs) return;
     const prog = gl.createProgram();
     gl.attachShader(prog, vs);
@@ -100,52 +98,144 @@ void main(){
     const uRes = gl.getUniformLocation(prog, "uRes");
     const uTime = gl.getUniformLocation(prog, "uTime");
 
-    host.appendChild(canvas);
-    host.classList.add("is-live");
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1);
-      const w = Math.max(1, Math.round(host.clientWidth * dpr));
-      const h = Math.max(1, Math.round(host.clientHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        gl.viewport(0, 0, w, h);
-      }
+    return {
+      draw(t) {
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, t);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      },
+      dispose() {
+        gl.deleteBuffer(buf);
+        gl.deleteProgram(prog);
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+      },
     };
-    const draw = (t) => {
-      resize();
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, t);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-
-    if (reduce) {
-      draw(8);
-      new ResizeObserver(() => draw(8)).observe(host);
-      return;
-    }
-
-    let visible = true;
-    let raf = 0;
-    const t0 = performance.now() - 8000;
-    const loop = (now) => {
-      draw((now - t0) / 1000);
-      raf = requestAnimationFrame(loop);
-    };
-    const sync = () => {
-      cancelAnimationFrame(raf);
-      if (visible && !document.hidden) raf = requestAnimationFrame(loop);
-    };
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      sync();
-    }).observe(host);
-    document.addEventListener("visibilitychange", sync);
-    sync();
   }
 
-  document.querySelectorAll(".ribbon").forEach(start);
+  // A curved band for the marketing pages, with a quieter centre behind the text.
+  const SITE = `
+void main() {
+  vec2 uv = gl_FragCoord.xy / uRes;
+  float x = uv.x;
+  float t = uTime;
+  float narrow = 1.0 - smoothstep(0.55, 1.35, uRes.x / uRes.y);
+  float n = fbm(vec2(x * 2.8 - t * .12, t * .065)) - .45;
+  float a = x * 5.6 - 1.1;
+  float centre = .50 + .225 * sin(a + .28 * sin(t * .29)) - .075 * x;
+  centre += .055 * sin(9. * x + t * .34) + .09 * n;
+  centre = mix(centre, .38 + .42 * sin(x * 3.14159) + .04 * sin(6. * x + .6 * t), narrow);
+  centre += .055;
+  float width = .18 + .042 * cos(a * 2. + t * .52) + .025 * sin(a - t * .34);
+  float d = (1. - uv.y - centre) / width;
+  float fold = d + .29 * sin(x * 10. - .67 * t + 1.7 * d + n);
+  float glow = exp(-.82 * d * d);
+  float core = exp(-2.1 * fold * fold);
+  float s = .025 + .98 * x + .14 * d + .075 * sin(8. * x - .53 * t + d) + .09 * n;
+  vec3 c = palette(s);
+  float silk = .5 + .5 * sin(fold * 17. + 3. * n - t);
+  float light = .18 * silk + .42 * exp(-14. * pow(abs(fold + .22), 2.));
+  c = mix(c, vec3(1.), light);
+  float alpha = .52 * glow + .48 * core;
+  float edges = smoothstep(.10, .47, abs(x - .5));
+  alpha *= mix(.22, 1., edges) + .4 * smoothstep(.52, .80, 1. - uv.y);
+  alpha *= smoothstep(0., .18, uv.y) * smoothstep(0., .14, 1. - uv.y);
+  alpha = min(.94, alpha);
+  gl_FragColor = vec4(c * alpha, alpha);
+}`;
+
+  // Keep the current frame while paused. Redraw it on tab return, including
+  // for reduced motion, since a browser may discard a hidden canvas.
+  function animate(canvas, scene, maxScale = 1, elapsed = 0) {
+    let visible = false;
+    let active = false;
+    let frame, last;
+    function tick(now) {
+      frame = requestAnimationFrame(tick);
+      const dt = last == null ? 0 : now - last;
+      if (last != null && dt < 1000 / 30 - 1) return;
+      last = now;
+      elapsed += Math.min(dt, 80) / 1000;
+      scene.draw(elapsed);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      last = null;
+      if (visible && active && !document.hidden) frame = requestAnimationFrame(tick);
+    }
+    function resume() {
+      if (!document.hidden) scene.draw(elapsed);
+      sync();
+    }
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    const size = new ResizeObserver(() => {
+      const scale = Math.min(window.devicePixelRatio || 1, maxScale, 1800 / canvas.clientWidth);
+      canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale));
+      canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
+      scene.draw(elapsed);
+    });
+    size.observe(canvas);
+    intersection.observe(canvas);
+    document.addEventListener("visibilitychange", resume);
+    const controller = {
+      play(value) {
+        active = value;
+        sync();
+      },
+      pulse() { scene.pulse?.(elapsed); },
+      dispose: stop,
+    };
+    function stop() {
+      cancelAnimationFrame(frame);
+      active = false;
+      size.disconnect();
+      intersection.disconnect();
+      document.removeEventListener("visibilitychange", resume);
+      canvas.removeEventListener("webglcontextlost", stop);
+      scene.dispose();
+    }
+    canvas.addEventListener("webglcontextlost", stop);
+    return controller;
+  }
+
+  function createRibbon(canvas) {
+    const host = canvas.parentElement;
+    const diagonal = host.classList.contains("ribbon");
+    const renderer = createRenderer(canvas, diagonal ? FRAG : SITE);
+    if (!renderer) return;
+    host.classList.add("is-live");
+    return animate(canvas, {
+      draw: renderer.draw,
+      dispose() {
+        host.classList.remove("is-live");
+        renderer.dispose();
+      },
+    }, 1, diagonal ? 8 : 0);
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { animate, createRibbon };
+    return;
+  }
+
+  // The static pages use the same animation as the React homepage.
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll(".ribbon, .lt-ribbon").forEach(host => {
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    host.appendChild(canvas);
+    const player = createRibbon(canvas);
+    const update = () => {
+      host.dataset.playing = String(!motion.matches);
+      player?.play(!motion.matches);
+    };
+    motion.addEventListener("change", update);
+    update();
+  });
 })();
