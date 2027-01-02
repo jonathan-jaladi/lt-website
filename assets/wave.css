@@ -6,12 +6,12 @@
   inset: 0 -12%;
   animation: drift 7s ease-in-out infinite alternate paused;
   background:
-    radial-gradient(ellipse 32% 22% at 8% 35%, #ffbe4e, transparent 70%),
-    radial-gradient(ellipse 25% 26% at 20% 54%, #ff806d, transparent 75%),
-    radial-gradient(ellipse 31% 22% at 36% 72%, #ff74b1, transparent 76%),
-    radial-gradient(ellipse 31% 22% at 60% 74%, #be76fc, transparent 80%),
-    radial-gradient(ellipse 22% 30% at 80% 53%, #8175ff, transparent 80%),
-    radial-gradient(ellipse 22% 27% at 92% 30%, #4fcdff, transparent 80%);
+    radial-gradient(ellipse 32% 22% at 8% 35%, #ffb529, transparent 70%),
+    radial-gradient(ellipse 25% 26% at 20% 54%, #ff8548, transparent 75%),
+    radial-gradient(ellipse 31% 22% at 36% 72%, #ffca42, transparent 76%),
+    radial-gradient(ellipse 31% 22% at 60% 74%, #b5e573, transparent 80%),
+    radial-gradient(ellipse 22% 30% at 80% 53%, #22cda0, transparent 80%),
+    radial-gradient(ellipse 22% 27% at 92% 30%, #15bacc, transparent 80%);
 }
 .lt-ribbon[data-playing="true"]::before { animation-play-state: running; }
 @keyframes drift {

@@ -106,6 +106,13 @@ function Header() {
   );
 }
 
+const pilotFacts = [
+  ["Scope", "One deliverable", <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" fill="currentColor" /></>],
+  ["Timeline", "Two weeks", <><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2" /></>],
+  ["Review", "Friday demos", <><rect x="2" y="4" width="20" height="15" rx="3" /><path d="m10 8 5 3.5-5 3.5z" /></>],
+  ["Handoff", "Code, tests and setup notes", <path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5" />],
+];
+
 function Hero({ playing, toggle }) {
   return (
     <section className="lt-hero" aria-labelledby="hero-title">
@@ -121,18 +128,23 @@ function Hero({ playing, toggle }) {
         </div>
         <MotionButton playing={playing} toggle={toggle} />
       </div>
+      <dl className="lt-shell lt-facts">
+        {pilotFacts.map(([name, value, icon]) => (
+          <div key={name}>
+            <dt>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon}</svg>
+              {name}
+            </dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
       <div className="lt-shell lt-showcase">
         <a className="lt-preview" href="demo.html">
-          <img src="linkedin-firmflow/01-firmflow-dashboard.png" width="1440" height="1080" alt="" fetchPriority="high" />
           <span className="lt-preview-caption"><span><strong>FirmFlow</strong><small>Interactive compliance workspace</small></span><span>Try the demo <Arrow /></span></span>
+          <img src="linkedin-firmflow/01-firmflow-dashboard.png" width="1440" height="1080" alt="" fetchPriority="high" />
         </a>
       </div>
-      <dl className="lt-shell lt-facts">
-        <div><dt>Scope</dt><dd>One deliverable</dd></div>
-        <div><dt>Timeline</dt><dd>Two weeks</dd></div>
-        <div><dt>Review</dt><dd>Friday demos</dd></div>
-        <div><dt>Handoff</dt><dd>Code, tests and setup notes</dd></div>
-      </dl>
     </section>
   );
 }

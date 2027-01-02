@@ -22,7 +22,10 @@ float fbm(vec2 p){
   float v = 0.0, a = 0.5;
   for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; }
   return v;
-}
+}`;
+
+  // FirmFlow keeps its original amber, pink and violet spectrum.
+  const FRAG = `
 vec3 palette(float s){
   vec3 c0 = vec3(1.00, 0.72, 0.18);  // amber
   vec3 c1 = vec3(1.00, 0.42, 0.24);  // orange
@@ -36,9 +39,8 @@ vec3 palette(float s){
   if (s < 3.0) return mix(c2, c3, s - 2.0);
   if (s < 4.0) return mix(c3, c4, s - 3.0);
   return mix(c4, c5, s - 4.0);
-}`;
+}
 
-  const FRAG = `
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
   float aspect = uRes.x / uRes.y;
@@ -118,6 +120,15 @@ void main(){
 
   // A curved band for the marketing pages, with a quieter centre behind the text.
   const SITE = `
+vec3 palette(float s) {
+  vec3 c = mix(vec3(1., .71, .16), vec3(1., .47, .21), smoothstep(.00, .18, s));
+  c = mix(c, vec3(1., .80, .24), smoothstep(.18, .39, s));
+  c = mix(c, vec3(.69, .87, .40), smoothstep(.38, .55, s));
+  c = mix(c, vec3(.10, .79, .58), smoothstep(.54, .71, s));
+  c = mix(c, vec3(.02, .69, .75), smoothstep(.71, .87, s));
+  return mix(c, vec3(.20, .84, .68), smoothstep(.87, 1.05, s));
+}
+
 void main() {
   vec2 uv = gl_FragCoord.xy / uRes;
   float x = uv.x;
@@ -137,7 +148,8 @@ void main() {
   float s = .025 + .98 * x + .14 * d + .075 * sin(8. * x - .53 * t + d) + .09 * n;
   vec3 c = palette(s);
   float silk = .5 + .5 * sin(fold * 17. + 3. * n - t);
-  float light = .18 * silk + .42 * exp(-14. * pow(abs(fold + .22), 2.));
+  float light = .14 * silk + .44 * exp(-14. * pow(abs(fold + .22), 2.));
+  light += .30 * exp(-70. * abs(fold - .38));
   c = mix(c, vec3(1.), light);
   float alpha = .52 * glow + .48 * core;
   float edges = smoothstep(.10, .47, abs(x - .5));
