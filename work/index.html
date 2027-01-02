@@ -24,6 +24,7 @@
     <a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a>
     <nav class="nav" aria-label="Main navigation"><a href="/what-we-build">Capabilities</a>
 <a href="/#approach">Approach</a>
+<a href="/pricing">Pricing</a>
 <a href="/about">About</a>
 <a href="/contact">Contact</a></nav>
   </div></header>
@@ -32,25 +33,38 @@
     <section class="wrap section first-section" aria-label="Public engineering projects"><div class="work-spread">
     <article class="featured-project"><p class="eyebrow">AI &amp; agent tooling</p>
   <h3><a href="/work/agent-foundry">Agent Foundry</a></h3>
-  <p>A runtime for validating proposed tool calls before an agent can execute them.</p><p class="project-credit">Public project by Jonathan Jaladi</p><ol class="architecture-flow" aria-label="Agent Foundry architecture"><li>Request</li><li>Planner</li><li>Schema and policy</li><li>Tool execution</li><li>Event trail</li></ol>
+  <p class="project-credit">Public project by Jonathan Jaladi</p>
+  <dl class="case-card-lines"><div><dt>Problem</dt><dd>An agent may propose a tool call the application cannot safely execute, so the runtime needs to make its decision visible.</dd></div>
+  <div><dt>What we shipped</dt><dd>A local agent runtime that checks tool calls against schema and allowlist rules before execution.</dd></div>
+  <div><dt>Status</dt><dd><span class="pill">Prototype</span></dd></div></dl><ol class="architecture-flow" aria-label="Agent Foundry architecture"><li>Request</li><li>Planner</li><li>Schema and policy</li><li>Tool execution</li><li>Event trail</li></ol>
       <a href="/work/agent-foundry">Read the walkthrough <span aria-hidden="true">&nearr;</span></a>
     </article>
     <div class="supporting-projects"><article><p class="eyebrow">Computer vision &amp; edge</p>
   <h3><a href="/work/edge-vision-relay">Edge Vision Relay</a></h3>
-  <p>An asynchronous relay for moving vision observations off constrained devices.</p><p class="project-credit">Public project by Jonathan Jaladi</p></article><article><p class="eyebrow">Software &amp; product engineering</p>
+  <p class="project-credit">Public project by Jonathan Jaladi</p>
+  <dl class="case-card-lines"><div><dt>Problem</dt><dd>An unreliable uplink can create a backlog while an edge device continues producing observations.</dd></div>
+  <div><dt>What we shipped</dt><dd>An event relay with a bounded queue and an explicit drop policy so operators can review overload behavior.</dd></div>
+  <div><dt>Status</dt><dd><span class="pill">Prototype</span></dd></div></dl></article><article><p class="eyebrow">Software &amp; product engineering</p>
   <h3><a href="/work/client-desk">Client Desk</a></h3>
-  <p>A product interface for orders, inventory, fulfillment and customer records.</p><p class="project-credit">Public project by Barnak Roy Nandy</p></article><article><p class="eyebrow">Data &amp; infrastructure</p>
+  <p class="project-credit">Public project by Barnak Roy Nandy</p>
+  <dl class="case-card-lines"><div><dt>Problem</dt><dd>Orders, returns and stock need to stay consistent as the same records move between sales and fulfillment.</dd></div>
+  <div><dt>What we shipped</dt><dd>A public order and inventory application with a decision queue for operators and a sample-data mode.</dd></div>
+  <div><dt>Status</dt><dd><span class="pill">Prototype</span></dd></div></dl></article><article><p class="eyebrow">Data &amp; infrastructure</p>
   <h3><a href="/work/rust-latency-gateway">Rust Latency Gateway</a></h3>
-  <p>A Rust gateway scaffold with cache-first reads and request telemetry.</p><p class="project-credit">Public project by Jonathan Jaladi</p></article></div>
+  <p class="project-credit">Public project by Jonathan Jaladi</p>
+  <dl class="case-card-lines"><div><dt>Problem</dt><dd>An integration gateway needs predictable request behavior and a way to distinguish cache hits from upstream calls.</dd></div>
+  <div><dt>What we shipped</dt><dd>A Rust gateway scaffold with cache inspection and telemetry so developers can review what served a request.</dd></div>
+  <div><dt>Status</dt><dd><span class="pill">Prototype</span></dd></div></dl></article></div>
   </div></section>
   </main>
   <footer class="footer"><div class="wrap">
     <div class="footer-main"><div><a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a><a class="domain" href="https://www.lambtech.in">https://www.lambtech.in</a></div>
     <nav aria-label="Footer navigation"><a href="/what-we-build">Capabilities</a>
 <a href="/#approach">Approach</a>
+<a href="/pricing">Pricing</a>
 <a href="/about">About</a>
-<a href="/contact">Contact</a><a href="/how-it-works">How we work</a><a href="/#engagement">Engagement models</a></nav></div>
-    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
+<a href="/contact">Contact</a></nav></div>
+    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/how-it-works">How we work</a><a href="/#engagement">Engagement models</a><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
   </div></footer>
 </body>
 </html>

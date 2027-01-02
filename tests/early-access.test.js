@@ -143,6 +143,24 @@ test("optional fields the form may add later travel in meta", async () => {
   assert.equal(sent.p_meta.meeting_time, "Tue afternoon");
 });
 
+test("optional project type, budget and start date reach both destinations", async () => {
+  const { res, calls } = await run({
+    env: { ...DESK, ...RELAY },
+    answers: { desk: 204, relay: { ok: true } },
+    body: { ...FORM, projectType: "Dedicated team", projectBudget: "$10,000 - $25,000", expectedTimeframe: "Next quarter" },
+  });
+  assert.equal(res.statusCode, 200);
+  const desk = JSON.parse(calls.find(call => call.url.includes("supabase")).init.body);
+  assert.equal(desk.p_meta.project_type, "Dedicated team");
+  assert.equal(desk.p_meta.project_budget, "$10,000 - $25,000");
+  assert.equal(desk.p_meta.expected_timeframe, "Next quarter");
+  assert.equal(desk.p_message, FORM.challenge);
+  const envelope = JSON.parse(calls.find(call => call.url.includes("script.google.com")).init.body);
+  const relay = JSON.parse(envelope.payload);
+  assert.equal(relay.fields.challenge,
+    FORM.challenge + "\nProject type: Dedicated team\nProject budget: $10,000 - $25,000\nExpected start date: Next quarter");
+});
+
 test("with both configured, both are called", async () => {
   const { res, calls } = await run({ env: { ...DESK, ...RELAY }, answers: { desk: 204, relay: { ok: true } } });
   assert.equal(res.statusCode, 200);

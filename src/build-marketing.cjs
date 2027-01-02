@@ -7,7 +7,7 @@ const email = '<a href="mailto:ceo@lambtech.in">ceo@lambtech.in</a>';
 // Re-enable the homepage portfolio and its promotional links when the new work is ready.
 const showPortfolio = false;
 const nav = [
-  ['/what-we-build', 'Capabilities'], ['/work', 'Work'], [showPortfolio ? '/#map-heading' : '/#approach', 'Approach'], ['/about', 'About'], ['/contact', 'Contact'],
+  ['/what-we-build', 'Capabilities'], ['/work', 'Work'], [showPortfolio ? '/#map-heading' : '/#approach', 'Approach'], ['/pricing', 'Pricing'], ['/about', 'About'], ['/contact', 'Contact'],
 ];
 const capabilities = [
   ['ai', 'AI &amp; ML', 'AI &amp; Machine Learning', 'Custom models, LLM applications and agents, predictive systems, and evaluation against real use cases.'],
@@ -24,13 +24,22 @@ const offerings = [
   ['explore', 'Explore', 'Solve an advanced engineering problem', 'Test what is feasible when a project spans hardware, software, and unfamiliar constraints.', 'Embedded software, connected devices, Edge AI, hardware integration, and R&amp;D prototypes.'],
 ];
 const briefOptions = [
-  ['product', 'Build a new product', 'Web app, mobile app or SaaS'],
-  ['ai', 'Build something with AI', 'Models, agents, vision or voice'],
-  ['modernize', 'Improve existing software', 'Modernization, integrations or infrastructure'],
-  ['data', 'Solve a data problem', 'Pipelines, analytics or databases'],
-  ['hardware', 'Explore hardware or R&amp;D', 'IoT, embedded systems or Edge AI'],
-  ['guidance', 'Not sure yet', 'Technical guidance on a problem'],
+  ['product', 'Build a new product', 'Web app, mobile app or SaaS', 'Build'],
+  ['ai', 'Build something with AI', 'Models, agents, vision or voice', 'Apply AI'],
+  ['modernize', 'Improve existing software', 'Modernization, integrations or infrastructure', 'Modernize'],
+  ['data', 'Solve a data problem', 'Pipelines, analytics or databases', 'Modernize'],
+  ['hardware', 'Explore hardware or R&amp;D', 'IoT, embedded systems or Edge AI', 'Explore'],
+  ['guidance', 'Not sure yet', 'Technical guidance on a problem', 'Not sure yet'],
 ];
+const projectTypes = ['Build', 'Apply AI', 'Modernize', 'Explore', 'Dedicated team', 'Not sure yet'];
+const projectBudgets = ['Under $2,500', '$2,500 - $10,000', '$10,000 - $25,000', '$25,000+', 'Open to scoping'];
+const startDates = ['Immediate', 'Within 2-4 weeks', 'Next quarter', 'Flexible'];
+const optionalSelect = (label, field, options) => `<label>${label} <span class="optional">(optional)</span><select name="${field}">
+  <option value="">Select an option</option>${options.map(value => `<option>${value}</option>`).join('')}</select></label>`;
+const securityNote = 'We scope access to what the task requires, avoid retaining unnecessary customer data, and route external actions through human review where needed. Security controls like audit trails and encrypted backups are documented as either live for a given deployment or planned or in design. LambTech is not SOC 2 or ISO certified.';
+const trialTerms = 'Defined deliverables, clear acceptance criteria and handoff, with no open-ended hours.';
+const projectTerms = 'Milestone-based builds with written scope changes.';
+const ongoingTerms = 'Agreed sprint cadence, asynchronous updates via written notes and Loom, and scoped code and IP transfer upon payment as set out in the written agreement.';
 const delivery = [
   ['Discovery', 'Understand the problem', 'Define the outcome, the people using the system, the constraints, and what would count as success.'],
   ['Architecture', 'Decide what to build', 'Compare approaches, identify the skills and dependencies the project needs, and agree on scope and milestones.'],
@@ -39,16 +48,16 @@ const delivery = [
 ];
 const projects = [
   {
-    id: 'agent-foundry', headings: ['Before the tool runs', 'The planner proposes. The runtime checks.', 'What the tests exercise'], title: 'Agent Foundry', field: 'AI &amp; agent tooling', author: 'Jonathan Jaladi',
+    id: 'agent-foundry', shipped: 'A local agent runtime that checks tool calls against schema and allowlist rules before execution.', status: 'Prototype', headings: ['Before the tool runs', 'The planner proposes. The runtime checks.', 'What the tests exercise'], title: 'Agent Foundry', field: 'AI &amp; agent tooling', author: 'Jonathan Jaladi',
     repo: 'https://github.com/Jawknee-builds/agent-foundry',
     summary: 'A runtime for validating proposed tool calls before an agent can execute them.',
-    problem: 'An agent can propose a tool call the application cannot safely execute. The runtime needs to make the decision and its result visible.',
+    problem: 'An agent may propose a tool call the application cannot safely execute, so the runtime needs to make its decision visible.',
     approach: 'A deterministic planner produces typed calls. Pydantic validates arguments and a policy layer checks the tool allowlist before execution. The runtime records each state transition as a structured event.',
     evidence: 'The repository documents tests for unknown tools, malformed arguments, dry-run behavior and the event trail. The planner is deterministic and the example CRM action is simulated.',
     flow: ['Request', 'Planner', 'Schema and policy', 'Tool execution', 'Event trail'],
   },
   {
-    id: 'edge-vision-relay', headings: ['When the uplink falls behind', 'What happens when the queue fills', 'What the fixtures can show'], title: 'Edge Vision Relay', field: 'Computer vision &amp; edge', author: 'Jonathan Jaladi',
+    id: 'edge-vision-relay', shipped: 'An event relay with a bounded queue and an explicit drop policy so operators can review overload behavior.', status: 'Prototype', headings: ['When the uplink falls behind', 'What happens when the queue fills', 'What the fixtures can show'], title: 'Edge Vision Relay', field: 'Computer vision &amp; edge', author: 'Jonathan Jaladi',
     repo: 'https://github.com/Jawknee-builds/edge-vision-relay',
     summary: 'An asynchronous relay for moving vision observations off constrained devices.',
     problem: 'An unreliable uplink can create a backlog while an edge device continues producing observations.',
@@ -57,7 +66,7 @@ const projects = [
     flow: ['Capture adapter', 'Inference adapter', 'Bounded queue', 'Async relay', 'Event sink'],
   },
   {
-    id: 'client-desk', headings: ['One record across several screens', 'Where the stock check belongs', 'Run the sample workspace'], title: 'Client Desk', field: 'Software &amp; product engineering', author: 'Barnak Roy Nandy',
+    id: 'client-desk', shipped: 'A public order and inventory application with a decision queue for operators and a sample-data mode.', status: 'Prototype', headings: ['One record across several screens', 'Where the stock check belongs', 'Run the sample workspace'], title: 'Client Desk', field: 'Software &amp; product engineering', author: 'Barnak Roy Nandy',
     repo: 'https://github.com/Xenomorph27/Client-Relationship-Management-System',
     summary: 'A product interface for orders, inventory, fulfillment and customer records.',
     problem: 'Orders, returns and stock need to stay consistent as the same records move between sales and fulfillment.',
@@ -66,7 +75,7 @@ const projects = [
     flow: ['React interface', 'Data client', 'FastAPI', 'PostgreSQL'],
   },
   {
-    id: 'rust-latency-gateway', headings: ['An inspectable request path', 'What happens on a cache miss', 'Explore the scaffold'], title: 'Rust Latency Gateway', field: 'Data &amp; infrastructure', author: 'Jonathan Jaladi',
+    id: 'rust-latency-gateway', shipped: 'A Rust gateway scaffold with cache inspection and telemetry so developers can review what served a request.', status: 'Prototype', headings: ['An inspectable request path', 'What happens on a cache miss', 'Explore the scaffold'], title: 'Rust Latency Gateway', field: 'Data &amp; infrastructure', author: 'Jonathan Jaladi',
     repo: 'https://github.com/Jawknee-builds/rust-latency-gateway',
     summary: 'A Rust gateway scaffold with cache-first reads and request telemetry.',
     problem: 'An integration gateway needs predictable request behavior and a way to distinguish cache hits from upstream calls.',
@@ -76,9 +85,9 @@ const projects = [
   },
 ];
 const engagement = [
-  ['Project delivery', 'Scope a proof of concept, MVP, integration or end-to-end build with milestones and acceptance checks.'],
-  ['Dedicated engineering team', 'Assemble a focused team for a product or technical roadmap, with roles and delivery cadence agreed up front.'],
-  ['Technical consulting', 'Work through architecture decisions, feasibility questions, or a production issue and agree on the next steps.'],
+  ['Project delivery', 'Plan a prototype, product, or integration around milestones, acceptance checks, and written scope changes.'],
+  ['Dedicated engineering team', 'Agree on a lead engineer, specialist capacity, sprint cadence, and written or Loom updates. Code and IP transfer follow the agreement.'],
+  ['Technical consulting', 'Scope an architecture decision, feasibility question, or production issue. Agree on the outputs, update cadence, and ownership up front.'],
 ];
 const navLinks = (current = '') => nav.filter(([url]) => showPortfolio || url !== '/work').map(([url, label]) =>
   `<a href="${url}"${current === url ? ' aria-current="page"' : ''}>${label}</a>`).join('\n');
@@ -114,7 +123,10 @@ const clientDeskScreen = `<img src="/assets/client-desk-overview.png" width="144
 const flow = project => `<ol class="architecture-flow" aria-label="${project.title} architecture">${project.flow.map(stage => `<li>${stage}</li>`).join('')}</ol>`;
 const projectSummary = project => `<p class="eyebrow">${project.field}</p>
   <h3><a href="${projectPath(project)}">${project.title}</a></h3>
-  <p>${project.summary}</p><p class="project-credit">Public project by ${project.author}</p>`;
+  <p class="project-credit">Public project by ${project.author}</p>
+  <dl class="case-card-lines"><div><dt>Problem</dt><dd>${project.problem}</dd></div>
+  <div><dt>What we shipped</dt><dd>${project.shipped}</dd></div>
+  <div><dt>Status</dt><dd><span class="pill">${project.status}</span></dd></div></dl>`;
 const workCards = (selected = projects) => {
   const [featured, ...others] = selected;
   return `<div class="work-spread">
@@ -141,7 +153,7 @@ const casePage = project => [
   projectPath(project), project.title, project.summary, `
     <section class="wrap page-intro case-intro"><a href="/work">&larr; All work</a><p class="eyebrow">${project.field}</p>
     <h1>${project.title}</h1><p>${project.summary}</p>
-    <p class="project-credit">Public project by ${project.author}</p>
+    <p class="project-credit"><span class="pill">${project.status}</span> Public project by ${project.author}</p>
     <a href="${project.repo}">View source on GitHub <span aria-hidden="true">&nearr;</span></a></section>
     ${project === clientDesk ? `<figure class="wrap case-screen">${clientDeskScreen}<figcaption>Client Desk overview with sample records. <a href="/assets/client-desk-MIT.txt">Image license</a></figcaption></figure>` : ''}
     <section class="wrap section case-lead">
@@ -184,7 +196,7 @@ const pages = [
     </section>`}
     ${capabilityMap()}
     <section class="wrap section editorial-split"><div><h2>How we work</h2><p>We agree on what the system needs to do, share work as it takes shape, and stay involved through rollout.</p><p><a href="/how-it-works">See the delivery process <span aria-hidden="true">&nearr;</span></a></p></div>${process()}</section>
-    <section class="wrap section engagement" id="engagement"><div class="section-heading"><h2>Ways to work with us</h2></div>${engagementCards()}</section>
+    <section class="wrap section engagement" id="engagement"><div class="section-heading"><h2>Ways to work with us</h2><a href="/pricing">How pricing works <span aria-hidden="true">&nearr;</span></a></div>${engagementCards()}</section>
     <section class="wash"><div class="wrap section"><div class="section-heading"><h2>Who you&rsquo;ll work with</h2><a href="/about">About LambTech <span aria-hidden="true">&nearr;</span></a></div>${team}</div></section>
     <section class="contact-band"><div class="wrap"><h2>What are you building?</h2><p>Tell us where you&rsquo;re stuck or what you&rsquo;re trying to get off the ground. Email ${email} or send us a note.</p>${button()}</div></section>
   `],
@@ -196,7 +208,40 @@ const pages = [
   ['/how-it-works', 'How we work', 'Technical consulting, architecture, development and handoff for startups and growing businesses.', `
     ${intro('How we work', 'Bring us the outcome you need and the constraints you are working with. We will work with you to define a feasible project.')}
     <section class="wrap section first-section">${process()}${asyncNote}</section>
-    <section class="wash"><div class="wrap section prose"><h2>Start with a focused task</h2><p>For a well-defined internal tool or automation, we offer a fixed-scope paid trial over ten working days (two weeks). It includes agreed acceptance checks, human approval where the workflow needs it, and a documented handoff.</p><p><a href="/#engagement">Explore engagement models &nearr;</a></p></div></section>
+    <section class="wash" id="dedicated-team"><div class="wrap section editorial-split">
+      <div><h2>How a dedicated team works</h2><p>For an ongoing product or engineering roadmap, we agree on the roles, capacity, and decisions each team owns before work begins.</p></div>
+      <dl class="delivery-list">
+        <div><dt>Team composition</dt><dd>A lead engineer owns technical direction, code review, and handoff. We scope additional product, frontend, backend, data, or ML capacity around the work. Jonathan coordinates discovery and delivery.</dd></div>
+        <div><dt>Responsibilities</dt><dd>Your product lead sets priorities and approves tradeoffs. The engineering lead turns priorities into work, coordinates implementation and testing, and flags risks before they affect release.</dd></div>
+        <div><dt>Delivery cadence</dt><dd>We work from a shared backlog, split delivery into reviewable increments, and agree on a rhythm for written updates, demos, and release checks. We review capacity as the roadmap changes.</dd></div>
+      </dl>
+    </div></section>
+    <section class="wrap section prose">
+      <h2>Ways to start</h2><p><a href="/#engagement">Explore engagement models</a> or <a href="/pricing">see how we price the work</a>.</p>
+      <details class="optional-trial"><summary>Optional paid trial over ten working days (two weeks)</summary><p>Best for internal tools, workflow automations, connectors, or a focused slice of an existing product with clear acceptance criteria. Larger ML applications, hardware-linked systems, or multi-module enterprise rollouts start with a paid discovery and architecture phase before a build schedule is locked.</p><p>${trialTerms}</p></details>
+    </section>
+  `],
+  ['/pricing', 'Pricing', 'How LambTech scopes and prices project delivery, dedicated engineering teams, and technical consulting.', `
+    ${intro('Engineering pricing', 'What you pay depends on the scope, the engineering capacity you need, and the risks we need to resolve. We put the price and what it covers in writing before work starts.')}
+    <section class="wrap section first-section editorial-split" aria-labelledby="engagement-pricing">
+      <div><h2 id="engagement-pricing">Three ways to engage</h2><p>Choose the arrangement that fits how much you know about the work today.</p></div>
+      <dl class="delivery-list">
+        <div><dt>Project delivery</dt><dd>For a defined prototype, product, integration, or modernization project. The proposal prices the agreed deliverables and milestones, with acceptance criteria for each stage.</dd></div>
+        <div><dt>Dedicated engineering team</dt><dd>For an ongoing roadmap. Pricing follows the lead engineer and specialist capacity you reserve. The proposal covers allocation, responsibilities, billing cadence, and review checkpoints. <a href="/how-it-works#dedicated-team">See how the team works.</a></dd></div>
+        <div><dt>Technical consulting</dt><dd>For architecture choices, feasibility, or a production problem. We scope the assessment around the decisions you need to make and agree on the fee and expected outputs up front.</dd></div>
+      </dl>
+    </section>
+    <section class="wash"><div class="wrap section editorial-split" aria-labelledby="proposal-scope">
+      <div><h2 id="proposal-scope">What the proposal covers</h2></div>
+      <div><p>We start with the outcome you need, the systems you already have, and who will use or run the result. Those details shape the scope, timeline, dependencies, and handoff.</p>
+      <p>The proposal lists deliverables, acceptance criteria, billing milestones, and any separate hosting, model, or third-party costs. If the scope changes, we agree on the impact on price and timing before starting that work.</p>
+      <p>${button('Discuss your project')}</p></div>
+    </div></section>
+    <section class="wrap section prose"><h2>Engagement terms</h2><dl class="delivery-list">
+      <div><dt>Fixed-scope task or optional trial</dt><dd>${trialTerms}</dd></div>
+      <div><dt>Project delivery</dt><dd>${projectTerms}</dd></div>
+      <div><dt>Dedicated engineering or consulting</dt><dd>${ongoingTerms}</dd></div>
+    </dl><p>See <a href="/security">security</a> and <a href="/privacy.html">privacy</a> for how we handle access and customer data.</p></section>
   `],
   ['/work', 'Work', 'Explore public engineering projects from the people behind LambTech.', `
     ${intro('Engineering work', 'Public projects by the people behind LambTech, with source code, architecture, and the engineering decisions behind each build.')}
@@ -205,23 +250,40 @@ const pages = [
   ...projects.map(casePage),
   ['/about', 'About', 'Meet the technical team behind LambTech consulting and engineering.', `
     ${intro('About LambTech', 'LambTech is a technology consulting and engineering partner for startups and growing businesses. We help teams work through technical decisions and build the systems their work depends on.')}
-    <section class="wrap section first-section about-team"><h2>Who&rsquo;s behind it</h2>${team}
-      <div class="team-process"><h2>How we work together</h2><p>Jonathan leads problem definition and keeps the project tied to its intended outcome. Roy leads implementation, tests the system against agreed cases, and prepares it for handoff. Architecture, scope and deployment decisions are reviewed together.</p><a href="/how-it-works">See the delivery process &nearr;</a></div>
+    <section class="wrap section first-section about-team"><h2>Who&rsquo;s behind it</h2>
+      <div class="team-profiles about-profiles">
+        <article class="team-person">
+          <img src="/assets/jonathan-jaladi.png" alt="Jonathan Jaladi" width="800" height="800" loading="lazy">
+          <div><p class="eyebrow">Founder</p><h3>Jonathan Jaladi</h3>
+          <p>I bridge product, operations, and shipping so early-stage teams do not stall between an idea and production. I have spent the last couple of years working across ERP and API integrations, AI workflows, and US partnerships, and I run discovery, scoping, and client handoffs at LambTech.</p></div>
+        </article>
+        <article class="team-person">
+          <div><p class="eyebrow">Core tech lead</p><h3>Barnak Roy Nandy</h3>
+          <p>Roy leads architecture and engineering execution at LambTech, turning rough specs into dependable systems. He is strongest at owning end-to-end builds, stabilizing integrations, and keeping releases predictable once scope is locked.</p></div>
+        </article>
+      </div>
+      <div class="team-process"><h2>How we work together</h2><p>Jonathan starts with the problem, the people using the system, and the scope. Roy works through implementation risks, leads technical decisions and testing, and gets the system ready for handoff. They review tradeoffs together before changes to the scope or release plan.</p><a href="/how-it-works">See the delivery process &nearr;</a></div>
     </section>
   `],
   ['/security', 'Security', 'Current safeguards and planned security controls at LambTech.', `
-    ${intro('Security', 'Not SOC 2 or ISO certified.')}
-    <section class="wrap section first-section people"><article class="task"><h2>Built today</h2><ul><li>Access scoped to the agreed workflow.</li><li>Human approval before external writes.</li><li>Minimal data collection for the task.</li></ul></article><article class="task"><h2>In design / planned</h2><ul><li>Role-based audit logs.</li><li>Automated encrypted backups.</li><li>Retention controls.</li></ul></article></section>
+    ${intro('Security', securityNote)}
+    <section class="wrap section first-section people"><article class="task"><h2>Built today</h2><ul><li>Access scoped to what the task requires.</li><li>Human review for external actions where needed.</li><li>Collection and retention limited to what the task requires.</li></ul></article><article class="task"><h2>In design / planned</h2><ul><li>Role-based audit logs.</li><li>Automated encrypted backups.</li><li>Retention controls.</li></ul></article></section>
+    <section class="wrap section first-section prose"><p>We document which controls are live for your deployment. See our <a href="/privacy.html">privacy policy</a> and <a href="/pricing#proposal-scope">engagement notes</a>.</p></section>
   `],
   ['/contact', 'Contact', 'Discuss a technical challenge or engineering project with LambTech.', `
     <section class="wrap contact-page"><div><h1>What are you trying to build?</h1><p class="lead">Tell us what you are building or where you are stuck. We will set up a 15-minute introductory call to understand the problem and discuss the next step.</p><p>Prefer email? Write to ${email}.</p></div>
     <form action="/api/early-access" method="post" class="contact-form">
       <p class="brief-selection" id="brief-selection" hidden></p>
-      <template id="brief-options">${briefOptions.map(([value, label]) => `<span data-project="${value}">${label}</span>`).join('')}</template>
+      <template id="brief-options">${briefOptions.map(([value, label, , type]) => `<span data-project="${value}" data-project-type="${type}">${label}</span>`).join('')}</template>
       <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
       <label>Work email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
       <label>Company <span class="optional">(optional)</span><input name="firm" autocomplete="organization" maxlength="140"></label>
       <label>What would you like to build or solve?<textarea name="challenge" rows="5" maxlength="2000" required></textarea></label>
+      <div class="contact-optional">
+        ${optionalSelect('Project type', 'projectType', projectTypes)}
+        ${optionalSelect('Approximate budget', 'projectBudget', projectBudgets)}
+        ${optionalSelect('Expected start date', 'expectedTimeframe', startDates)}
+      </div>
       <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
       <label class="consent"><input name="consent" type="checkbox" value="yes" required> LambTech may contact me about this request.</label>
       <button class="button" type="submit">Send project inquiry</button>
@@ -235,8 +297,9 @@ const pages = [
   ['/privacy.html', 'Privacy policy', 'How LambTech handles project inquiries.', `
     ${intro('Privacy policy', 'This policy covers inquiries sent through https://www.lambtech.in.')}
     <section class="wrap section first-section prose">
-      <h2>What you share</h2><p>The contact form asks for your name, work email, project description and, optionally, your company. Please avoid sharing customer records or other sensitive information.</p>
+      <h2>What you share</h2><p>The contact form asks for your name, work email, project description and, optionally, your company, project type, approximate budget and expected start date. Please avoid sharing customer records or other sensitive information.</p>
       <h2>How we use it</h2><p>We use these details to reply to your inquiry and prepare for an introductory call. Vercel hosts the website. Depending on the configured delivery service, inquiries may be saved in Supabase or sent to Google Sheets and email. The intake uses a coded version of your IP address to limit abuse.</p>
+      <h2>Customer data and safeguards</h2><p>${securityNote}</p>
       <h2>Contact</h2><p>Email ${email} to ask about your information, request a correction or deletion, or withdraw consent to be contacted.</p>
     </section>
   `],
@@ -273,8 +336,8 @@ function render([route, title, description, content]) {
   <main id="main">${content}</main>
   <footer class="footer"><div class="wrap">
     <div class="footer-main"><div><a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a><a class="domain" href="${domain}">${domain}</a></div>
-    <nav aria-label="Footer navigation">${navLinks()}<a href="/how-it-works">How we work</a><a href="/#engagement">Engagement models</a></nav></div>
-    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
+    <nav aria-label="Footer navigation">${navLinks(route)}</nav></div>
+    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/how-it-works">How we work</a><a href="/#engagement">Engagement models</a><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
   </div></footer>
 </body>
 </html>

@@ -8,7 +8,7 @@ const { createHash, createHmac, randomUUID } = require("node:crypto");
 const DESK_TOPIC = "Early access";
 
 const teamSizes = new Set(["1", "2–5", "6–15", "16–50", "51+"]);
-const limits = { name: 100, firm: 140, role: 100, teamSize: 10, challenge: 2000, email: 254, phone: 40, meetingTime: 160 };
+const limits = { name: 100, firm: 140, role: 100, teamSize: 10, challenge: 2000, email: 254, phone: 40, meetingTime: 160, projectType: 40, projectBudget: 100, expectedTimeframe: 100 };
 const success = "Thanks for your inquiry. We’ll be in touch.";
 const unavailable = "We couldn’t send your request. Please try again or email ceo@lambtech.in.";
 
@@ -74,7 +74,15 @@ async function relayToGoogle(body, fields) {
 
   const requestId = typeof body.requestId === "string" && /^[0-9a-f-]{36}$/i.test(body.requestId)
     ? body.requestId : randomUUID();
-  const payload = JSON.stringify({ requestId, time: Date.now(), fields });
+  // The deployed relay already includes challenge in both the email and sheet row.
+  const { projectType, projectBudget, expectedTimeframe, ...relayFields } = fields;
+  relayFields.challenge = [
+    relayFields.challenge,
+    projectType && `Project type: ${projectType}`,
+    projectBudget && `Project budget: ${projectBudget}`,
+    expectedTimeframe && `Expected start date: ${expectedTimeframe}`,
+  ].filter(Boolean).join("\n");
+  const payload = JSON.stringify({ requestId, time: Date.now(), fields: relayFields });
   const signature = createHmac("sha256", secret).update(payload).digest("hex");
 
   try {
@@ -104,6 +112,9 @@ async function saveToDesk(req, fields) {
   meta.form = "early-access";
   if (fields.role) meta.role = fields.role;
   if (fields.meetingTime) meta.meeting_time = fields.meetingTime;
+  if (fields.projectType) meta.project_type = fields.projectType;
+  if (fields.projectBudget) meta.project_budget = fields.projectBudget;
+  if (fields.expectedTimeframe) meta.expected_timeframe = fields.expectedTimeframe;
   const ipHash = createHash("sha256").update(clientAddress(req) + secret).digest("hex");
 
   try {

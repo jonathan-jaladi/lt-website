@@ -24,6 +24,7 @@
     <a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a>
     <nav class="nav" aria-label="Main navigation"><a href="/what-we-build">Capabilities</a>
 <a href="/#approach">Approach</a>
+<a href="/pricing">Pricing</a>
 <a href="/about">About</a>
 <a href="/contact" aria-current="page">Contact</a></nav>
   </div></header>
@@ -31,11 +32,19 @@
     <section class="wrap contact-page"><div><h1>What are you trying to build?</h1><p class="lead">Tell us what you are building or where you are stuck. We will set up a 15-minute introductory call to understand the problem and discuss the next step.</p><p>Prefer email? Write to <a href="mailto:ceo@lambtech.in">ceo@lambtech.in</a>.</p></div>
     <form action="/api/early-access" method="post" class="contact-form">
       <p class="brief-selection" id="brief-selection" hidden></p>
-      <template id="brief-options"><span data-project="product">Build a new product</span><span data-project="ai">Build something with AI</span><span data-project="modernize">Improve existing software</span><span data-project="data">Solve a data problem</span><span data-project="hardware">Explore hardware or R&amp;D</span><span data-project="guidance">Not sure yet</span></template>
+      <template id="brief-options"><span data-project="product" data-project-type="Build">Build a new product</span><span data-project="ai" data-project-type="Apply AI">Build something with AI</span><span data-project="modernize" data-project-type="Modernize">Improve existing software</span><span data-project="data" data-project-type="Modernize">Solve a data problem</span><span data-project="hardware" data-project-type="Explore">Explore hardware or R&amp;D</span><span data-project="guidance" data-project-type="Not sure yet">Not sure yet</span></template>
       <label>Name <input name="name" autocomplete="name" maxlength="100" required></label>
       <label>Work email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
       <label>Company <span class="optional">(optional)</span><input name="firm" autocomplete="organization" maxlength="140"></label>
       <label>What would you like to build or solve?<textarea name="challenge" rows="5" maxlength="2000" required></textarea></label>
+      <div class="contact-optional">
+        <label>Project type <span class="optional">(optional)</span><select name="projectType">
+  <option value="">Select an option</option><option>Build</option><option>Apply AI</option><option>Modernize</option><option>Explore</option><option>Dedicated team</option><option>Not sure yet</option></select></label>
+        <label>Approximate budget <span class="optional">(optional)</span><select name="projectBudget">
+  <option value="">Select an option</option><option>Under $2,500</option><option>$2,500 - $10,000</option><option>$10,000 - $25,000</option><option>$25,000+</option><option>Open to scoping</option></select></label>
+        <label>Expected start date <span class="optional">(optional)</span><select name="expectedTimeframe">
+  <option value="">Select an option</option><option>Immediate</option><option>Within 2-4 weeks</option><option>Next quarter</option><option>Flexible</option></select></label>
+      </div>
       <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
       <label class="consent"><input name="consent" type="checkbox" value="yes" required> LambTech may contact me about this request.</label>
       <button class="button" type="submit">Send project inquiry</button>
@@ -46,9 +55,10 @@
     <div class="footer-main"><div><a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a><a class="domain" href="https://www.lambtech.in">https://www.lambtech.in</a></div>
     <nav aria-label="Footer navigation"><a href="/what-we-build">Capabilities</a>
 <a href="/#approach">Approach</a>
+<a href="/pricing">Pricing</a>
 <a href="/about">About</a>
-<a href="/contact">Contact</a><a href="/how-it-works">How we work</a><a href="/#engagement">Engagement models</a></nav></div>
-    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
+<a href="/contact" aria-current="page">Contact</a></nav></div>
+    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/how-it-works">How we work</a><a href="/#engagement">Engagement models</a><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
   </div></footer>
 </body>
 </html>

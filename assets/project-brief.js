@@ -1,4 +1,4 @@
-﻿const selection = document.querySelector('#brief-selection');
+const selection = document.querySelector('#brief-selection');
 const options = document.querySelector('#brief-options');
 const description = document.querySelector('.contact-form textarea[name="challenge"]');
 
@@ -8,6 +8,8 @@ if (selection && options && description) {
 
   if (option) {
     const kind = option.textContent;
+    const projectType = document.querySelector('.contact-form select[name="projectType"]');
+    if (projectType && !projectType.value) projectType.value = option.dataset.projectType;
     const prefix = `Project type: ${kind}`;
     selection.textContent = `Selected requirement: ${kind}`;
     selection.hidden = false;

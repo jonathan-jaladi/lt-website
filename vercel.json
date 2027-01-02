@@ -120,16 +120,6 @@
       "permanent": true
     },
     {
-      "source": "/pricing",
-      "destination": "/#engagement",
-      "permanent": false
-    },
-    {
-      "source": "/pricing/index.html",
-      "destination": "/#engagement",
-      "permanent": false
-    },
-    {
       "source": "/workflow-demos.html",
       "destination": "/work",
       "permanent": false
@@ -152,6 +142,11 @@
     {
       "source": "/work/rust-latency-gateway/index.html",
       "destination": "/work/rust-latency-gateway",
+      "permanent": true
+    },
+    {
+      "source": "/pricing/index.html",
+      "destination": "/pricing",
       "permanent": true
     }
   ],
@@ -219,6 +214,10 @@
     {
       "source": "/work/rust-latency-gateway",
       "destination": "/work/rust-latency-gateway/index.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/pricing/index.html"
     }
   ]
 }

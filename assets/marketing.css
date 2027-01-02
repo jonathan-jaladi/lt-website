@@ -71,7 +71,7 @@ img { display: block; max-width: 100%; }
 .contact-page .lead { margin: 1.15rem 0 .75rem; }
 .contact-form { display: grid; align-content: start; gap: 1rem; padding: 1.4rem; }
 .contact-form label { font-size: .91rem; font-weight: 640; }
-.contact-form :is(input:not([type="checkbox"], [hidden]), textarea) { display: block; width: 100%; margin-top: .25rem; padding: .55rem .6rem; border: 1px solid #a9b3a8; border-radius: .3rem; color: var(--ink); background: white; font: inherit; }
+.contact-form :is(input:not([type="checkbox"], [hidden]), textarea, select) { display: block; width: 100%; margin-top: .25rem; padding: .55rem .6rem; border: 1px solid #a9b3a8; border-radius: .3rem; color: var(--ink); background: white; font: inherit; }
 .contact-form textarea { resize: vertical; }
 .contact-form .consent { display: flex; align-items: start; gap: .45rem; font-weight: 400; }
 .consent input { margin-top: .28rem; accent-color: var(--green); }
@@ -213,3 +213,21 @@ img { display: block; max-width: 100%; }
   .map-disciplines::before, .map-disciplines::after { animation: none; }
   .map-disciplines a { transition: none; }
 }
+
+.about-profiles .team-person { align-items: flex-start; }
+.about-profiles .team-person img { width: clamp(4.5rem, 11vw, 8rem); }
+.about-profiles .team-person .eyebrow { margin-top: 0; }
+.optional-trial { margin-top: 1rem; max-width: 44rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.optional-trial summary { font-weight: 650; cursor: pointer; }
+.optional-trial p { margin-top: .55rem; }
+.contact-optional { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 460px) {
+  .contact-optional { grid-template-columns: 1fr; }
+}
+
+.contact-form select { min-width: 0; }
+.case-card-lines { display: grid; gap: .55rem; margin: .65rem 0 0; }
+.case-card-lines > div { display: grid; grid-template-columns: minmax(6rem, auto) minmax(0, 1fr); gap: .55rem; }
+.case-card-lines dt { font-weight: 650; font-size: .85rem; }
+.case-card-lines dd { margin: 0; }
+.case-card-lines .pill { margin-bottom: 0; }
