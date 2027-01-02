@@ -24,9 +24,11 @@ float fbm(vec2 p){
   return v;
 }
 vec3 palette(float s){
-  vec3 brandGreen = vec3(29.0, 64.0, 50.0) / 255.0; // #1d4032 from the LambTech mark
-  vec3 softGreen = vec3(93.0, 138.0, 113.0) / 255.0;
-  return mix(brandGreen, softGreen, clamp(s, 0.0, 1.0));
+  vec3 green = vec3(29.0, 64.0, 50.0) / 255.0;
+  vec3 gold = vec3(171.0, 142.0, 100.0) / 255.0;
+  vec3 cream = vec3(248.0, 242.0, 233.0) / 255.0;
+  vec3 warm = mix(gold, cream, smoothstep(0.16, 0.68, s));
+  return mix(green, warm, smoothstep(0.0, 0.33, s));
 }`;
 
   const FRAG = `

@@ -106,7 +106,7 @@ html:has(.floating-demo) { scroll-padding-bottom: calc(5.5rem + env(safe-area-in
 .ribbon { position: fixed; z-index: -1; inset: 0; pointer-events: none; }
 .ribbon canvas { width: 100%; height: 100%; display: block; }
 /* Keep the band visible even if WebGL is unavailable or the context is lost. */
-.ribbon:not(.is-live) { background: radial-gradient(40% 30% at 38% 62%, #5d8a7188, transparent 70%), radial-gradient(40% 32% at 52% 48%, #1d403288, transparent 70%), radial-gradient(40% 30% at 66% 36%, #5d8a7188, transparent 70%); filter: blur(10px); }
+.ribbon:not(.is-live) { background: radial-gradient(40% 30% at 38% 62%, #1d403288, transparent 70%), radial-gradient(40% 32% at 52% 48%, #ab8e6488, transparent 70%), radial-gradient(40% 30% at 66% 36%, #f8f2e988, transparent 70%); filter: blur(10px); }
 .ribbon:not(.is-live)[data-playing="true"] { animation: ribbon-drift 8s ease-in-out infinite alternate; }
 @keyframes ribbon-drift {
   from { transform: translate(-5%, -6%) rotate(-8deg); }
