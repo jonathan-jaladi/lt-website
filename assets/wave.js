@@ -7,7 +7,7 @@
  */
 (() => {
   const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
-  const FRAG = `
+  const COMMON = `
 precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
@@ -36,7 +36,9 @@ vec3 palette(float s){
   if (s < 3.0) return mix(c2, c3, s - 2.0);
   if (s < 4.0) return mix(c3, c4, s - 3.0);
   return mix(c4, c5, s - 4.0);
-}
+}`;
+
+  const FRAG = `
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
   float aspect = uRes.x / uRes.y;
@@ -67,11 +69,7 @@ void main(){
   gl_FragColor = vec4(c * alpha, alpha);
 }`;
 
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function start(host) {
-    const canvas = document.createElement("canvas");
-    canvas.setAttribute("aria-hidden", "true");
+  function createRenderer(canvas, fragment) {
     const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false, alpha: true });
     if (!gl) return;
 
@@ -82,7 +80,7 @@ void main(){
       return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
     };
     const vs = compile(gl.VERTEX_SHADER, VERT);
-    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+    const fs = compile(gl.FRAGMENT_SHADER, COMMON + fragment);
     if (!vs || !fs) return;
     const prog = gl.createProgram();
     gl.attachShader(prog, vs);
@@ -100,26 +98,50 @@ void main(){
     const uRes = gl.getUniformLocation(prog, "uRes");
     const uTime = gl.getUniformLocation(prog, "uTime");
 
+    return {
+      draw(t) {
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, t);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      },
+      dispose() {
+        gl.deleteBuffer(buf);
+        gl.deleteProgram(prog);
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+      },
+    };
+  }
+
+  // The React build supplies its own curve and animation lifecycle. Classic
+  // script tags on the demo and other static pages still start automatically.
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = createRenderer;
+    return;
+  }
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function start(host) {
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    const renderer = createRenderer(canvas, FRAG);
+    if (!renderer) return;
     host.appendChild(canvas);
     host.classList.add("is-live");
 
-    const resize = () => {
+    const draw = (t) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1);
       const w = Math.max(1, Math.round(host.clientWidth * dpr));
       const h = Math.max(1, Math.round(host.clientHeight * dpr));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
-        gl.viewport(0, 0, w, h);
       }
-    };
-    const draw = (t) => {
-      resize();
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, t);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      renderer.draw(t);
     };
 
     if (reduce) {
