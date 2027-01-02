@@ -110,7 +110,6 @@ function Hero({ playing, toggle }) {
   return (
     <section className="lt-hero" aria-labelledby="hero-title">
       <div className="lt-intro">
-        <Ribbon playing={playing} />
         <div className="lt-shell">
           <p className="lt-label">Managed AI &amp; automation for startups</p>
           <h1 id="hero-title"><span>Ship your first</span> automation <em>in two weeks.</em></h1>
@@ -241,6 +240,7 @@ function App() {
   return (
     <>
       <a className="lt-skip" href="#main">Skip to content</a>
+      <Ribbon playing={playing} />
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero playing={playing} toggle={toggle} />

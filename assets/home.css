@@ -12,7 +12,6 @@
   --muted: #47536b;
   --accent: #4241c5;
   --line: #dcdfe9;
-  --mist: #f0f3fb;
   --white: #fff;
 }
 
@@ -64,26 +63,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lt-hero { overflow: clip; }
 .lt-hero .lt-actions { justify-content: center; margin-top: 1.8rem; gap: 1rem 1.8rem; }
 .lt-hero .lt-link { color: var(--ink); }
-.lt-ribbon { position: absolute; z-index: -1; inset: 0 0 clamp(-20rem, -21vw, -13rem); overflow: hidden; pointer-events: none; }
-.lt-ribbon canvas, .lt-field canvas { display: block; width: 100%; height: 100%; }
-.lt-ribbon:not(.is-live)::before {
-  content: "";
-  position: absolute;
-  inset: 0 -12%;
-  animation: drift 7s ease-in-out infinite alternate paused;
-  background:
-    radial-gradient(ellipse 32% 22% at 8% 35%, #ffbe4e, transparent 70%),
-    radial-gradient(ellipse 25% 26% at 20% 54%, #ff806d, transparent 75%),
-    radial-gradient(ellipse 31% 22% at 36% 72%, #ff74b1, transparent 76%),
-    radial-gradient(ellipse 31% 22% at 60% 74%, #be76fc, transparent 80%),
-    radial-gradient(ellipse 22% 30% at 80% 53%, #8175ff, transparent 80%),
-    radial-gradient(ellipse 22% 27% at 92% 30%, #4fcdff, transparent 80%);
-}
-.lt-ribbon[data-playing="true"]::before { animation-play-state: running; }
-@keyframes drift {
-  0% { transform: translate(-3%, -3%) skewY(-4deg); }
-  100% { transform: translate(4%, 4%) skewY(5deg); }
-}
+.lt-field canvas { display: block; width: 100%; height: 100%; }
 .lt-icon-button { display: inline-grid; place-items: center; border-radius: 50%; background: #ffffffb8; border: 1px solid #202a5a2e; width: 2.5rem; height: 2.5rem; color: var(--ink); padding: 0; }
 .lt-icon-button:hover { background: white; color: var(--accent); }
 .lt-intro > .lt-motion { position: absolute; bottom: 1.2rem; right: max(1.5rem, (100% - 86rem) / 2); }
@@ -120,7 +100,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .is-night .lt-icon-button:hover { background: #354bac; }
 .is-night canvas { mix-blend-mode: screen; filter: brightness(1.65); }
 .lt-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.lt-card { padding: clamp(1.15rem, 2.5vw, 2rem); background: var(--white); border: 1px solid var(--line); border-radius: .8rem; }
+.lt-card { padding: clamp(1.15rem, 2.5vw, 2rem); background: #ffffffda; border: 1px solid var(--line); border-radius: .8rem; }
 .lt-card h3 + p, .lt-person h3 + p, .lt-person p + p, .lt-card p + a { margin-top: .65rem; }
 .lt-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; margin-top: 1.25rem; }
 .lt-details details { border-top: 1px solid var(--line); }
@@ -128,7 +108,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lt-details ul { margin: 0 0 1rem; padding-left: 1.35rem; }
 .lt-details li + li { margin-top: .65rem; }
 
-.lt-work { background: linear-gradient(135deg, var(--mist), #f5f1fc 62%, #fdf4ee); border-block: 1px solid var(--line); }
+.lt-work { background: linear-gradient(135deg, #f0f3fb70, #f5f1fc80 62%, #fdf4ee70); border-block: 1px solid var(--line); }
 .lt-case { display: flex; flex-direction: column; align-items: start; }
 .lt-case p { margin-bottom: .7rem; }
 .lt-case p + a { margin-top: auto; }
@@ -149,7 +129,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lt-timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .lt-timeline li { display: grid; grid-template-columns: minmax(5.1rem, .3fr) minmax(0, 1fr); gap: .8rem; align-items: baseline; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
 .lt-timeline li p:last-child { margin: 0; }
-.lt-contact { background: radial-gradient(ellipse at 93% 155%, #5e3896, transparent 61%), var(--ink); color: var(--white); }
+.lt-contact { background: radial-gradient(ellipse at 93% 155%, #5e3896af, transparent 61%), #121a36de; color: var(--white); }
 .lt-contact-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; padding-block: clamp(2.6rem, 6vw, 5rem); }
 .lt-contact p { color: #dce4ff; }
 .lt-contact h2 + p { margin-top: .75rem; }
@@ -157,6 +137,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lt-contact .lt-button { color: var(--ink); background: #ecedff; }
 .lt-contact .lt-button:hover { background: var(--white); }
 .lt-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.3rem; padding-block: 1.35rem; }
+
+/* Let the ribbon show through the long sections, with a soft wash under copy. */
+.lt-facts, .lt-section.lt-shell, .lt-team, .lt-footer { position: relative; isolation: isolate; }
+:is(.lt-facts, .lt-section.lt-shell, .lt-team, .lt-footer)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #fcfbf99c;
+  box-shadow: 0 0 0 1.5rem #fcfbf99c;
+  filter: blur(1.25rem);
+  clip-path: inset(0 -5rem);
+  pointer-events: none;
+}
+.lt-team::before { background: #f7f6fc73; box-shadow: 0 0 0 1.5rem #f7f6fc73; clip-path: none; }
+.lt-work .lt-heading-row .lt-link, .lt-work .lt-more { color: #29268a; }
 
 @media (prefers-reduced-motion: no-preference) {
   .lt-arrow, .lt-button, .lt-preview { transition: transform .22s ease, background-color .22s ease; }

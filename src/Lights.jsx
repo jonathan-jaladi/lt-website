@@ -1,36 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import createRibbon from "../assets/wave.js";
-
-// Use the demo's colour ramp and noise. Drop the centre of the band below
-// the text and lift the two ends so the colours frame the call to action.
-const heroFragment = `
-void main() {
-  vec2 uv = gl_FragCoord.xy / uRes;
-  float x = uv.x;
-  float t = uTime;
-  float narrow = 1.0 - smoothstep(0.55, 1.35, uRes.x / uRes.y);
-  float n = fbm(vec2(x * 2.8 - t * .12, t * .065)) - .45;
-  float a = x * 5.6 - 1.1;
-  float centre = .50 + .225 * sin(a + .28 * sin(t * .29)) - .075 * x;
-  centre += .055 * sin(9. * x + t * .34) + .09 * n;
-  centre = mix(centre, .38 + .42 * sin(x * 3.14159) + .04 * sin(6. * x + .6 * t), narrow);
-  float width = .18 + .042 * cos(a * 2. + t * .52) + .025 * sin(a - t * .34);
-  float d = (1. - uv.y - centre) / width;
-  float fold = d + .29 * sin(x * 10. - .67 * t + 1.7 * d + n);
-  float glow = exp(-.82 * d * d);
-  float core = exp(-2.1 * fold * fold);
-  float s = .025 + .98 * x + .14 * d + .075 * sin(8. * x - .53 * t + d) + .09 * n;
-  vec3 c = palette(s);
-  float silk = .5 + .5 * sin(fold * 17. + 3. * n - t);
-  float light = .18 * silk + .42 * exp(-14. * pow(abs(fold + .22), 2.));
-  c = mix(c, vec3(1.), light);
-  float alpha = .52 * glow + .48 * core;
-  float edges = smoothstep(.10, .47, abs(x - .5));
-  alpha *= mix(.22, 1., edges) + .4 * smoothstep(.52, .80, 1. - uv.y);
-  alpha *= smoothstep(0., .18, uv.y) * smoothstep(0., .14, 1. - uv.y);
-  alpha = min(.94, alpha);
-  gl_FragColor = vec4(c * alpha, alpha);
-}`;
+import { animate, createRibbon } from "../assets/wave.js";
 
 export function useMotion() {
   const [playing, setPlaying] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -43,82 +12,19 @@ export function useMotion() {
   return [playing, setPlaying];
 }
 
-// Both artworks keep their time when paused and only run while in view.
-function useCanvas(create, playing, maxScale) {
+function useCanvas(start, playing) {
   const ref = useRef(null);
   const player = useRef(null);
   useEffect(() => {
-    const canvas = ref.current;
-    const scene = create(canvas);
-    if (!scene) return;
-    let visible = false;
-    let active = false;
-    let frame, last, elapsed = 0;
-    function tick(now) {
-      frame = requestAnimationFrame(tick);
-      const dt = last == null ? 0 : now - last;
-      if (last != null && dt < 1000 / 30 - 1) return;
-      last = now;
-      elapsed += Math.min(dt, 80) / 1000;
-      scene.draw(elapsed);
-    }
-    function sync() {
-      cancelAnimationFrame(frame);
-      last = null;
-      if (visible && active && !document.hidden) frame = requestAnimationFrame(tick);
-    }
-    const intersection = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    });
-    const size = new ResizeObserver(() => {
-      const scale = Math.min(window.devicePixelRatio || 1, maxScale, 1800 / canvas.clientWidth);
-      canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale));
-      canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
-      scene.draw(elapsed);
-    });
-    size.observe(canvas);
-    intersection.observe(canvas);
-    document.addEventListener("visibilitychange", sync);
-    player.current = {
-      play(value) {
-        active = value;
-        sync();
-      },
-      pulse() { scene.pulse?.(elapsed); },
-    };
-    function stop() {
-      cancelAnimationFrame(frame);
-      player.current = null;
-      size.disconnect();
-      intersection.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-      canvas.removeEventListener("webglcontextlost", stop);
-      scene.dispose();
-    }
-    canvas.addEventListener("webglcontextlost", stop);
-    return stop;
-  }, [create, maxScale]);
+    player.current = start(ref.current);
+    return () => player.current?.dispose();
+  }, [start]);
   useEffect(() => player.current?.play(playing), [playing]);
   return [ref, player];
 }
 
-function ribbon(canvas) {
-  const renderer = createRibbon(canvas, heroFragment);
-  if (!renderer) return;
-  const host = canvas.parentElement;
-  host.classList.add("is-live");
-  return {
-    draw: renderer.draw,
-    dispose() {
-      host.classList.remove("is-live");
-      renderer.dispose();
-    },
-  };
-}
-
 export function Ribbon({ playing }) {
-  const [canvas] = useCanvas(ribbon, playing, 1);
+  const [canvas] = useCanvas(createRibbon, playing);
   return <div className="lt-ribbon" aria-hidden="true" data-playing={playing}><canvas ref={canvas} /></div>;
 }
 
@@ -153,7 +59,7 @@ function rays(canvas) {
   function reset() { targetX = targetY = 0; }
   canvas.addEventListener("pointermove", steer);
   canvas.addEventListener("pointerleave", reset);
-  return {
+  return animate(canvas, {
     pulse(t) { sent = t; },
     draw(t) {
       const w = canvas.width, h = canvas.height;
@@ -203,11 +109,11 @@ function rays(canvas) {
       canvas.removeEventListener("pointermove", steer);
       canvas.removeEventListener("pointerleave", reset);
     },
-  };
+  }, 2);
 }
 
 export function Signal({ playing, toggle }) {
-  const [canvas, player] = useCanvas(rays, playing, 2);
+  const [canvas, player] = useCanvas(rays, playing);
   const [night, setNight] = useState(false);
   return (
     <div className={`lt-signal${night ? " is-night" : ""}`}>

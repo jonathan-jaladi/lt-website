@@ -59,7 +59,7 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 1.15rem;
   overflow: hidden;
-  background: #fffefb;
+  background: #fffefbcd;
 }
 .scenarios { padding: 1rem; background: #e8ece4; }
 .scenarios a {
@@ -129,7 +129,7 @@ h1 {
   padding: clamp(1.6rem, 6vw, 4.5rem);
   border: 1px solid #284b3e;
   border-radius: 1.35rem;
-  background: radial-gradient(ellipse at 86% 18%, #315347, #162c24 57%, #10231b);
+  background: radial-gradient(ellipse at 86% 18%, #315347d4, #162c24e3 57%, #10231beb);
   color: #f7f2e8;
 }
 .intro::after {
@@ -207,7 +207,7 @@ h1 {
 }
 
 .workbench { border-color: #d7ddd2; }
-.scenarios { padding: 1.15rem .85rem; border-right: 1px solid #d7ddd2; background: #edf0e8; }
+.scenarios { padding: 1.15rem .85rem; border-right: 1px solid #d7ddd2; background: #edf0e8b8; }
 .scenario-group + .scenario-group { margin-top: 1.05rem; }
 .scenario-group p {
   margin: 0 .65rem .42rem;
