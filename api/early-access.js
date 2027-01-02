@@ -21,9 +21,9 @@ function reply(req, res, status, message) {
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   return res.status(status).send(`<!doctype html><html lang="en-IN"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Early access | LambTech</title><link rel="stylesheet" href="/assets/site.css">
-    <main class="wrap section"><h1>Early access</h1><p>${message}</p>
-    <p><a href="/early-access.html#contact-form">Back to early access</a></p></main></html>`);
+    <title>Contact | LambTech</title><link rel="stylesheet" href="/assets/marketing.css">
+    <main class="wrap section"><h1>Contact</h1><p>${message}</p>
+    <p><a href="/contact">Back to contact</a></p></main></html>`);
 }
 
 function validate(body) {
@@ -46,10 +46,10 @@ function validate(body) {
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
-    return reply(req, res, 405, "Use the early-access form to send a request.");
+    return reply(req, res, 405, "Use the contact form to send a request.");
   }
   if (req.headers["sec-fetch-site"] === "cross-site") {
-    return reply(req, res, 403, "Use the early-access form to send a request.");
+    return reply(req, res, 403, "Use the contact form to send a request.");
   }
   if (Number(req.headers["content-length"]) > 16384) {
     return reply(req, res, 413, "Please shorten your request and try again.");

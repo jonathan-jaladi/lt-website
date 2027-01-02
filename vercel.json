@@ -3,38 +3,180 @@
   "framework": null,
   "outputDirectory": ".",
   "functions": {
-    "api/early-access.js": { "maxDuration": 20 }
+    "api/early-access.js": {
+      "maxDuration": 20
+    }
   },
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "lambtech.in" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "lambtech.in"
+        }
+      ],
       "destination": "https://www.lambtech.in/:path*",
       "permanent": true
     },
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/ca-tax.html", "destination": "/#systems", "permanent": true },
-    { "source": "/logistics.html", "destination": "/", "permanent": true },
-    { "source": "/custom-builds.html", "destination": "/#architecture", "permanent": true },
-    { "source": "/solutions.html", "destination": "/#systems", "permanent": true },
-    { "source": "/our-work.html", "destination": "/portfolio.html", "permanent": true },
-    { "source": "/product.html", "destination": "/#architecture", "permanent": true },
-    { "source": "/early-access.html", "destination": "/#audit", "permanent": true },
-    { "source": "/careers.html", "destination": "/", "permanent": true },
-    { "source": "/security.html", "destination": "/#architecture", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ca-tax.html",
+      "destination": "/what-we-build",
+      "permanent": true
+    },
+    {
+      "source": "/logistics.html",
+      "destination": "/what-we-build",
+      "permanent": true
+    },
+    {
+      "source": "/custom-builds.html",
+      "destination": "/what-we-build",
+      "permanent": true
+    },
+    {
+      "source": "/solutions.html",
+      "destination": "/what-we-build",
+      "permanent": true
+    },
+    {
+      "source": "/our-work.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "destination": "/what-we-build",
+      "permanent": true
+    },
+    {
+      "source": "/early-access.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/careers.html",
+      "destination": "/careers",
+      "permanent": true
+    },
+    {
+      "source": "/security.html",
+      "destination": "/security",
+      "permanent": true
+    },
+    {
+      "source": "/demo.html",
+      "destination": "https://firmflow.lambtech.in",
+      "permanent": true
+    },
+    {
+      "source": "/jawknee-builds.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/what-we-build/index.html",
+      "destination": "/what-we-build",
+      "permanent": true
+    },
+    {
+      "source": "/how-it-works/index.html",
+      "destination": "/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/work/index.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/pricing/index.html",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/about/index.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact/index.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/security/index.html",
+      "destination": "/security",
+      "permanent": true
+    },
+    {
+      "source": "/careers/index.html",
+      "destination": "/careers",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/(.*).html",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
       ]
     },
     {
       "source": "/",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/what-we-build",
+      "destination": "/what-we-build/index.html"
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/how-it-works/index.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/work/index.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/pricing/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/security",
+      "destination": "/security/index.html"
+    },
+    {
+      "source": "/careers",
+      "destination": "/careers/index.html"
     }
   ]
 }

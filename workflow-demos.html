@@ -18,31 +18,31 @@
   <meta name="twitter:image" content="https://www.lambtech.in/assets/social-banner.png">
   <meta name="twitter:image:alt" content="LambTech banner showing orders and payment records combined into a daily sales summary, with exceptions flagged for review.">
   <link rel="icon" href="assets/lambtech-mark.png" type="image/png">
-  <link rel="stylesheet" href="assets/wave.css?v=logo-palette">
-  <script defer src="assets/wave.js?v=logo-palette"></script>
-  <link rel="stylesheet" href="assets/workflow-demos.css?v=descriptions">
+  <link rel="stylesheet" href="assets/workflow-demos.css?v=logo-palette">
   <script type="module" src="assets/workflow-demos.js?v=descriptions"></script>
 </head>
 <body>
-  <div class="lt-ribbon" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to demos</a>
   <header class="masthead">
     <a class="brand" href="/"><img src="assets/lambtech-mark.png" width="38" height="38" alt="">LambTech</a>
-    <a href="/#audit">Talk about your workflow <span aria-hidden="true">&rarr;</span></a>
+    <nav class="demo-nav" aria-label="Main navigation">
+      <a href="/what-we-build">Capabilities</a><a href="/work">Work</a>
+      <a href="/about">About</a><a href="/contact">Contact</a>
+    </nav>
   </header>
   <main class="shell" id="main" tabindex="-1">
     <header class="intro">
       <div class="intro-copy">
       <p class="eyebrow">Interactive demos</p>
       <h1>See what your team<br>could stop doing by hand.</h1>
-      <p>Change the inputs and run a workflow to see what can run automatically and what still needs a person.</p>
+      <p>These examples use fictional records. Change the inputs and run a workflow to see what can run automatically and what still needs a person.</p>
       <a class="intro-link" href="#assistant">Try the demo assistant <span aria-hidden="true">&rarr;</span></a>
       </div>
     </header>
     <div class="workbench">
       <nav class="scenarios" aria-label="Choose a demo workflow" id="workflow-list"></nav>
       <article class="workspace" id="workflow" aria-labelledby="workflow-title">
-        <p class="eyebrow" id="workflow-category"></p>
+        <div class="demo-classification"><span class="demo-pill">Demo</span><p class="eyebrow" id="workflow-category"></p></div>
         <h2 id="workflow-title" tabindex="-1"></h2>
         <p id="workflow-problem" class="problem"></p>
         <div class="steps">
@@ -62,11 +62,22 @@
         <p class="insight" id="workflow-insight"></p>
       </article>
     </div>
-    <noscript><p>Enable JavaScript to run these examples, or open the <a href="demo.html">FirmFlow sample workspace</a>.</p></noscript>
+    <noscript><p>Enable JavaScript to run these examples, or open the <a href="https://firmflow.lambtech.in">FirmFlow sample workspace</a>.</p></noscript>
     <div class="footnote">
       <p>These demos use fictional records and run in this browser. They do not connect to your tools or send messages.</p>
-      <a href="demo.html">Open the FirmFlow sample workspace &rarr;</a>
+      <a href="https://firmflow.lambtech.in">Open the FirmFlow sample workspace &rarr;</a>
     </div>
   </main>
+  <footer class="demo-footer">
+    <p>LambTech ? <a href="https://www.lambtech.in">https://www.lambtech.in</a></p>
+    <nav class="demo-nav" aria-label="Footer navigation">
+      <a href="/what-we-build">Capabilities</a><a href="/work">Work</a>
+      <a href="/about">About</a><a href="/contact">Contact</a><a href="/how-it-works">How we work</a><a href="/pricing">Pricing</a>
+    </nav>
+    <nav class="demo-nav" aria-label="Secondary navigation">
+      <a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a>
+    </nav>
+    <small>? 2027 LambTech. All rights reserved.</small>
+  </footer>
 </body>
 </html>
