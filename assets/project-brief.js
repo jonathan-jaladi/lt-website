@@ -24,10 +24,9 @@ if (selection && options && description) {
   }
 }
 
-const map = document.querySelector('[data-capability-map]');
-if (map) {
+for (const map of document.querySelectorAll('[data-capability-map]')) {
   const links = Array.from(map.querySelectorAll('[data-map-link]'));
-  const panels = Array.from(map.querySelectorAll('.map-details > div'));
+  const panels = Array.from(map.querySelectorAll('[data-map-panel]'));
 
   const showDiscipline = active => {
     for (const link of links) {
@@ -37,8 +36,9 @@ if (map) {
       else link.removeAttribute('aria-current');
     }
     for (const panel of panels) {
-      panel.hidden = panel.id !== `map-${active.dataset.mapLink}`;
+      panel.hidden = panel.dataset.mapPanel !== active.dataset.mapLink;
     }
+    map.dispatchEvent(new CustomEvent("studio:discipline", { detail: active.dataset.mapLink }));
   };
 
   for (const link of links) {

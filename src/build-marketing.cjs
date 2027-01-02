@@ -4,10 +4,10 @@ const path = require('node:path');
 const domain = 'https://www.lambtech.in';
 const projectCta = 'Discuss a project';
 const email = '<a href="mailto:ceo@lambtech.in">ceo@lambtech.in</a>';
-// Re-enable the homepage portfolio and its promotional links when the new work is ready.
+// Keep the homepage showcase separate from the portfolio page in the navigation.
 const showPortfolio = false;
 const nav = [
-  ['/what-we-build', 'Capabilities'], ['/work', 'Work'], [showPortfolio ? '/#map-heading' : '/#approach', 'Approach'], ['/pricing', 'Pricing'], ['/about', 'About'], ['/contact', 'Contact'],
+  ['/what-we-build', 'What we build'], ['/how-it-works', 'Our approach'], ['/work', 'Our work'], ['/about', 'About'], ['/contact', 'Contact'],
 ];
 const capabilities = [
   ['ai', 'AI &amp; ML', 'AI &amp; Machine Learning', 'Custom models, LLM applications and agents, predictive systems, and evaluation against real use cases.'],
@@ -21,7 +21,7 @@ const offerings = [
   ['build', 'Product development', 'Have a product in mind?', 'We design and build web apps, SaaS platforms, and mobile products, including the systems they need behind the scenes.', 'MVPs / Web and mobile apps / SaaS / APIs'],
   ['apply-ai', 'Artificial intelligence', 'Put AI to work on a specific task.', 'Bring a task and a few real examples. We can build a model, retrieval tool, or agent and test how it handles the cases you care about.', 'Machine learning / LLMs / Agents / Vision / Voice'],
   ['modernize', 'Systems &amp; infrastructure', 'Fix the parts of your system that slow you down.', 'Connect tools that don&rsquo;t talk to each other, improve an aging application, or give your data a reliable path from collection to use.', 'Integrations / Data / Cloud / APIs / Automation'],
-  ['explore', 'Advanced engineering', 'Find out what&rsquo;s technically possible.', 'When hardware, software, or a new technology adds uncertainty, we can build a focused prototype and test it against your real constraints.', 'Embedded systems / IoT / Edge AI / Prototyping'],
+  ['explore', 'Advanced engineering', 'Find out what&rsquo;s technically possible.', 'Have something that involves both hardware and software? We can help prototype and engineer it.', 'Embedded systems / IoT / Edge AI / Prototyping'],
 ];
 const briefOptions = [
   ['product', 'I have an idea for a product', 'Build'],
@@ -91,30 +91,33 @@ const engagement = [
   ['Dedicated engineering team', 'Agree on a lead engineer, specialist capacity, sprint cadence, and written or Loom updates. Code and IP transfer follow the agreement.'],
   ['Technical consulting', 'Scope an architecture decision, feasibility question, or production issue. Agree on the outputs, update cadence, and ownership up front.'],
 ];
-const navLinks = (current = '') => nav.filter(([url]) => showPortfolio || url !== '/work').map(([url, label]) =>
+const navLinks = (current = '') => nav.map(([url, label]) =>
   `<a href="${url}"${current === url ? ' aria-current="page"' : ''}>${label}</a>`).join('\n');
-const button = (label = projectCta, href = '/contact') => `<a class="button" href="${href}">${label}</a>`;
+const button = (label = projectCta, href = '/contact') => `<a class="button" data-magnetic href="${href}">${label}</a>`;
 const intro = (title, copy) => `<section class="wrap page-intro"><h1>${title}</h1><p>${copy}</p></section>`;
 const brief = () => `<form class="project-brief" id="project-brief" action="/contact" method="get">
   <fieldset><legend>Tell us what you&rsquo;re working on.</legend>
   <div class="brief-options">${briefOptions.map(([value, label], index) => `
     <label class="brief-option"><input type="radio" name="project" value="${value}"${index === 0 ? ' required' : ''}>
     <span><strong>${label}</strong></span></label>`).join('')}</div></fieldset>
-  <div class="brief-actions"><button class="button" type="submit">Continue <span aria-hidden="true">&nearr;</span></button>
-  <a href="/contact">Contact us directly</a></div>
+  <div class="brief-actions"><button class="button" data-magnetic type="submit">Continue with this project <span aria-hidden="true">&rarr;</span></button>
+  <a href="/contact">Contact us directly</a><span data-brief-status aria-hidden="true"></span></div>
 </form>`;
-const serviceList = (detailed = false) => `<div class="service-list">${offerings.map(([id, label, title, description, scope]) => `
-  <article id="service-${id}"><p class="eyebrow">${label}</p><h3>${title}</h3><p>${description}</p>
-  <p class="service-scope">${scope}</p>${detailed ? '' : `<a href="/what-we-build#service-${id}">Explore ${label.toLowerCase()} <span aria-hidden="true">&nearr;</span></a>`}</article>`).join('')}</div>`;
-const capabilityMap = () => `<section class="engineering-map" aria-labelledby="map-heading">
-  <div class="wrap section"><div class="map-heading"><h2 id="map-heading">The engineering behind the work</h2></div>
+const serviceProof = { build: 'software', 'apply-ai': 'ai', modernize: 'data', explore: 'vision' };
+const serviceList = (detailed = false) => `<div class="service-list${detailed ? ' service-editorial' : ''}">${offerings.map(([id, label, title, description, scope]) => `
+  <article id="service-${id}"><div><p class="eyebrow">${label}</p><h3>${title}</h3><p>${description}</p>
+  <p class="service-scope">${scope}</p>${detailed ? '' : `<a href="/what-we-build#service-${id}">Explore ${label.toLowerCase()} <span aria-hidden="true"> &nearr;</span></a>`}</div>
+  ${detailed ? technicalProof(serviceProof[id]) : ''}</article>`).join('')}</div>`;
+const capabilityMap = () => `<section class="engineering-map" aria-label="Engineering disciplines">
+  <div class="wrap section">
   <div class="map-flow" data-capability-map>
     <div class="map-stage"><strong>Business problem</strong><span>Understand &middot; Scope &middot; Architect</span></div>
+    <div class="engineering-network" data-network></div>
     <div class="map-disciplines">${capabilities.map(([id, label], index) => `
       <a href="/what-we-build#${id}" data-map-link="${id}"${index === 0 ? ' class="is-current"' : ''}>${label}</a>`).join('')}</div>
     <div class="map-stage"><strong>Working technology</strong><span>Build &middot; Test &middot; Deploy &middot; Improve</span></div>
     <div class="map-details">${capabilities.map(([id, , title, copy], index) => `
-      <div id="map-${id}"${index ? ' hidden' : ''}><h3>${title}</h3><p>${copy}</p>${technicalProof(id)}<a href="/what-we-build#${id}">Explore this discipline <span aria-hidden="true">&nearr;</span></a></div>`).join('')}</div>
+      <div id="map-${id}" data-map-panel="${id}"${index ? ' hidden' : ''}><h3>${title}</h3><p>${copy}</p>${technicalProof(id)}<a href="/what-we-build#${id}">Explore this discipline <span aria-hidden="true">&nearr;</span></a></div>`).join('')}</div>
   </div></div>
 </section>`;
 const capabilityList = (details = false) => `<dl class="capability-list">${capabilities.map(([id, , title, copy]) => `
@@ -171,7 +174,7 @@ const casePage = project => [
     <h1>${project.title}</h1><p>${project.summary}</p>
     <p class="project-credit"><span class="pill">${project.status}</span> Public project by ${project.author}</p>
     <a href="${project.repo}">View source on GitHub <span aria-hidden="true">&nearr;</span></a></section>
-    ${project === clientDesk ? `<figure class="wrap case-screen">${clientDeskScreen}<figcaption>Client Desk overview with sample records. <a href="/assets/client-desk-MIT.txt">Image license</a></figcaption></figure>` : ''}
+    ${project === clientDesk ? `<figure class="wrap case-screen"><a class="project-image-link" href="${project.repo}" aria-label="View Client Desk source on GitHub">${clientDeskScreen}<span data-image-caption aria-hidden="true"></span></a><figcaption>Client Desk overview with sample records. <a href="/assets/client-desk-MIT.txt">Image license</a></figcaption></figure>` : ''}
     <section class="wrap section case-lead">
       <div><h2>${project.headings[0]}</h2><p>${project.problem}</p></div>
       <figure><figcaption>Architecture</figcaption>${flow(project)}</figure>
@@ -182,13 +185,11 @@ const casePage = project => [
     </div></section>
   `,
 ];
-const process = () => `<dl class="delivery-list">${delivery.map(([phase, copy]) => `
-  <div><dt>${phase}</dt><dd>${copy}</dd></div>`).join('')}</dl>`;
 const engagementCards = () => `<div class="grid">${engagement.map(([title, copy]) =>
   `<article class="task"><h3>${title}</h3><p>${copy}</p></article>`).join('')}</div>`;
 const asyncNote = '<p class="note">Updates run asynchronously via written notes and short Loom videos. No daily standups or fixed shift hours are required.</p>';
 const homeCopy = 'Need an AI application, a new product, or an existing system fixed? Tell us what you&rsquo;re trying to accomplish. We&rsquo;ll work out the engineering and build it with you.';
-const founderBio = 'Jonathan works with clients to understand what they&rsquo;re trying to build, sort out what matters for the first release, and turn it into a plan the team can deliver. His background includes AI products, ERP software, computer vision, and product development.';
+const founderBio = 'I bridge product, operations, and shipping so early-stage teams do not stall between an idea and production. My background spans ERP and API integrations, AI workflows, and US partnerships. At LambTech, I lead discovery, scoping, and client handoffs.';
 const engineeringBio = 'Roy leads engineering at LambTech. He works across frontend, backend, and system architecture, taking a project from its first technical decisions through implementation, testing, and deployment.';
 const team = `<div class="team-profiles">
   <article class="team-person"><img src="/assets/jonathan-jaladi.png" alt="Jonathan Jaladi" width="800" height="800" loading="lazy">
@@ -198,22 +199,23 @@ const team = `<div class="team-profiles">
 </div>`;
 const pages = [
   ['/', 'Technology Consulting &amp; Engineering', 'LambTech builds software across applications, AI systems and infrastructure.', `
-    <section class="hero"><div class="wrap hero-inner"><div class="hero-copy">
+    <section class="hero"><div class="wrap hero-inner">
       <p class="eyebrow">Technology consulting &amp; engineering</p>
       <h1>Got something technical to figure out?</h1>
       <p class="lead">${homeCopy}</p>
-      <div class="actions">${button('Tell us what you need', '#project-brief')}<a href="#what-we-do">See what we build <span aria-hidden="true">&darr;</span></a></div>
-    </div>${brief()}</div></section>
-    <section class="wrap section" id="what-we-do"><div class="section-heading"><div><h2>What we build</h2></div></div>${serviceList()}</section>
-    ${showPortfolio ? `<section class="wrap section"><div class="section-heading"><h2>Selected engineering work</h2><a href="/work">All projects <span aria-hidden="true">&nearr;</span></a></div>${showcase()}</section>` : `
-    <section class="wrap section editorial-split approach" id="approach" aria-labelledby="approach-title">
-      <div><p class="eyebrow">Our approach</p><h2 id="approach-title">Before we pick the tools</h2></div>
-      <div class="approach-copy"><p>If you&rsquo;re replacing a manual workflow, show us how it works today. If you&rsquo;re building a new product, tell us who it&rsquo;s for and what the first version needs to do.</p>
-      <p>That gives us something concrete to scope, test, and put in front of the people who will use it.</p></div>
-    </section>`}
+      <div class="actions">${button('Tell us what you need', '#brief-area')}<a href="#what-we-do">See what we build <span aria-hidden="true">&darr;</span></a></div>
+    </div></section>
+    <section class="brief-section" id="brief-area"><div class="wrap brief-layout">
+      <div><p class="eyebrow">Project enquiry</p><h2>Start with what you need.</h2><p>Choose whichever sounds closest. You can explain the details on the next screen.</p></div>${brief()}
+    </div></section>
+    <section class="wrap section" id="what-we-do"><div class="section-heading"><div><h2>What we can help you build.</h2></div></div>${serviceList()}</section>
+    ${showPortfolio ? `<section class="wrap section"><div class="section-heading"><h2>Selected engineering work</h2><a href="/work">All projects <span aria-hidden="true">&nearr;</span></a></div>${showcase()}</section>` : ''}
+    <section class="wrap section approach" id="approach" aria-labelledby="approach-title">
+      <div class="section-heading"><div><p class="eyebrow">Our approach</p><h2 id="approach-title">First, let&rsquo;s figure out what you need.</h2></div><a href="/how-it-works">How we work <span aria-hidden="true">&nearr;</span></a></div>
+      <div class="timeline-track"><span data-timeline-progress></span><ol class="approach-flow" aria-label="Delivery process">${delivery.map(([phase]) => `<li>${phase}</li>`).join('')}</ol></div>
+    </section>
     ${capabilityMap()}
-    <section class="wrap section editorial-split"><div><h2>How we work</h2><p>You&rsquo;ll know what we&rsquo;re building, see it take shape, and have a chance to change course when the work tells us something new.</p><p><a href="/how-it-works">See the delivery process <span aria-hidden="true">&nearr;</span></a></p></div>${process()}</section>
-    <section class="wrap section engagement" id="engagement"><div class="section-heading"><h2>Ways to work with us</h2><a href="/pricing">How pricing works <span aria-hidden="true">&nearr;</span></a></div>${engagementCards()}</section>
+    <section class="wrap section engagement" id="engagement"><div class="section-heading"><h2>Ways to work with us</h2><a href="/pricing">See engagement terms <span aria-hidden="true">&nearr;</span></a></div>${engagementCards()}</section>
     <section class="wash"><div class="wrap section"><div class="section-heading"><h2>Who you&rsquo;ll work with</h2><a href="/about">About LambTech <span aria-hidden="true">&nearr;</span></a></div>${team}</div></section>
     <section class="contact-band"><div class="wrap"><h2>What are you building?</h2><p>Tell us where you&rsquo;re stuck or what you&rsquo;re trying to get off the ground. Email ${email} or send us a note.</p>${button()}</div></section>
   `],
@@ -224,7 +226,7 @@ const pages = [
   `],
   ['/how-it-works', 'How we work', 'Technical consulting, architecture, development and handoff for startups and growing businesses.', `
     ${intro('How we work', 'Bring us the outcome you need and the constraints you are working with. We will work with you to define a feasible project.')}
-    <section class="wrap section first-section">${process()}${asyncNote}</section>
+    <section class="wrap section first-section"><h2>From first conversation to handoff</h2><div class="timeline-track"><span data-timeline-progress></span><ol class="detail-timeline">${delivery.map(([phase, copy]) => `<li><h3>${phase}</h3><p>${copy}</p></li>`).join('')}</ol></div>${asyncNote}</section>
     <section class="wash" id="dedicated-team"><div class="wrap section editorial-split">
       <div><h2>How a dedicated team works</h2><p>For an ongoing product or engineering roadmap, we agree on the roles, capacity, and decisions each team owns before work begins.</p></div>
       <dl class="delivery-list">
@@ -238,14 +240,14 @@ const pages = [
       <details class="optional-trial"><summary>Optional paid trial over ten working days (two weeks)</summary><p>Best for internal tools, workflow automations, connectors, or a focused slice of an existing product with clear acceptance criteria. Larger ML applications, hardware-linked systems, or multi-module enterprise rollouts start with a paid discovery and architecture phase before a build schedule is locked.</p><p>${trialTerms}</p></details>
     </section>
   `],
-  ['/pricing', 'Pricing', 'How LambTech scopes and prices project delivery, dedicated engineering teams, and technical consulting.', `
+  ['/pricing', 'Engagements', 'How LambTech scopes and prices project delivery, dedicated engineering teams, and technical consulting.', `
     ${intro('Engineering pricing', 'What you pay depends on the scope, the engineering capacity you need, and the risks we need to resolve. We put the price and what it covers in writing before work starts.')}
-    <section class="wrap section first-section editorial-split" aria-labelledby="engagement-pricing">
-      <div><h2 id="engagement-pricing">Three ways to engage</h2><p>Choose the arrangement that fits how much you know about the work today.</p></div>
-      <dl class="delivery-list">
-        <div><dt>Project delivery</dt><dd>For a defined prototype, product, integration, or modernization project. The proposal prices the agreed deliverables and milestones, with acceptance criteria for each stage.</dd></div>
-        <div><dt>Dedicated engineering team</dt><dd>For an ongoing roadmap. Pricing follows the lead engineer and specialist capacity you reserve. The proposal covers allocation, responsibilities, billing cadence, and review checkpoints. <a href="/how-it-works#dedicated-team">See how the team works.</a></dd></div>
-        <div><dt>Technical consulting</dt><dd>For architecture choices, feasibility, or a production problem. We scope the assessment around the decisions you need to make and agree on the fee and expected outputs up front.</dd></div>
+    <section class="wrap section first-section" aria-labelledby="engagement-pricing">
+      <div class="section-heading"><div><h2 id="engagement-pricing">Compare engagement models</h2><p>Choose the arrangement that fits how much you know about the work today.</p></div></div>
+      <dl class="engagement-comparison">
+        <div><dt>Project delivery</dt><dd><strong>When it fits</strong>A defined prototype, product, or integration.</dd><dd><strong>How we price it</strong>Agreed deliverables and milestones, with acceptance criteria for each stage.</dd></div>
+        <div><dt>Dedicated engineering team</dt><dd><strong>When it fits</strong>An ongoing roadmap that needs steady engineering capacity.</dd><dd><strong>How we price it</strong>Reserved engineering capacity, allocation, billing cadence, and review checkpoints. <a href="/how-it-works#dedicated-team">See how the team works.</a></dd></div>
+        <div><dt>Technical consulting</dt><dd><strong>When it fits</strong>An architecture choice, feasibility question, or production problem.</dd><dd><strong>How we price it</strong>An agreed fee and scope around the decision or output you need.</dd></div>
       </dl>
     </section>
     <section class="wash"><div class="wrap section editorial-split" aria-labelledby="proposal-scope">
@@ -332,9 +334,11 @@ function render([route, title, description, content]) {
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/assets/lambtech-mark.png" type="image/png">
   <link rel="stylesheet" href="/assets/marketing.css">
+  <script defer src="/assets/studio-interactions.js"></script>
   ${route === '/' || route === '/contact' ? '<script defer src="/assets/project-brief.js"></script>' : ''}
 </head>
 <body>
+  <div id="studio-cursor"></div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="header"><div class="wrap header-inner">
     <a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a>
@@ -344,7 +348,7 @@ function render([route, title, description, content]) {
   <footer class="footer"><div class="wrap">
     <div class="footer-main"><div><a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a><a class="domain" href="${domain}">${domain}</a></div>
     <nav aria-label="Footer navigation">${navLinks(route)}</nav></div>
-    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/how-it-works">How we work</a><a href="/#engagement">Engagement models</a><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
+    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/pricing">Engagements &amp; pricing</a><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
   </div></footer>
 </body>
 </html>

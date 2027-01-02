@@ -16,29 +16,35 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="/assets/lambtech-mark.png" type="image/png">
   <link rel="stylesheet" href="/assets/marketing.css">
+  <script defer src="/assets/studio-interactions.js"></script>
 
 </head>
 <body>
+  <div id="studio-cursor"></div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="header"><div class="wrap header-inner">
     <a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a>
-    <nav class="nav" aria-label="Main navigation"><a href="/what-we-build" aria-current="page">Capabilities</a>
-<a href="/#approach">Approach</a>
-<a href="/pricing">Pricing</a>
+    <nav class="nav" aria-label="Main navigation"><a href="/what-we-build" aria-current="page">What we build</a>
+<a href="/how-it-works">Our approach</a>
+<a href="/work">Our work</a>
 <a href="/about">About</a>
 <a href="/contact">Contact</a></nav>
   </div></header>
   <main id="main">
     <section class="wrap page-intro"><h1>What we build</h1><p>Bring us a product idea, a task you want AI to handle, a system that needs fixing, or a technical question you need to test.</p></section>
-    <section class="wrap section first-section" aria-label="Services"><div class="service-list">
-  <article id="service-build"><p class="eyebrow">Product development</p><h3>Have a product in mind?</h3><p>We design and build web apps, SaaS platforms, and mobile products, including the systems they need behind the scenes.</p>
-  <p class="service-scope">MVPs / Web and mobile apps / SaaS / APIs</p></article>
-  <article id="service-apply-ai"><p class="eyebrow">Artificial intelligence</p><h3>Put AI to work on a specific task.</h3><p>Bring a task and a few real examples. We can build a model, retrieval tool, or agent and test how it handles the cases you care about.</p>
-  <p class="service-scope">Machine learning / LLMs / Agents / Vision / Voice</p></article>
-  <article id="service-modernize"><p class="eyebrow">Systems &amp; infrastructure</p><h3>Fix the parts of your system that slow you down.</h3><p>Connect tools that don&rsquo;t talk to each other, improve an aging application, or give your data a reliable path from collection to use.</p>
-  <p class="service-scope">Integrations / Data / Cloud / APIs / Automation</p></article>
-  <article id="service-explore"><p class="eyebrow">Advanced engineering</p><h3>Find out what&rsquo;s technically possible.</h3><p>When hardware, software, or a new technology adds uncertainty, we can build a focused prototype and test it against your real constraints.</p>
-  <p class="service-scope">Embedded systems / IoT / Edge AI / Prototyping</p></article></div></section>
+    <section class="wrap section first-section" aria-label="Services"><div class="service-list service-editorial">
+  <article id="service-build"><div><p class="eyebrow">Product development</p><h3>Have a product in mind?</h3><p>We design and build web apps, SaaS platforms, and mobile products, including the systems they need behind the scenes.</p>
+  <p class="service-scope">MVPs / Web and mobile apps / SaaS / APIs</p></div>
+  <figure class="map-proof"><img loading="lazy" src="/assets/client-desk-overview.png" width="1440" height="900" alt="Client Desk overview showing orders in flight, fulfillment stages, and a queue of decisions."><figcaption>Client Desk &middot; Public prototype by Barnak Roy Nandy. <a href="/assets/client-desk-MIT.txt">Image license</a> &middot; <a href="https://github.com/Xenomorph27/Client-Relationship-Management-System">GitHub source</a></figcaption></figure></article>
+  <article id="service-apply-ai"><div><p class="eyebrow">Artificial intelligence</p><h3>Put AI to work on a specific task.</h3><p>Bring a task and a few real examples. We can build a model, retrieval tool, or agent and test how it handles the cases you care about.</p>
+  <p class="service-scope">Machine learning / LLMs / Agents / Vision / Voice</p></div>
+  <figure class="map-proof"><ol class="architecture-flow" aria-label="Agent Foundry architecture"><li>Request</li><li>Planner</li><li>Schema and policy</li><li>Tool execution</li><li>Event trail</li></ol><figcaption>Agent Foundry &middot; Public prototype by Jonathan Jaladi. <a href="https://github.com/Jawknee-builds/agent-foundry">GitHub source</a></figcaption></figure></article>
+  <article id="service-modernize"><div><p class="eyebrow">Systems &amp; infrastructure</p><h3>Fix the parts of your system that slow you down.</h3><p>Connect tools that don&rsquo;t talk to each other, improve an aging application, or give your data a reliable path from collection to use.</p>
+  <p class="service-scope">Integrations / Data / Cloud / APIs / Automation</p></div>
+  <figure class="map-proof"><ol class="architecture-flow" aria-label="Rust Latency Gateway architecture"><li>HTTP request</li><li>Route handler</li><li>Cache lookup</li><li>Upstream on miss</li><li>Response</li></ol><figcaption>Rust Latency Gateway &middot; Public prototype by Jonathan Jaladi. <a href="https://github.com/Jawknee-builds/rust-latency-gateway">GitHub source</a></figcaption></figure></article>
+  <article id="service-explore"><div><p class="eyebrow">Advanced engineering</p><h3>Find out what&rsquo;s technically possible.</h3><p>Have something that involves both hardware and software? We can help prototype and engineer it.</p>
+  <p class="service-scope">Embedded systems / IoT / Edge AI / Prototyping</p></div>
+  <figure class="map-proof"><ol class="architecture-flow" aria-label="Edge Vision Relay architecture"><li>Capture adapter</li><li>Inference adapter</li><li>Bounded queue</li><li>Async relay</li><li>Event sink</li></ol><figcaption>Edge Vision Relay &middot; Public prototype by Jonathan Jaladi. <a href="https://github.com/Jawknee-builds/edge-vision-relay">GitHub source</a></figcaption></figure></article></div></section>
     <section class="wash"><div class="wrap section"><h2>Engineering disciplines</h2><dl class="capability-list">
   <div id="ai"><dt>AI &amp; Machine Learning</dt><dd>Custom models, LLM applications and agents, predictive systems, and evaluation against real use cases.</dd></div>
   <div id="software"><dt>Software &amp; Product Engineering</dt><dd>Web and mobile applications, SaaS platforms, APIs, and MVPs designed to grow into production products.</dd></div>
@@ -49,12 +55,12 @@
   </main>
   <footer class="footer"><div class="wrap">
     <div class="footer-main"><div><a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a><a class="domain" href="https://www.lambtech.in">https://www.lambtech.in</a></div>
-    <nav aria-label="Footer navigation"><a href="/what-we-build" aria-current="page">Capabilities</a>
-<a href="/#approach">Approach</a>
-<a href="/pricing">Pricing</a>
+    <nav aria-label="Footer navigation"><a href="/what-we-build" aria-current="page">What we build</a>
+<a href="/how-it-works">Our approach</a>
+<a href="/work">Our work</a>
 <a href="/about">About</a>
 <a href="/contact">Contact</a></nav></div>
-    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/how-it-works">How we work</a><a href="/#engagement">Engagement models</a><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
+    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/pricing">Engagements &amp; pricing</a><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
   </div></footer>
 </body>
 </html>

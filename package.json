@@ -3,11 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "node src/build-marketing.cjs",
+    "build": "node src/build-marketing.cjs && esbuild ./src/studio-interactions.jsx --bundle --minify --target=es2020 --format=iife --outfile=assets/studio-interactions.js",
     "test": "node --test tests/early-access.test.js",
     "build:legacy-home": "esbuild src/main.jsx --bundle --minify --target=es2020 --format=iife --outfile=assets/home.js"
   },
   "dependencies": {
+    "lucide-react": "^1.98.0",
+    "motion": "^15.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
