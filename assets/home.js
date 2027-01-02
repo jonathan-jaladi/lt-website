@@ -23,18 +23,9 @@ float fbm(vec2 p){
   return v;
 }
 vec3 palette(float s){
-  vec3 c0 = vec3(1.00, 0.72, 0.18);  // amber
-  vec3 c1 = vec3(1.00, 0.42, 0.24);  // orange
-  vec3 c2 = vec3(1.00, 0.25, 0.55);  // pink
-  vec3 c3 = vec3(0.66, 0.24, 1.00);  // violet
-  vec3 c4 = vec3(0.31, 0.27, 0.90);  // indigo
-  vec3 c5 = vec3(0.22, 0.74, 0.97);  // sky
-  s = clamp(s, 0.0, 1.0) * 5.0;
-  if (s < 1.0) return mix(c0, c1, s);
-  if (s < 2.0) return mix(c1, c2, s - 1.0);
-  if (s < 3.0) return mix(c2, c3, s - 2.0);
-  if (s < 4.0) return mix(c3, c4, s - 3.0);
-  return mix(c4, c5, s - 4.0);
+  vec3 brandGreen = vec3(29.0, 64.0, 50.0) / 255.0; // #1d4032 from the LambTech mark
+  vec3 softGreen = vec3(93.0, 138.0, 113.0) / 255.0;
+  return mix(brandGreen, softGreen, clamp(s, 0.0, 1.0));
 }`,u=`
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
