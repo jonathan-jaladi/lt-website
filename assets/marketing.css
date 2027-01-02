@@ -157,17 +157,16 @@ img { display: block; max-width: 100%; }
 .hero h1 { max-width: 15ch; }
 .project-brief { padding: clamp(1.1rem, 3vw, 2rem); color: #f8f2e9; background: #1d4032; border: 1px solid #355947; border-radius: .7rem; box-shadow: 0 16px 44px #1d403226; }
 .project-brief fieldset, .technical-showcase fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0; }
-.project-brief legend { padding: 0; font: 400 clamp(1.55rem, 3vw, 2.5rem)/1.1 var(--serif); letter-spacing: -.035em; }
+.project-brief legend { padding: 0 0 .85rem; font: 400 clamp(1.55rem, 3vw, 2.5rem)/1.1 var(--serif); letter-spacing: -.035em; }
 .project-brief p { color: #dfebde; margin-block: .55rem 1.15rem; font-size: .92rem; }
 .brief-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
-.brief-option { display: flex; align-items: flex-start; gap: .45rem; padding: .62rem; border: 1px solid #809789; border-radius: .35rem; cursor: pointer; }
+.brief-option { display: flex; align-items: center; gap: .45rem; padding: .62rem; border: 1px solid #809789; border-radius: .35rem; cursor: pointer; }
 .brief-option:hover, .brief-option:has(:checked) { border-color: #e3ead9; background: #345b47; }
 .brief-option:has(:focus-visible) { outline: 2px solid #fcf2ce; outline-offset: 2px; }
-.brief-option input { flex: 0 0 auto; margin: .2rem 0 0; accent-color: #d2e1cc; }
-.brief-option strong, .brief-option small { display: block; }
+.brief-option input { flex: 0 0 auto; margin: 0; accent-color: #d2e1cc; }
+.brief-option strong { display: block; }
 .brief-option strong { font-size: .86rem; line-height: 1.35; }
-.brief-option small { color: #dfebde; font-size: .73rem; line-height: 1.35; margin-top: .22rem; }
-.project-brief button { margin-top: 1rem; color: var(--green); background: var(--cream); border-color: var(--cream); }
+.project-brief button { color: var(--green); background: var(--cream); border-color: var(--cream); }
 .project-brief button:hover { background: white; }
 .brief-selection { padding: .6rem .75rem; background: var(--wash); color: var(--green); border-left: 2px solid var(--green); }
 .service-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(1rem, 5vw, 4rem); }
@@ -214,9 +213,9 @@ img { display: block; max-width: 100%; }
   .map-disciplines a { transition: none; }
 }
 
-.about-profiles .team-person { align-items: flex-start; }
-.about-profiles .team-person img { width: clamp(4.5rem, 11vw, 8rem); }
-.about-profiles .team-person .eyebrow { margin-top: 0; }
+.about-team .team-person { align-items: flex-start; }
+.about-team .team-person img { width: clamp(4.5rem, 11vw, 8rem); }
+.about-team .team-person .eyebrow { margin-top: 0; }
 .optional-trial { margin-top: 1rem; max-width: 44rem; border-top: 1px solid var(--line); padding-top: .8rem; }
 .optional-trial summary { font-weight: 650; cursor: pointer; }
 .optional-trial p { margin-top: .55rem; }
@@ -231,3 +230,15 @@ img { display: block; max-width: 100%; }
 .case-card-lines dt { font-weight: 650; font-size: .85rem; }
 .case-card-lines dd { margin: 0; }
 .case-card-lines .pill { margin-bottom: 0; }
+
+.brief-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
+.brief-actions > a { font-size: .86rem; }
+.service-list article:first-child { border-top: 2px solid var(--green); }
+.service-list .service-scope { margin-top: .65rem; color: var(--green); font: .76rem/1.6 ui-monospace, monospace; }
+.map-heading h2 { font-family: Inter, system-ui, sans-serif; font-weight: 680; font-size: clamp(1.85rem, 3.5vw, 3.1rem); letter-spacing: -.045em; }
+.map-proof { margin: .85rem auto .2rem; padding: .85rem; max-width: 42rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--paper); }
+.map-proof .architecture-flow { gap: .35rem; }
+.map-proof .architecture-flow li { flex: 1 1 auto; padding: .35rem .45rem; font: .78rem/1.45 ui-monospace, monospace; align-content: center; }
+.map-proof img { width: 100%; height: auto; border-radius: .2rem; }
+.map-proof figcaption { margin-top: .45rem; color: var(--muted); font-size: .78rem; }
+.map-proof figcaption a { margin-top: 0; }
