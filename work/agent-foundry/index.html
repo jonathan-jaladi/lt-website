@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f3">
+  <title>Agent Foundry | LambTech</title>
+  <meta name="description" content="A runtime for validating proposed tool calls before an agent can execute them.">
+  <link rel="canonical" href="https://www.lambtech.in/work/agent-foundry">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LambTech">
+  <meta property="og:title" content="Agent Foundry | LambTech">
+  <meta property="og:description" content="A runtime for validating proposed tool calls before an agent can execute them.">
+  <meta property="og:url" content="https://www.lambtech.in/work/agent-foundry">
+  <meta property="og:image" content="https://www.lambtech.in/assets/lambtech-mark.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/assets/lambtech-mark.png" type="image/png">
+  <link rel="stylesheet" href="/assets/marketing.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a>
+    <nav class="nav" aria-label="Main navigation"><a href="/what-we-build">Capabilities</a>
+<a href="/work">Work</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="wrap page-intro case-intro"><a href="/work">&larr; All work</a><p class="eyebrow">AI &amp; agent tooling</p>
+    <h1>Agent Foundry</h1><p>A runtime for validating proposed tool calls before an agent can execute them.</p>
+    <p class="project-credit">Public project by Jonathan Jaladi</p>
+    <a href="https://github.com/Jawknee-builds/agent-foundry">View source on GitHub <span aria-hidden="true">&nearr;</span></a></section>
+
+    <section class="wrap section case-lead">
+      <div><h2>Before the tool runs</h2><p>An agent can propose a tool call the application cannot safely execute. The runtime needs to make the decision and its result visible.</p></div>
+      <figure><figcaption>Architecture</figcaption><ol class="architecture-flow" aria-label="Agent Foundry architecture"><li>Request</li><li>Planner</li><li>Schema and policy</li><li>Tool execution</li><li>Event trail</li></ol></figure>
+    </section>
+    <section class="wash"><div class="wrap section prose case-notes">
+      <h2>The planner proposes. The runtime checks.</h2><p>A deterministic planner produces typed calls. Pydantic validates arguments and a policy layer checks the tool allowlist before execution. The runtime records each state transition as a structured event.</p>
+      <h2>What the tests exercise</h2><p>The repository documents tests for unknown tools, malformed arguments, dry-run behavior and the event trail. The planner is deterministic and the example CRM action is simulated.</p>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap">
+    <div class="footer-main"><div><a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a><a class="domain" href="https://www.lambtech.in">https://www.lambtech.in</a></div>
+    <nav aria-label="Footer navigation"><a href="/what-we-build">Capabilities</a>
+<a href="/work">Work</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a><a href="/how-it-works">How we work</a><a href="/#engagement">Engagement models</a></nav></div>
+    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
+  </div></footer>
+</body>
+</html>

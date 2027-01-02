@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f3">
+  <title>Edge Vision Relay | LambTech</title>
+  <meta name="description" content="An asynchronous relay for moving vision observations off constrained devices.">
+  <link rel="canonical" href="https://www.lambtech.in/work/edge-vision-relay">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LambTech">
+  <meta property="og:title" content="Edge Vision Relay | LambTech">
+  <meta property="og:description" content="An asynchronous relay for moving vision observations off constrained devices.">
+  <meta property="og:url" content="https://www.lambtech.in/work/edge-vision-relay">
+  <meta property="og:image" content="https://www.lambtech.in/assets/lambtech-mark.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/assets/lambtech-mark.png" type="image/png">
+  <link rel="stylesheet" href="/assets/marketing.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a>
+    <nav class="nav" aria-label="Main navigation"><a href="/what-we-build">Capabilities</a>
+<a href="/work">Work</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="wrap page-intro case-intro"><a href="/work">&larr; All work</a><p class="eyebrow">Computer vision &amp; edge</p>
+    <h1>Edge Vision Relay</h1><p>An asynchronous relay for moving vision observations off constrained devices.</p>
+    <p class="project-credit">Public project by Jonathan Jaladi</p>
+    <a href="https://github.com/Jawknee-builds/edge-vision-relay">View source on GitHub <span aria-hidden="true">&nearr;</span></a></section>
+
+    <section class="wrap section case-lead">
+      <div><h2>When the uplink falls behind</h2><p>An unreliable uplink can create a backlog while an edge device continues producing observations.</p></div>
+      <figure><figcaption>Architecture</figcaption><ol class="architecture-flow" aria-label="Edge Vision Relay architecture"><li>Capture adapter</li><li>Inference adapter</li><li>Bounded queue</li><li>Async relay</li><li>Event sink</li></ol></figure>
+    </section>
+    <section class="wash"><div class="wrap section prose case-notes">
+      <h2>What happens when the queue fills</h2><p>Capture and inference adapters feed a bounded event queue. An asynchronous relay drains the queue to an injected sink. The queue makes its drop policy explicit when the consumer falls behind.</p>
+      <h2>What the fixtures can show</h2><p>The public service includes deterministic fixtures for exercising ingestion and overload behavior without a camera. Real-device inference and hardware measurements are documented as pending.</p>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap">
+    <div class="footer-main"><div><a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a><a class="domain" href="https://www.lambtech.in">https://www.lambtech.in</a></div>
+    <nav aria-label="Footer navigation"><a href="/what-we-build">Capabilities</a>
+<a href="/work">Work</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a><a href="/how-it-works">How we work</a><a href="/#engagement">Engagement models</a></nav></div>
+    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
+  </div></footer>
+</body>
+</html>

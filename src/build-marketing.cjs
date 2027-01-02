@@ -2,7 +2,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const domain = 'https://www.lambtech.in';
-const duration = 'ten working days (two weeks)';
 const projectCta = 'Discuss a project';
 const email = '<a href="mailto:ceo@lambtech.in">ceo@lambtech.in</a>';
 const nav = [
@@ -22,35 +21,42 @@ const delivery = [
   ['Engineering', 'Build and test', 'Work in reviewable increments, test against real use cases, and surface tradeoffs early.'],
   ['Deployment', 'Deploy and hand over', 'Agree on release and acceptance checks, document setup and operation, and walk through the system with the people who will own it.'],
 ];
-const tasks = [
-  ['Internal ops dashboard &amp; approval workflow', '$1,000', 'One dashboard and one approval path across Linear, Slack and Postgres. Give reviewers a queue, the context to make a decision, and a clear record of the outcome.'],
-  ['Document intake, extraction &amp; structured routing', '$800', 'One document type and one destination. Extract agreed fields, flag missing information, and route records for review before saving them.'],
-  ['CRM, billing &amp; internal API sync pipeline', '$1,200', 'One sync between your CRM, billing system or internal API. Match agreed fields, handle duplicates and give someone a clear place to review exceptions.'],
-];
-const examples = [
+const projects = [
   {
-    id: 'firmflow', status: 'Demo', title: 'FirmFlow Workspace',
-    problem: 'Finding the right record and following up on work gets harder when documents, deadlines and tasks live in different places.',
-    built: 'An interactive sample workspace for document lookup, team workflows and work queues.',
-    approach: 'Structured records and source references keep the context for review in one place. The workspace uses fictional data.',
-    image: '/assets/firmflow-work.webp', alt: 'FirmFlow work queue with sample tasks and deadlines',
-    links: [['https://firmflow.lambtech.in', 'Try FirmFlow'], ['/workflow-demos.html#assistant', 'Try the sample assistant']],
+    id: 'agent-foundry', headings: ['Before the tool runs', 'The planner proposes. The runtime checks.', 'What the tests exercise'], title: 'Agent Foundry', field: 'AI &amp; agent tooling', author: 'Jonathan Jaladi',
+    repo: 'https://github.com/Jawknee-builds/agent-foundry',
+    summary: 'A runtime for validating proposed tool calls before an agent can execute them.',
+    problem: 'An agent can propose a tool call the application cannot safely execute. The runtime needs to make the decision and its result visible.',
+    approach: 'A deterministic planner produces typed calls. Pydantic validates arguments and a policy layer checks the tool allowlist before execution. The runtime records each state transition as a structured event.',
+    evidence: 'The repository documents tests for unknown tools, malformed arguments, dry-run behavior and the event trail. The planner is deterministic and the example CRM action is simulated.',
+    flow: ['Request', 'Planner', 'Schema and policy', 'Tool execution', 'Event trail'],
   },
   {
-    id: 'archive', status: 'Demo', title: 'Local-First Archive &amp; Retrieval',
-    problem: 'Scanned records are difficult to search and easy to misread.',
-    built: 'A sample archive workflow for reviewing extracted fields and looking up answers with citations.',
-    approach: 'OCR turns images into text. Retrieved answers point back to a source, and uncertain fields stay open for review. The online examples use sample data.',
-    image: '/assets/workflow-documents.jpg', alt: '',
-    links: [['/workflow-demos.html#document-search', 'Try cited lookup'], ['/workflow-demos.html#review-scans', 'Try scan review']],
+    id: 'edge-vision-relay', headings: ['When the uplink falls behind', 'What happens when the queue fills', 'What the fixtures can show'], title: 'Edge Vision Relay', field: 'Computer vision &amp; edge', author: 'Jonathan Jaladi',
+    repo: 'https://github.com/Jawknee-builds/edge-vision-relay',
+    summary: 'An asynchronous relay for moving vision observations off constrained devices.',
+    problem: 'An unreliable uplink can create a backlog while an edge device continues producing observations.',
+    approach: 'Capture and inference adapters feed a bounded event queue. An asynchronous relay drains the queue to an injected sink. The queue makes its drop policy explicit when the consumer falls behind.',
+    evidence: 'The public service includes deterministic fixtures for exercising ingestion and overload behavior without a camera. Real-device inference and hardware measurements are documented as pending.',
+    flow: ['Capture adapter', 'Inference adapter', 'Bounded queue', 'Async relay', 'Event sink'],
   },
   {
-    id: 'property-tds', status: 'Prototype', title: 'Property TDS Filing Workflow',
-    problem: 'Preparing a property TDS filing involves checking details across transaction records before submission.',
-    built: 'A prototype built with input from a real estate firm.',
-    approach: 'The proposed workflow extracts key fields, checks for missing inputs and sends the result for human review before filing.',
-    image: '/assets/property-operations.jpg', alt: '',
-    links: [],
+    id: 'client-desk', headings: ['One record across several screens', 'Where the stock check belongs', 'Run the sample workspace'], title: 'Client Desk', field: 'Software &amp; product engineering', author: 'Barnak Roy Nandy',
+    repo: 'https://github.com/Xenomorph27/Client-Relationship-Management-System',
+    summary: 'A product interface for orders, inventory, fulfillment and customer records.',
+    problem: 'Orders, returns and stock need to stay consistent as the same records move between sales and fulfillment.',
+    approach: 'A React frontend uses one client module for both sample and API-backed data. The FastAPI and PostgreSQL path keeps the stock check and decrement in a single transaction.',
+    evidence: 'The public repository includes product screenshots and instructions for running the frontend with sample data. It documents a shared record model for orders and returns.',
+    flow: ['React interface', 'Data client', 'FastAPI', 'PostgreSQL'],
+  },
+  {
+    id: 'rust-latency-gateway', headings: ['An inspectable request path', 'What happens on a cache miss', 'Explore the scaffold'], title: 'Rust Latency Gateway', field: 'Data &amp; infrastructure', author: 'Jonathan Jaladi',
+    repo: 'https://github.com/Jawknee-builds/rust-latency-gateway',
+    summary: 'A Rust gateway scaffold with cache-first reads and request telemetry.',
+    problem: 'An integration gateway needs predictable request behavior and a way to distinguish cache hits from upstream calls.',
+    approach: 'The request path checks an in-memory cache before calling a mock upstream. Separate handlers and telemetry counters make the cache and upstream behavior inspectable.',
+    evidence: 'The repository includes a runnable gateway, a cache inspection endpoint and a health endpoint with telemetry. The reference upstream is mocked.',
+    flow: ['HTTP request', 'Route handler', 'Cache lookup', 'Upstream on miss', 'Response'],
   },
 ];
 const engagement = [
@@ -58,81 +64,93 @@ const engagement = [
   ['Dedicated engineering team', 'Assemble a focused team for a product or technical roadmap, with roles and delivery cadence agreed up front.'],
   ['Technical consulting', 'Work through architecture decisions, feasibility questions, or a production issue and agree on the next steps.'],
 ];
-const steps = [
-  ['Day 1', 'Audit and scope', 'Start with a 15-minute workflow audit and agree on a locked scope doc. Define the inputs, what the tool delivers, and how we will test it.'],
-  ['Days 2–8', 'Build and review', 'Build around your existing tools, with checkpoints where a person can check the result and approve the next action.'],
-  ['Days 9–10', 'Test and hand off', 'Test normal cases and exceptions, deliver the handoff docs, and walk through the workflow live with your team.'],
-];
 const navLinks = (current = '') => nav.map(([url, label]) =>
   `<a href="${url}"${current === url ? ' aria-current="page"' : ''}>${label}</a>`).join('\n');
 const button = (label = projectCta, href = '/contact') => `<a class="button" href="${href}">${label}</a>`;
 const intro = (title, copy) => `<section class="wrap page-intro"><h1>${title}</h1><p>${copy}</p></section>`;
-const capabilityIcons = ['&#10023;', '&#9001;&#9002;', '&#9636;', '&#8644;', '&#9678;', '&#9635;'];
-const capabilityCards = (details = false) => `<div class="grid capability-grid">${capabilities.map(([id, , title, copy], index) => `
-  <article class="task" id="${id}"><span class="capability-icon" aria-hidden="true">${capabilityIcons[index]}</span>
-  <h3>${title}</h3><p>${copy}</p>${details ? '<a href="/contact">Discuss this capability <span aria-hidden="true">&nearr;</span></a>' : `<a href="/what-we-build#${id}">Explore <span class="sr-only">${title}</span><span aria-hidden="true"> &nearr;</span></a>`}</article>`).join('')}</div>`;
-const taskCards = () => `<div class="grid">${tasks.map(([title, price, copy]) => `
-  <article class="task"><p class="eyebrow">Example starting scope</p><h3>${title}</h3>
-  <p>${copy}</p><strong>From ${price}</strong></article>`).join('')}</div>`;
-const workCards = () => `<div class="project-list">${examples.map(project => `
-  <article class="project" id="${project.id}">
-    <figure><img src="${project.image}" alt="${project.alt}" loading="lazy" width="640" height="430"></figure>
-    <div class="project-copy"><span class="pill ${project.status.toLowerCase()}">${project.status}</span>
-      <h3>${project.title}</h3>
-      <dl><div><dt>Problem</dt><dd>${project.problem}</dd></div>
-      <div><dt>What we built</dt><dd>${project.built}</dd></div>
-      <div><dt>Technical approach</dt><dd>${project.approach}</dd></div></dl>
-      ${project.links.length ? `<div class="project-links">${project.links.map(([url, label]) => `<a href="${url}">${label} <span aria-hidden="true">&nearr;</span></a>`).join('')}</div>` : ''}
-    </div>
-  </article>`).join('')}</div>`;
-const process = () => `<ol class="delivery">${delivery.map(([phase, , copy], index) => `
-  <li><span class="delivery-marker" aria-hidden="true">${index + 1}</span><h3>${phase}</h3><p>${copy}</p></li>`).join('')}</ol>`;
+const capabilityList = (details = false) => `<dl class="capability-list">${capabilities.map(([id, , title, copy]) => `
+  <div id="${id}"><dt>${details ? title : `<a href="/what-we-build#${id}">${title}</a>`}</dt><dd>${copy}</dd></div>`).join('')}</dl>`;
+const projectPath = project => `/work/${project.id}`;
+const clientDesk = projects.find(project => project.id === 'client-desk');
+const clientDeskScreen = `<img src="/assets/client-desk-overview.png" width="1440" height="900" alt="Client Desk overview showing orders in flight, fulfillment stages, and a queue of decisions.">`;
+const flow = project => `<ol class="architecture-flow" aria-label="${project.title} architecture">${project.flow.map(stage => `<li>${stage}</li>`).join('')}</ol>`;
+const projectSummary = project => `<p class="eyebrow">${project.field}</p>
+  <h3><a href="${projectPath(project)}">${project.title}</a></h3>
+  <p>${project.summary}</p><p class="project-credit">Public project by ${project.author}</p>`;
+const workCards = (selected = projects) => {
+  const [featured, ...others] = selected;
+  return `<div class="work-spread">
+    <article class="featured-project">${projectSummary(featured)}${flow(featured)}
+      <a href="${projectPath(featured)}">Read the walkthrough <span aria-hidden="true">&nearr;</span></a>
+    </article>
+    <div class="supporting-projects">${others.map(project => `<article>${projectSummary(project)}</article>`).join('')}</div>
+  </div>`;
+};
+const casePage = project => [
+  projectPath(project), project.title, project.summary, `
+    <section class="wrap page-intro case-intro"><a href="/work">&larr; All work</a><p class="eyebrow">${project.field}</p>
+    <h1>${project.title}</h1><p>${project.summary}</p>
+    <p class="project-credit">Public project by ${project.author}</p>
+    <a href="${project.repo}">View source on GitHub <span aria-hidden="true">&nearr;</span></a></section>
+    ${project === clientDesk ? `<figure class="wrap case-screen">${clientDeskScreen}<figcaption>Client Desk overview with sample records. <a href="/assets/client-desk-MIT.txt">Image license</a></figcaption></figure>` : ''}
+    <section class="wrap section case-lead">
+      <div><h2>${project.headings[0]}</h2><p>${project.problem}</p></div>
+      <figure><figcaption>Architecture</figcaption>${flow(project)}</figure>
+    </section>
+    <section class="wash"><div class="wrap section prose case-notes">
+      <h2>${project.headings[1]}</h2><p>${project.approach}</p>
+      <h2>${project.headings[2]}</h2><p>${project.evidence}</p>
+    </div></section>
+  `,
+];
+const process = () => `<dl class="delivery-list">${delivery.map(([phase, , copy]) => `
+  <div><dt>${phase}</dt><dd>${copy}</dd></div>`).join('')}</dl>`;
 const engagementCards = () => `<div class="grid">${engagement.map(([title, copy]) =>
   `<article class="task"><h3>${title}</h3><p>${copy}</p></article>`).join('')}</div>`;
-const timeline = (items = steps) => `<ol class="steps">${items.map(([day, title, copy]) => `
-  <li><p class="eyebrow">${day}</p><div><h3>${title}</h3><p>${copy}</p></div></li>`).join('')}</ol>`;
 const asyncNote = '<p class="note">Updates run asynchronously via written notes and short Loom videos. No daily standups or fixed shift hours are required.</p>';
-const homeCopy = 'We partner with startups and growing businesses to solve technical challenges, build intelligent systems, and develop products from the ground up.';
-const team = `<div class="people"><article class="task"><h3>Jonathan Jaladi</h3><p>Leads LambTech. He has worked on ERPs, computer vision and voice agents at early-stage startups.</p></article><article class="task"><h3>Barnak Roy Nandy</h3><p>Leads core engineering and technical delivery, including implementation, testing and handoff.</p></article></div>`;
+const homeCopy = 'Some projects need an AI model. Others need an entire application. We work across both, figuring out what&rsquo;s needed and building it.';
+const team = `<div class="team-profiles">
+  <article class="team-person"><img src="/assets/jonathan-jaladi.png" alt="Jonathan Jaladi" width="800" height="800" loading="lazy">
+    <div><h3>Jonathan Jaladi</h3><p>Jonathan works through the product problem with clients and turns it into a build the team can test and deliver. His public projects include a policy check for agent tool calls and a relay for edge vision events.</p><a href="/work/agent-foundry">Read about Agent Foundry</a></div>
+  </article>
+  <article class="team-person"><div><h3>Barnak Roy Nandy</h3><p>Roy leads the build, from the React screens people use to the API and database underneath. In Client Desk, he put the inventory check and stock update in the same database transaction so they stay in sync.</p><a href="/work/client-desk">Read about Client Desk</a></div></article>
+</div>`;
 
 const pages = [
-  ['/', 'Technology Consulting &amp; Engineering', homeCopy, `
+  ['/', 'Technology Consulting &amp; Engineering', 'LambTech builds software across applications, AI systems and infrastructure.', `
     <section class="hero"><div class="wrap hero-inner"><div class="hero-copy">
       <p class="eyebrow">Technology consulting &amp; engineering</p>
-      <h1>Bring us the hard problem. We&rsquo;ll build the technology behind the answer.</h1>
-      <p class="hero-subtitle">From AI to full-scale engineering.</p>
+      <h1>We build software, from interface to infrastructure.</h1>
       <p class="lead">${homeCopy}</p>
-      <ul class="capability-links" aria-label="Explore capabilities">${capabilities.map(([id, label]) => `<li><a href="/what-we-build#${id}">${label}</a></li>`).join('')}</ul>
-      <div class="actions">${button('Discuss a project &nearr;')}<a href="/work">Explore our work <span aria-hidden="true">&nearr;</span></a></div>
-    </div><figure class="hero-art"><img src="/assets/engineering-hero.jpg" alt="" width="1122" height="1402" fetchpriority="high"></figure></div></section>
-    <section class="wrap section"><div class="section-heading"><div><h2>One engineering partner. Multiple disciplines.</h2><p>Bring us the technical problem. We&rsquo;ll help define the right approach and bring together the skills to deliver it.</p></div></div>${capabilityCards()}</section>
-    <section class="wash"><div class="wrap section"><div class="section-heading"><h2>Ideas we&rsquo;ve turned into working systems.</h2><a href="/work">Explore the portfolio &nearr;</a></div>${workCards()}</div></section>
-    <section class="wrap section"><div class="section-heading"><h2>From discovery to deployment.</h2><a href="/how-it-works">See the delivery process &nearr;</a></div>${process()}</section>
-    <section class="wrap section engagement" id="engagement"><div class="section-heading"><div><p class="eyebrow">Engagement models</p><h2>The expertise you need, when you need it.</h2></div></div>${engagementCards()}</section>
-    <section class="wash"><div class="wrap section"><div class="section-heading"><h2>Who we are</h2><a href="/about">About LambTech &nearr;</a></div>${team}</div></section>
-    <section class="contact-band"><div class="wrap"><h2>Let&rsquo;s talk about what you&rsquo;re building.</h2><p>Share a technical problem, a product idea or a system you need to improve. You can also email ${email}.</p>${button()}</div></section>
+      <div class="actions">${button('Discuss a project')}<a href="/work">Explore our work <span aria-hidden="true">&nearr;</span></a></div>
+    </div><figure class="hero-art"><a href="/work/client-desk" aria-label="Read the Client Desk walkthrough">${clientDeskScreen}</a>
+    <figcaption><strong>Client Desk</strong> &middot; Public project by Barnak Roy Nandy, shown with sample records. <a href="/assets/client-desk-MIT.txt">Image license</a></figcaption></figure></div></section>
+    <section class="wrap section"><div class="section-heading"><h2>Selected engineering work</h2><a href="/work">All projects <span aria-hidden="true">&nearr;</span></a></div>${workCards(projects.filter(project => project !== clientDesk))}</section>
+    <section class="wash"><div class="wrap section editorial-split"><div><h2>A bit of everything. A lot of engineering.</h2><p><a href="/what-we-build">See our capabilities <span aria-hidden="true">&nearr;</span></a></p></div>${capabilityList()}</div></section>
+    <section class="wrap section editorial-split"><div><h2>How we work</h2><p>We agree on what the system needs to do, share work as it takes shape, and stay involved through rollout.</p><p><a href="/how-it-works">See the delivery process <span aria-hidden="true">&nearr;</span></a></p></div>${process()}</section>
+    <section class="wrap section engagement" id="engagement"><div class="section-heading"><h2>Ways to work with us</h2></div>${engagementCards()}</section>
+    <section class="wash"><div class="wrap section"><div class="section-heading"><h2>Who you&rsquo;ll work with</h2><a href="/about">About LambTech <span aria-hidden="true">&nearr;</span></a></div>${team}</div></section>
+    <section class="contact-band"><div class="wrap"><h2>What are you building?</h2><p>Tell us where you&rsquo;re stuck or what you&rsquo;re trying to get off the ground. Email ${email} or send us a note.</p>${button()}</div></section>
   `],
   ['/what-we-build', 'Capabilities', 'Explore six LambTech engineering disciplines, from AI and software to infrastructure and connected devices.', `
-    ${intro('Technology without boundaries.', 'From an initial technical assessment to a deployed system, we bring together the disciplines your problem calls for.')}
-    <section class="wrap section first-section" aria-label="Engineering disciplines">${capabilityCards(true)}</section>
+    ${intro('What we build', 'From an initial technical assessment to a deployed system, we bring together the disciplines your problem calls for.')}
+    <section class="wrap section first-section" aria-label="Engineering disciplines">${capabilityList(true)}</section>
   `],
   ['/how-it-works', 'How we work', 'Technical consulting, architecture, development and handoff for startups and growing businesses.', `
     ${intro('How we work', 'Bring us the outcome you need and the constraints you are working with. We will work with you to define a feasible project.')}
     <section class="wrap section first-section">${process()}${asyncNote}</section>
-    <section class="wash"><div class="wrap section prose"><h2>Start with a focused task</h2><p>For a well-defined internal tool or automation, we offer a fixed-scope paid trial over ${duration}. It includes agreed acceptance checks, human approval where the workflow needs it, and a documented handoff.</p><p><a href="/pricing">See example task pricing &nearr;</a></p></div></section>
+    <section class="wash"><div class="wrap section prose"><h2>Start with a focused task</h2><p>For a well-defined internal tool or automation, we offer a fixed-scope paid trial over ten working days (two weeks). It includes agreed acceptance checks, human approval where the workflow needs it, and a documented handoff.</p><p><a href="/#engagement">Explore engagement models &nearr;</a></p></div></section>
   `],
-  ['/work', 'Work', 'Browse explicitly labelled LambTech demos and prototypes.', `
-    ${intro('Work', 'We label every item strictly. “Client work” is used only with written permission and a measured result.')}
-    <section class="wrap section first-section" aria-label="Demos and prototypes">${workCards()}</section>
+  ['/work', 'Work', 'Explore public engineering projects from the people behind LambTech.', `
+    ${intro('Engineering work', 'Public projects by the people behind LambTech, with source code, architecture, and the engineering decisions behind each build.')}
+    <section class="wrap section first-section" aria-label="Public engineering projects">${workCards()}</section>
   `],
-  ['/pricing', 'Pricing', `Per-task pricing for a fixed-scope paid trial over ${duration}.`, `
-    ${intro('Pricing', `We quote engineering projects against an agreed scope and milestones. For a defined internal tool or automation, a paid trial over ${duration} covers the build, testing and handoff for one task.`)}
-    <section class="wrap section first-section"><h2>Example starting prices</h2>${taskCards()}<p class="note">These are starting prices in USD. We confirm the fixed price and what it covers in the scope doc after the 15-minute workflow audit.</p><p class="note"><a href="/contact">Book a 15-min workflow audit ↗</a></p></section>
-    <section class="wash"><div class="wrap section"><h2>Focused trial schedule</h2>${timeline()}</div></section>
-  `],
+  ...projects.map(casePage),
   ['/about', 'About', 'Meet the technical team behind LambTech consulting and engineering.', `
     ${intro('About LambTech', 'LambTech is a technology consulting and engineering partner for startups and growing businesses. We help teams work through technical decisions and build the systems their work depends on.')}
-    <section class="wrap section first-section"><h2>Who&rsquo;s behind it</h2>${team}</section>
+    <section class="wrap section first-section"><h2>Who&rsquo;s behind it</h2>${team}
+      <div class="team-process"><h2>How we work together</h2><p>Jonathan leads problem definition and keeps the project tied to its intended outcome. Roy leads implementation, tests the system against agreed cases, and prepares it for handoff. Architecture, scope and deployment decisions are reviewed together.</p><a href="/how-it-works">See the delivery process &nearr;</a></div>
+    </section>
   `],
   ['/security', 'Security', 'Current safeguards and planned security controls at LambTech.', `
     ${intro('Security', 'Not SOC 2 or ISO certified.')}
@@ -195,7 +213,7 @@ function render([route, title, description, content]) {
   <main id="main">${content}</main>
   <footer class="footer"><div class="wrap">
     <div class="footer-main"><div><a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a><a class="domain" href="${domain}">${domain}</a></div>
-    <nav aria-label="Footer navigation">${navLinks()}<a href="/how-it-works">How we work</a><a href="/pricing">Pricing</a></nav></div>
+    <nav aria-label="Footer navigation">${navLinks()}<a href="/how-it-works">How we work</a><a href="/#engagement">Engagement models</a></nav></div>
     <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
   </div></footer>
 </body>
@@ -210,7 +228,7 @@ for (const page of pages) {
   fs.writeFileSync(output, render(page).replace(/[ \t]+$/gm, ''));
 }
 
-const sitemap = [...pages.map(([route]) => route), '/workflow-demos.html'];
+const sitemap = pages.map(([route]) => route);
 fs.writeFileSync(path.join(__dirname, '..', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemap.map(route => `  <url><loc>${domain}${route}</loc></url>`).join('\n')}

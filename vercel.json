@@ -100,11 +100,6 @@
       "permanent": true
     },
     {
-      "source": "/pricing/index.html",
-      "destination": "/pricing",
-      "permanent": true
-    },
-    {
       "source": "/about/index.html",
       "destination": "/about",
       "permanent": true
@@ -122,6 +117,41 @@
     {
       "source": "/careers/index.html",
       "destination": "/careers",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/#engagement",
+      "permanent": false
+    },
+    {
+      "source": "/pricing/index.html",
+      "destination": "/#engagement",
+      "permanent": false
+    },
+    {
+      "source": "/workflow-demos.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/agent-foundry/index.html",
+      "destination": "/work/agent-foundry",
+      "permanent": true
+    },
+    {
+      "source": "/work/edge-vision-relay/index.html",
+      "destination": "/work/edge-vision-relay",
+      "permanent": true
+    },
+    {
+      "source": "/work/client-desk/index.html",
+      "destination": "/work/client-desk",
+      "permanent": true
+    },
+    {
+      "source": "/work/rust-latency-gateway/index.html",
+      "destination": "/work/rust-latency-gateway",
       "permanent": true
     }
   ],
@@ -159,10 +189,6 @@
       "destination": "/work/index.html"
     },
     {
-      "source": "/pricing",
-      "destination": "/pricing/index.html"
-    },
-    {
       "source": "/about",
       "destination": "/about/index.html"
     },
@@ -177,6 +203,22 @@
     {
       "source": "/careers",
       "destination": "/careers/index.html"
+    },
+    {
+      "source": "/work/agent-foundry",
+      "destination": "/work/agent-foundry/index.html"
+    },
+    {
+      "source": "/work/edge-vision-relay",
+      "destination": "/work/edge-vision-relay/index.html"
+    },
+    {
+      "source": "/work/client-desk",
+      "destination": "/work/client-desk/index.html"
+    },
+    {
+      "source": "/work/rust-latency-gateway",
+      "destination": "/work/rust-latency-gateway/index.html"
     }
   ]
 }

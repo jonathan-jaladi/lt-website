@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8f3">
+  <title>Client Desk | LambTech</title>
+  <meta name="description" content="A product interface for orders, inventory, fulfillment and customer records.">
+  <link rel="canonical" href="https://www.lambtech.in/work/client-desk">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LambTech">
+  <meta property="og:title" content="Client Desk | LambTech">
+  <meta property="og:description" content="A product interface for orders, inventory, fulfillment and customer records.">
+  <meta property="og:url" content="https://www.lambtech.in/work/client-desk">
+  <meta property="og:image" content="https://www.lambtech.in/assets/lambtech-mark.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/assets/lambtech-mark.png" type="image/png">
+  <link rel="stylesheet" href="/assets/marketing.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a>
+    <nav class="nav" aria-label="Main navigation"><a href="/what-we-build">Capabilities</a>
+<a href="/work">Work</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="wrap page-intro case-intro"><a href="/work">&larr; All work</a><p class="eyebrow">Software &amp; product engineering</p>
+    <h1>Client Desk</h1><p>A product interface for orders, inventory, fulfillment and customer records.</p>
+    <p class="project-credit">Public project by Barnak Roy Nandy</p>
+    <a href="https://github.com/Xenomorph27/Client-Relationship-Management-System">View source on GitHub <span aria-hidden="true">&nearr;</span></a></section>
+    <figure class="wrap case-screen"><img src="/assets/client-desk-overview.png" width="1440" height="900" alt="Client Desk overview showing orders in flight, fulfillment stages, and a queue of decisions."><figcaption>Client Desk overview with sample records. <a href="/assets/client-desk-MIT.txt">Image license</a></figcaption></figure>
+    <section class="wrap section case-lead">
+      <div><h2>One record across several screens</h2><p>Orders, returns and stock need to stay consistent as the same records move between sales and fulfillment.</p></div>
+      <figure><figcaption>Architecture</figcaption><ol class="architecture-flow" aria-label="Client Desk architecture"><li>React interface</li><li>Data client</li><li>FastAPI</li><li>PostgreSQL</li></ol></figure>
+    </section>
+    <section class="wash"><div class="wrap section prose case-notes">
+      <h2>Where the stock check belongs</h2><p>A React frontend uses one client module for both sample and API-backed data. The FastAPI and PostgreSQL path keeps the stock check and decrement in a single transaction.</p>
+      <h2>Run the sample workspace</h2><p>The public repository includes product screenshots and instructions for running the frontend with sample data. It documents a shared record model for orders and returns.</p>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap">
+    <div class="footer-main"><div><a class="brand" href="/"><img src="/assets/lambtech-mark.png" width="40" height="40" alt="">LambTech</a><a class="domain" href="https://www.lambtech.in">https://www.lambtech.in</a></div>
+    <nav aria-label="Footer navigation"><a href="/what-we-build">Capabilities</a>
+<a href="/work">Work</a>
+<a href="/about">About</a>
+<a href="/contact">Contact</a><a href="/how-it-works">How we work</a><a href="/#engagement">Engagement models</a></nav></div>
+    <div class="footer-bottom"><nav aria-label="Secondary navigation"><a href="/security">Security</a><a href="/careers">Careers</a><a href="/contact#engineering">Need engineers? Talk to us</a><a href="/privacy.html">Privacy</a></nav><small>© 2027 LambTech. All rights reserved.</small></div>
+  </div></footer>
+</body>
+</html>
